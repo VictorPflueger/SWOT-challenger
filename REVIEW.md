@@ -87,7 +87,7 @@ Keep list: the byline (Built by, portrait, LinkedIn and the globe), the talk tra
 | `js/sse.js` and `js/cost.js` | DQ and SA, the same files, taken through the Prototype Ideator | The shared live client's stream reader and cost maths, the same in every tool |
 | `js/anthropic.js` and `js/keystore.js` | Prototype Ideator | PLAN.md has this tool adapt them from SA and DQ: the console label from the app's name, and the key in one module variable instead of session storage. The Ideator merged exactly those changes first, so they came from it unchanged (TECH_NOTES.md, section 11.1) |
 | `js/schema.js` | SA, identical in the Prototype Ideator | A JSON Schema validator without dependencies, for every answer, scenario and handoff file |
-| `tests/hexagon.mjs`, `tests/tokens.mjs`, `tests/page-icon.mjs` and `tests/vici-files.mjs` | DQ | Vici's shared tests, the same files in every prototype; this tool's part is `tests/lib/prototype.mjs` |
+| `tests/corners.mjs` (the hexagon test until 2.0.0), `tests/tokens.mjs`, `tests/page-icon.mjs` and `tests/vici-files.mjs` | DQ | Vici's shared tests, the same files in every prototype; this tool's part is `tests/lib/prototype.mjs` |
 | `tests/hygiene.mjs` | SA | No client, prospect, contact or meeting named in a published file |
 | `tests/lib/strings.mjs` | SA | The string reader behind the language test |
 | `tests/lib/pdf-text.mjs` | Prototype Ideator | Reads each printed page's text without a dependency, for the report's footer checks |
@@ -109,9 +109,9 @@ This tool built the set's shared data first, and the siblings copied it: `js/ris
 | `js/api_messages.js` | SA | Adds a model the key may not use and the credit and spend-limit refusals |
 | `js/facts.js` | SA | The `{{fact:key}}` placeholders and the fact audit; the facts are money, scores and zones |
 | `js/format.js` | SA | Numbers and dates in en-GB and de-DE; money moved to the shared `js/risk.js` |
-| `tests/lib/prototype.mjs` | DQ | This tool's name, colour pairs, hexagon tour and page icon |
+| `tests/lib/prototype.mjs` | DQ | This tool's name, colour pairs, the corners test's tour and page icon |
 | `tests/policy.mjs` | DQ | This tool's policy, nothing inline, storage only where allowed |
-| `tests/presenter.mjs` | DQ | This tool's steps by click, key and address, Play, the tiles, the grid and the matrices |
+| `tests/presenter.mjs` | DQ | This tool's steps by click, key and address, the 30-second idle gate (Play until 2.0.0), the tiles, the grid and the matrices |
 | `tests/live_site.mjs` | DQ | This tool's files, and a scenario playing on the published site |
 | `tests/run-all.mjs` | DQ | This tool's 25 suites, with Vici and the Prototype Ideator required in CI |
 | `tests/README.md` | DQ | This tool's suites and setup |

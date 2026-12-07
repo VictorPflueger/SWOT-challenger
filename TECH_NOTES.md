@@ -1,6 +1,6 @@
 # Technical notes
 
-Version 1.0.1 (a fix), 25 November 2026. These notes record what was checked at source, with the date, and the decisions the code rests on. PLAN.md is the plan Victor approved on 23 November 2026, with the eleven cuts of its design review. Where the code says "brief 6.4", it means section 6.4 of Victor's build brief, which is not part of this repository.
+Version 2.0.0 (the Vici 2.0 rebuild), 7 December 2026. These notes record what was checked at source, with the date, and the decisions the code rests on. PLAN.md is the plan Victor approved on 23 November 2026, with the eleven cuts of its design review. Where the code says "brief 6.4", it means section 6.4 of Victor's build brief, which is not part of this repository.
 
 ## 1. Models and prices
 
@@ -98,7 +98,7 @@ Version 0.2.0 plays three recorded runs. `data/scenarios/s1.js` to `data/scenari
 - A strategy's kind follows its TOWS type: SO and WO turn an issue into an advantage, ST and WT mitigate it. The TOWS matrix names the kind once per cell, not on every card.
 - The Writer writes one summary that holds for any choice. It cites what the choice changes through `{{fact:key}}` placeholders, which code fills in for the strategies the person adopted, and the fact audit refuses every other figure (`tests/audit.mjs`).
 - The key figures follow the adopted choice: the tiles strike the old value through beside the new one. Changing the choice after Adopt asks for Adopt again before Summary opens.
-- Play stays on a step for 3 seconds plus 0.23 seconds a word of its title and lead, at least 7 and at most 14 seconds. It holds while a dialog is open and stops where the person acts: Start, Challenge this SWOT and the decision. This is Vici's "Presenting step by step".
+- Until 2.0.0, Play stayed on a step for 7 to 14 seconds and stopped where the person acts. Vici 2.0 bans any walk that moves on by itself, so 2.0.0 took Play out: every step waits for a click, a key or a clicker (section 15).
 - A scenario older than 90 days shows "Check for updates" on the SIMULATION tape.
 
 ### 10.2 The session cost of a simulation
@@ -190,8 +190,7 @@ The run is a recording in the scenario format, in its one language: the Recordin
 - The Vici pattern came first, as planned: the live-run dialog, merged into ViciDesign on 24 November 2026 (pull request 36). `vici/` holds Vici's main at `ca9c552`, which adds the Prototype Ideator's fixes from the same day: a callout keeps its text, surfaces and actions in its own ink in both themes, tables set tabular figures in number cells only, and the live-run dialog takes up to 94 % of a window under 760 px high, so at 1280 × 720 the estimate shows above the start button without scrolling. The tool already marks its number cells `vc-num`, and its Your turn callout drops the accent override it carried, since Vici's callout now sets the same values.
 - Run it live stands in the step bar without the AI notice: at 1280 px the bar has no room for the notice's words (measured), and the button opens a form, not a run. The notice stands beside every control that sends a request: Start the live run in the dialog, as Vici's pattern has it, and the live run's Start the agents, Challenge this SWOT, Adopt these strategies and Try this step again. On Start and Summary of a simulation, Run it live appears again with the notice beside it.
 - The live-run dialog shows every part at 1280 × 720 without scrolling, the estimate too, as Vici's pattern promises since `ca9c552`. The brief asks the key's part to carry more than Vici's demo does (the workspace advice and the plan note), so the setting's help stands beside its control and the cap's label beside its slider, the setting's and research's help fit one line each, and the German hint beside the start button is shorter, so the footer keeps one row. `tests/layout.mjs` fails when the dialog scrolls at its first opening; without these rules it scrolls 32 px and hides the estimate.
-- On laptop widths (up to 1440 px) Play, Back and Next show their icons only, so the step bar holds Run it live; their names stay for screen readers.
-- Play is hidden in a live run: the agents set the pace.
+- On laptop widths (up to 1440 px) the step bar showed Play, Back and Next as icons only, so it held Run it live. Since 2.0.0 the steps stand in the band, Back in the Your turn bar and Run it live in the foot (section 15).
 - Upload is cut, as approved (PLAN.md, section 16).
 - The private-data scan reads "internal" and "intern" only in a label's form (section 11.9).
 
@@ -223,7 +222,7 @@ The file for the Prototype Ideator is `strategy-challenge/1` (brief 4.3), checke
 
 - The Vici pattern came first, as planned, but from the PESTEL Challenger: its pull request went up as this milestone began, so this tool uses it unchanged rather than adding a second one. This tool's own draft stayed unpublished, and M4 needed no change in Vici.
 - PLAN.md's file tree has a module of its own for the print view and the HTML file. Vici's `report.print()` and `report.html()` do both, so `js/report.js` builds the report and `js/report_view.js` offers it.
-- The Summary panel shows a card with the report's first two pages, the three downloads and the link to the Prototype Ideator; "Download the report" in the bar, the bar's one primary action, opens the whole report in a dialog, with Save as PDF as the primary action there.
+- The Summary panel shows a card with the report's first two pages, the three downloads and the link to the Prototype Ideator; "Open the report" in the bar, the bar's one primary action, opens the whole report in a dialog, with Save as PDF as the primary action there.
 - The issues open with the risk matrix and a list of the issues with their band and expected euros, before the blocks the brief lists.
 - The TOWS matrix shows every strategy in its cell in one line, the chosen ones marked, and the chosen ones in full below it.
 - Where the company stands opens its page with the IE matrix; the factor tables follow, with the ratings and weighted scores after the chosen strategies beside the old ones.
@@ -313,3 +312,31 @@ This session has no key, so no request of 1.0.1 has reached the real API. Victor
 ### 14.5 Where 1.0.1 differs from PLAN.md
 
 PLAN.md 3.1 lets every second failure stop the run. Since 1.0.1 the Analyst's figures are an exception, as the Writer's text has been since 0.3.0: a figure that still breaks a pricing rule is set aside. PLAN.md's Assess row says so.
+
+## 15. The Vici 2.0 rebuild (2.0.0)
+
+Victor asked on 7 December 2026 for every prototype to be rebuilt on Vici 2.0; this tool was one of the two pilots. `vici/` holds ViciDesign's dist and assets folders at `bc5a0e6` (version 2.0.0, no tag yet), byte for byte. The case does not change: the same scenarios, engine, figures, live run, report and handoff file (`strategy-challenge/1`, whose shared files stay byte-identical with the BMC and PESTEL challengers). `history/GATES.md` lists the rebuild's gates and `history/REVIEW-2.0.md` its reviews.
+
+### 15.1 The page as an exhibit
+
+- The 1.x header, strip and step bar became Vici 2.0's screen: the band (`vc-header` with `vc-stepper`), the head (`vc-claim` with its figure in `<mark>`, and the four `vc-stat` figures), the body with two numbered `vc-exhibit`s, the `vc-turn` bar and the foot with the byline. Each step's title in the language files is its claim; the words in square brackets carry the figure.
+- Each exhibit is numbered by step (Exhibit 3.1, Abbildung 3.1) and ends in a source line: the scenario's SWOT and the recorded run, or the live run's answers. The two exhibits carry one relating sentence (`data-vc-relation`), shown on Start.
+- At 1280 × 720 every field still shows all its items: on heights up to 820 px the head holds the claim and the figures alone, the legend sits on the exhibit's caption line, the item rows are one line of 24 px, and the source lines are short enough for one line in German.
+
+### 15.2 Nothing moves on by itself
+
+Play, its pause and the Space key are gone, with the timing above. The step's action draws the eye after six quiet seconds (Vici's `vc-attention`), and never presses itself. `tests/presenter.mjs` opens each of the 24 steps it walks, waits 30 seconds on a fake clock and finds the same step, no countdown, no timer bar and no Play.
+
+### 15.3 Short forms
+
+Vici 2.0 checks that a short form is written out where a step first shows it. The data stays as the agents and sources wrote it: `js/glossary.js` puts the long form in brackets after the first SWOT, API, TOWS, FuelEU, TEU and the rest on each step, from the language files (`g.long.*`), and leaves the claim as written. Vici's check also flags the IE matrix's Roman cell numbers, PDF and HTML and German compounds such as KI-Agenten; `tests/lib/prototype.mjs` (`notAShortForm`) passes those, and the list goes to Vici.
+
+### 15.4 Smaller changes
+
+- Colour: lilac became Vici 2.0's info blue for the AI, coral red and sage green; the 1.x `2xs` text size became `xs`.
+- Corners are square. The hexagon test became `tests/corners.mjs`, which runs Vici's own shape checks on the app's files and allows only Vici's switch thumb, spinner and radio dot to be round.
+- The page icon is the scale icon on its own, in the band and on the loading screen; the favicon draws it on a square in the band's colours.
+- Language storage moved into `js/lang.js`, the one file that touches `localStorage` (Vici's storage rule, run with `--storage-allow js/lang.js`).
+- The simulation's Session cost says it is a live run's estimate and that the replay costs €0, as Vici's key-figure rule asks.
+- A guide that opened by itself gives the focus to the claim when it closes, so the next Tab goes through the step.
+

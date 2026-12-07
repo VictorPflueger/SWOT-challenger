@@ -6,7 +6,7 @@
 export const APP = Object.freeze({
   id: "swot",
   name: "SWOT Challenger",
-  version: "1.0.1",
+  version: "2.0.0",
   url: "https://victorpflueger.github.io/SWOT-challenger/"
 });
 

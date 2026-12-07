@@ -121,7 +121,7 @@ export function createReportView({ dialog, tools, body, announce, onSaved = () =
   function actions(where) {
     const id = (x) => (where === "dialog" ? `${x}-dialog` : x);
     const hint = h("p", { class: "report-hint", id: id("rp-pdf-hint") }, t("rp.pdf.hint"), marginBoxes() ? null : [" ", t("rp.pdf.numbers")]);
-    // In the dialog, Save as PDF is the primary action; at the Summary step the bar's "Download the report"
+    // In the dialog, Save as PDF is the primary action; at the Summary step the bar's "Open the report"
     // is, so the card's three downloads are equal and secondary.
     const pdfClass = where === "dialog" ? "vc-button vc-button--sm" : "vc-button vc-button--secondary vc-button--sm";
     return [

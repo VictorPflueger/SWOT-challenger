@@ -9,9 +9,9 @@
 //             styles (tests/fixtures/no-focus-ring.css), the same check fails on every stop.  KEYBOARD OK
 //   motion    with reduced motion asked for, nothing moves but Vici's spinner, which keeps a slow sweep
 //             as the only cue that work goes on (Vici's rule; TECH_NOTES, 13). No other CSS animation
-//             or transition runs longer than an instant: on the steps Play walks, at the decision that
+//             or transition runs longer than an instant: on each step the step's action opens, at the decision that
 //             moves the tiles, while the guide, the Method dialog and the report dialog open, and in the
-//             live run's wait. Play still moves from step to step. Without reduced motion, the same
+//             live run's wait. The actions still move from step to step. Without reduced motion, the same
 //             probe finds the dialogs, the tiles and the spinner moving at full speed.       MOTION OK
 // Usage: node tests/access.mjs [keyboard] [motion]   (both when none is named)
 import { APP_ROOT, launchBrowser, serveStatic, NETWORK_NOISE, MOCK_KEY, wanted } from "./lib/harness.mjs";
@@ -196,7 +196,7 @@ async function simulationByKeyboard(lang) {
   let printed = 0;
   if (await tabTo(page, "#btn-cta", stops)) {
     await page.keyboard.press("Enter");
-    await page.waitForSelector("#report-dialog[open]", { timeout: 10000 }).catch(() => problems.push("Enter on Download the report opened no report"));
+    await page.waitForSelector("#report-dialog[open]", { timeout: 10000 }).catch(() => problems.push("Enter on Open the report opened no report"));
     if (await tabTo(page, "#rp-pdf-dialog", stops, 60)) {
       await page.keyboard.press("Enter");
       await page.waitForFunction(() => window.__printed > 0, null, { timeout: 5000 }).catch(() => {});
@@ -204,7 +204,7 @@ async function simulationByKeyboard(lang) {
       await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
     } else problems.push("Tab never reached Save as PDF in the report");
     await page.keyboard.press("Escape");
-  } else problems.push("Tab never reached Download the report");
+  } else problems.push("Tab never reached Open the report");
   const reportClosed = await page.waitForFunction(() => !document.getElementById("report-dialog").open, null, { timeout: 5000 }).then(() => true, () => false);
   const all = [...problems, ...faults(stops), ...errors];
   check("keyboard", closed && presses >= 2 && steps.join(" ") === "0 1 2 3 4 5" && adopted?.length > 0 && printed === 1 && reportClosed && !all.length,
@@ -341,12 +341,17 @@ async function motionPage(reduce) {
   return { context, page, api, errors };
 }
 
-/** The phases the gate names, each with what moved. play: whether Play walks the steps (the reduced run). */
+/** The phases the gate names, each with what moved; the reduced run walks the steps by their actions. */
 async function motionRun(reduce) {
   const { context, page, api, errors } = await motionPage(reduce);
   const phases = [];
   const phase = async (label, act) => { await take(page); await act(); phases.push({ label, moved: await take(page) }); };
   const steps = [];
+  const press = async (to) => {
+    await page.click("#btn-cta");
+    await page.waitForFunction((n) => window.__swot.state().step === n, to, { timeout: 30000 });
+    steps.push(to);
+  };
   // The guide opens by itself on a first visit; then the Method dialog.
   await phase("the guide opening", async () => {
     await page.goto(`${server.base}?lang=en&scenario=s2`);
@@ -364,21 +369,16 @@ async function motionRun(reduce) {
   await page.keyboard.press("Escape");
   await page.waitForFunction(() => !document.getElementById("method").open);
   if (reduce) {
-    // Play walks the run: it starts the agents and stops at Complete, then plays Challenge and Assess and stops at the decision.
-    await phase("Play from Start to Complete", async () => {
-      await page.click("#btn-play");
-      await page.waitForFunction(() => window.__swot.state().step === 1, null, { timeout: 30000 });
-      steps.push(1);
+    // The step's own action walks the run, one press a step: it starts the agents (Complete), then the
+    // challenge, the costs and the decision. Nothing moves without a press.
+    await phase("Start to Complete, by the step's action", async () => {
+      await press(1);
       await page.waitForTimeout(1500);
     });
-    await phase("Play through Challenge and Assess to the decision", async () => {
-      await page.click("#btn-cta");
-      await page.waitForFunction(() => window.__swot.state().step === 2, null, { timeout: 30000 });
-      steps.push(2);
-      await page.waitForFunction(() => window.__swot.state().step === 3, null, { timeout: 30000 });
-      steps.push(3);
-      await page.waitForFunction(() => window.__swot.state().step === 4, null, { timeout: 30000 });
-      steps.push(4);
+    await phase("Challenge and Assess to the decision, by the step's action", async () => {
+      await press(2);
+      await press(3);
+      await press(4);
       await page.waitForTimeout(1000);
     });
   } else {
@@ -391,9 +391,9 @@ async function motionRun(reduce) {
     await page.waitForTimeout(1500);
   });
   if (reduce) {
-    await phase("Play from the decision to the Summary", async () => {
-      await page.waitForFunction(() => window.__swot.state().step === 5, null, { timeout: 30000 });
-      steps.push(5);
+    await phase("the decision to the Summary, by the step's action", async () => {
+      if ((await page.evaluate(() => window.__swot.state().step)) === 5) steps.push(5);
+      else await press(5);
       await page.waitForTimeout(800);
     });
   } else {
@@ -453,7 +453,7 @@ try {
     const wait = reduced.phases.find((p) => p.label === "the live run's wait");
     const sweep = (wait?.moved || []).filter((m) => m.spinner);
     check("motion", sweep.length > 0 && sweep.every((m) => m.d >= 2000), `reduced motion, the live run's wait: Vici's spinner keeps its slow sweep, the only cue that work goes on (${sweep.map((m) => `${m.d} ms a turn`).join(", ") || "no spinner turned"})`);
-    check("motion", reduced.steps.join(" ") === "1 2 3 4 5", `reduced motion: Play still moves from step to step (${reduced.steps.join(" ")})`);
+    check("motion", reduced.steps.join(" ") === "1 2 3 4 5", `reduced motion: the step's action still moves from step to step (${reduced.steps.join(" ")})`);
     check("motion", !reduced.errors.length, `reduced motion: no page error${reduced.errors.length ? `: ${reduced.errors.join(" | ")}` : ""}`);
     // The control: without reduced motion the same probe finds the dialogs, the tiles and the spinner moving.
     const full = await motionRun(false);

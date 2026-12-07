@@ -12,7 +12,7 @@
 //   - the step bar's labels do not run into each other;
 //   - the bar under the story is in the window, and at Strategise every strategy card shows in full above
 //     it, also with six strategies in one cell and the longest titles the contract allows;
-//   - the header keeps its height when the decision moves the key figures;
+//   - the key figures keep their height when the decision moves them;
 //   - the guide, as it opens on a first visit, and the Method dialog hold too;
 //   - at the Summary the report card holds, and the report the bar opens fits the window with Save as PDF
 //     in view;
@@ -74,7 +74,7 @@ function measure(primary) {
   }
   const labels = [...document.querySelectorAll("#steps .vc-step__label")].map((l) => l.getBoundingClientRect());
   for (let i = 1; i < labels.length; i++) if (labels[i].left < labels[i - 1].right - 1) out.push(`the step labels ${i} and ${i + 1} run into each other`);
-  const bar = document.querySelector("#step-bar .turn, #step-bar .foot");
+  const bar = document.querySelector("#step-bar");
   if (!bar) out.push("no bar under the story");
   else if (bar.getBoundingClientRect().bottom > H + 1) out.push(`the bar under the story ends below the window (${Math.round(bar.getBoundingClientRect().bottom)} px)`);
   if (document.querySelector('.workspace[data-step="strategise"]')) {
@@ -132,7 +132,7 @@ function measure(primary) {
     seen.push(sel);
     if (r.width < 39.99 || r.height < 39.99) out.push(`a primary action under 40 px: ${name(el)} is ${Math.round(r.width * 10) / 10} × ${Math.round(r.height * 10) / 10} px`);
   }
-  return { problems: out, header: Math.round(document.querySelector(".app-header").getBoundingClientRect().height), seen };
+  return { problems: out, header: Math.round(document.querySelector(".vc-figures").getBoundingClientRect().height), seen };
 }
 
 // A scenario with six strategies in one cell, each with a title as long as the contract allows (90
@@ -199,8 +199,8 @@ async function liveViews(page, server, lang, api) {
     await page.addStyleTag({ url: "/tests/fixtures/no-hyphens.css" });
     const m = await measured(page);
     for (const p of m.problems) out.push(`live ${label}: ${p}`);
-    // The tiles wait in one line, so the header keeps the simulation's height.
-    if (header !== null && m.header !== header) out.push(`live ${label}: the header is ${m.header} px high, the simulation's ${header} px`);
+    // The tiles wait in one line, so the key figures keep the simulation's height.
+    if (header !== null && m.header !== header) out.push(`live ${label}: the key figures are ${m.header} px high, the simulation's ${header} px`);
     views += 1;
   };
   for (let step = 0; step <= 5; step++) {

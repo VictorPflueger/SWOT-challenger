@@ -65,6 +65,8 @@ export function riskMatrix({ issues, lang, lit = null, expected = false, id = "r
       h("div", { class: "vc-risk__grid" }, rows),
       h("p", { class: "vc-risk__axis vc-risk__axis--likelihood" }, t("s.challenge.likelihood"))),
     h("ul", { class: "vc-risk__key" }, ["low", "medium", "high", "critical"].map((b) => h("li", { dataset: { band: b } }, t(`p.band.key.${b}`)))),
+    // On a laptop the markers' numbers are named beside the chart; the issues themselves follow below it.
+    h("ol", { class: "risk-index", "aria-hidden": "true" }, issues.map((i) => h("li", { dataset: { lit: String(lit === i.id) } }, h("span", { class: "risk-index__no" }, issueNo(i)), h("span", {}, i.title)))),
     numbers(table));
 }
 
@@ -229,7 +231,7 @@ export function towsMatrix({ run, lang, selection, onToggle, open }) {
   // and WT mitigate one. The cell says so once, so the cards stay short.
   const cell = (type) => h("section", { class: "tows-cell", dataset: { type }, "aria-labelledby": `tows-${type}` },
     h("div", { class: "tows-cell__head" },
-      h("h3", { class: "tows-cell__title", id: `tows-${type}` }, h("span", { class: "tows-cell__code" }, type), " ", h("span", { class: "tows-cell__name" }, t(`s.strat.${type}`))),
+      h("h3", { class: "tows-cell__title", id: `tows-${type}` }, `${t(`s.strat.${type}`)} (${type})`),
       h("span", { class: "vc-tag vc-tag--sm tows-kind", dataset: { kind: KIND[type] } }, icon(KIND[type] === "advantage" ? "trend-up" : "shield"), t(`p.kind.${KIND[type]}`))),
     byType[type].length ? h("ul", { class: "tows-cards" }, byType[type].map(card)) : h("p", { class: "tows-empty" }, t("s.strat.empty")));
   const table = h("table", { class: "vc-table vc-table--compact" },
