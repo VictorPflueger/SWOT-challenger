@@ -281,7 +281,8 @@ export async function start() {
   // A panel with more below its edge fades out at the bottom, so nobody takes its last visible line for the end.
   function markMore() {
     const s = els.scroll;
-    s.dataset.more = String(s.scrollTop + s.clientHeight < s.scrollHeight - 4);
+    // Where the panel does not scroll (a phone: the page does), nothing fades.
+    s.dataset.more = String(getComputedStyle(s).overflowY !== "visible" && s.scrollTop + s.clientHeight < s.scrollHeight - 4);
   }
 
   // Where only the way on is left, the step's action draws the eye (Vici's vc-attention) after a few quiet

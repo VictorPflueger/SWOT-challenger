@@ -62,9 +62,9 @@ Audit 16 of 20, critique 29 of 40. Fixed: the phone's action and key figures, th
 
 Verdict not done, 7 of 10. Fixed: the garbled source citation, the agents numbered as the stepper numbers them, the report action's name. Declined: the subtitle under every claim (Vici's rule: one sentence under the header says what the tool does); the duplicate Run it live on Start (the live card explains the mode, the foot's button is the page's constant way in); the attention ring on the waiting action (Vici's vc-attention cue). The key figures from the first step and on the decision are the open question below.
 
-## Not run
+## Design audit (genjutsu:design-audit)
 
-genjutsu:design-audit: not installed in this project's sessions (genjutsu offers cast, paint and bunshin only).
+Its static script and checklist found nothing material: no layout animation, no perpetual motion, reduced motion handled, no AI-default patterns. Four minor findings, all fixed: the panel's fade no longer greys the last line on a phone, where the page scrolls instead; the TOWS cells sit on a lighter ground, so the kind tags show as chips in both themes; "on 5 of 6 issues" no longer breaks inside the count; the Assess lead no longer repeats the note on AI estimates under the IE matrix. For Vici: the neutral tag's background equals the sunken surface in light.
 
 ## Open question
 
