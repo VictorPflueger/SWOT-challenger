@@ -1,6 +1,6 @@
 // Both languages. English opens every first visit, whatever the browser's language; German is one click
 // away (brief 5.11). The choice: ?lang=de or ?lang=en in the address wins and becomes the stored choice;
-// otherwise the stored choice (localStorage "swot.lang"); otherwise English. <html lang> follows. A change
+// otherwise the stored choice ("swot.lang", which js/lang.js alone reads and writes); otherwise English. <html lang> follows. A change
 // re-renders every view through onLang(), without a reload.
 //
 // Every user-visible string lives in en.js and de.js under the same keys. Values may hold placeholders in
@@ -21,12 +21,15 @@ const HTML_LANG = { en: "en-GB", de: "de" };
 let lang = "en";
 const listeners = new Set();
 
+// The one file that may keep anything is js/lang.js (Vici's storage rule): it keeps the language choice
+// under STORAGE.lang and lends these two functions to the page. Without it, in Node.js or where storage is
+// blocked, the choice lasts this page only.
 function readStored() {
-  try { return localStorage.getItem(STORAGE.lang); } catch { return null; }
+  try { return globalThis.swotLang?.stored(STORAGE.lang) ?? null; } catch { return null; }
 }
 
 function store(value) {
-  try { localStorage.setItem(STORAGE.lang, value); } catch { /* storage blocked: the choice lasts this page only */ }
+  try { globalThis.swotLang?.store(STORAGE.lang, value); } catch { /* the choice lasts this page only */ }
 }
 
 function mark() {

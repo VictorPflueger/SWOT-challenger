@@ -18,6 +18,7 @@ import { APP_ROOT, REQUIRE_VICI, viciDir, launchBrowser, serveStatic, NETWORK_NO
 import EN from "../js/i18n/en.js";
 import DE from "../js/i18n/de.js";
 import { SECTORS, KPIS } from "../data/kpis.js";
+import { notAShortForm } from "./lib/prototype.mjs";
 
 const dir = viciDir();
 if (!dir) {
@@ -30,6 +31,17 @@ const { bylineProblems } = await lib("byline.mjs");
 const { writingProblems } = await lib("writing.mjs");
 const { aiNoticeProblems, canRunLive, AI_NOTICE } = await lib("ai.mjs");
 const { recordIdProblems } = await lib("ids.mjs");
+const { shortFormProblems, SHORT_FORM_ALLOW } = await lib("shortforms.mjs");
+const { exhibitProblems } = await lib("exhibit.mjs");
+const { countProblems } = await lib("counts.mjs");
+const { panelProblems } = await lib("panels.mjs");
+const { frameworkProblems } = await lib("framework.mjs");
+const { autoAdvanceProblems } = await lib("advance.mjs");
+const { provisionalProblems } = await lib("provisional.mjs");
+const { legacyNameProblems } = await lib("migration.mjs");
+// Each step's short forms, less what tests/lib/prototype.mjs shows is none.
+const shortForms = (body) => shortFormProblems(body).filter((x) => !notAShortForm((x.match(/short form "([^"]+)"/) || [])[1] || "", SHORT_FORM_ALLOW));
+const STEP_CHECKS = { exhibitProblems, countProblems, panelProblems, frameworkProblems, autoAdvanceProblems, provisionalProblems, shortForms };
 
 const read = (f) => readFileSync(path.join(APP_ROOT, f), "utf8");
 const html = read("index.html");
@@ -44,7 +56,7 @@ const IDS = new Set([...KPIS.map((k) => k.id), ...SECTORS.map((s) => s.id).filte
 
 // ---- the checks can fail ----------------------------------------------------------------------------
 control(guideProblems(html.replace(/<dialog\b[^>]*vc-guide[\s\S]*?<\/dialog>/g, "")).length > 0, "control: guideProblems catches a page without its guides");
-control(guideProblems(html.replace('<div class="kpis"', '<p class="vc-stat" data-vc-kpi="Strategies chosen" data-vc-kpi-de="Gewählte Strategien">2</p><div class="kpis"')).some((p) => /Strategies chosen|Gewählte Strategien/.test(p)), "control: guideProblems catches a key figure no How it works chapter explains");
+control(guideProblems(html.replace('<div class="vc-figures kpis"', '<p class="vc-stat" data-vc-kpi="Strategies chosen" data-vc-kpi-de="Gewählte Strategien">2</p><div class="vc-figures kpis"')).some((p) => /Strategies chosen|Gewählte Strategien/.test(p)), "control: guideProblems catches a key figure no How it works chapter explains");
 control(bylineProblems(html.replace(/href="https:\/\/victorpflueger\.github\.io\/VIP\/index\.html"/, 'href="#"')).length > 0, "control: bylineProblems catches a byline without the website link");
 control(writingProblems(page(["The challenge finds three issues — and prices them."])).length > 0 && writingProblems(page(["A seamless analysis."])).length > 0, "control: writingProblems catches an em dash and a stock word");
 control(recordIdProblems("<p>The red team looks at transport_logistics.cost_per_teu.</p>", [...IDS]).length > 0 && !recordIdProblems("<p>Cost per container moved rises.</p>", [...IDS]).length, "control: recordIdProblems catches a KPI id on a screen, and passes its name");
@@ -59,17 +71,19 @@ const kpis = [...html.matchAll(/\bdata-vc-kpi="([^"]+)" data-vc-kpi-de="([^"]+)"
 check(kpis.join("|") === "At stake a year / Jährlich auf dem Spiel|Items challenged / Beanstandete Punkte|Response to the market / Antwort auf den Markt|Session cost / Sitzungskosten", `the header marks four key figures, each in both languages (${kpis.join(", ")})`);
 const b = bylineProblems(html);
 check(!b.length, `the byline follows Vici's standard${b.length ? `: ${b.join("; ")}` : ""}`);
-check((html.match(/class="vc-byline"/g) || []).length === 1 && /<div class="intro">[\s\S]*?class="vc-byline"/.test(html), "the page carries one byline, in the strip under the header");
+check((html.match(/class="vc-byline"/g) || []).length === 1 && /<footer class="vc-screen__foot[^"]*">[\s\S]*?class="vc-byline"/.test(html), "the page carries one byline, at the end, in the screen's foot");
 const w = writingProblems(html);
 check(!w.length, `index.html keeps Vici's writing rules${w.length ? `: ${w.join("; ")}` : ""}`);
 // The page can reach the Claude API, so it must say it is an AI system: the Start panel says so beside
 // the live mode, which js/panels.js draws; the rendered checks below read it there.
 check(canRunLive(html), "the page can reach the Claude API, so the rendered page must carry the AI notice");
 check(DE["p.ai"] === AI_NOTICE.de && EN["p.ai"] === AI_NOTICE.en, `the notice uses Vici's fixed words in both languages ("${AI_NOTICE.de}")`);
-const header = (html.match(/<header class="app-header"[\s\S]*?<\/header>/) || [""])[0];
-check(/>SIMULATION</.test(header), "the header says SIMULATION, in capitals");
-check(/<p class="intro-text"[^>]*>[^<]{40,260}<\/p>/.test(html) && /fictional companies/.test(EN["p.strip"]) && /erfundene (Unternehmen|Firmen)/.test(DE["p.strip"]), "one sentence under the header says what the tool does and that its companies are fictional");
-check(/class="vc-cell vc-cell--lilac"[^>]*><span class="vc-icon vc-icon--scale">/.test(header), "the header shows the scale icon in a lilac hexagon");
+const header = (html.match(/<header class="vc-header[^"]*"[\s\S]*?<\/header>/) || [""])[0];
+check(/>SIMULATION</.test(header) && /<ol class="vc-stepper/.test(header), "the band says SIMULATION, in capitals, and carries the stepper");
+check(/<p class="claim-about"[^>]*>[^<]{40,260}<\/p>/.test(html) && /fictional companies/.test(EN["p.strip"]) && /erfundene (Unternehmen|Firmen)/.test(DE["p.strip"]), "one sentence under the header says what the tool does and that its companies are fictional");
+check(/<span class="vc-header__brand"><span class="vc-icon vc-icon--scale" aria-hidden="true"><\/span>/.test(header) && !/vc-cell/.test(html), "the band shows the scale icon on its own, in no cell");
+const legacy = [...legacyNameProblems(html), ...["css/app.css", "css/report.css", ...readdirSync(path.join(APP_ROOT, "js")).filter((f) => f.endsWith(".js")).map((f) => `js/${f}`)].flatMap((f) => legacyNameProblems(read(f)).map((x) => `${f}: ${x}`))];
+check(!legacy.length, `no Vici 1.x name in index.html, the stylesheets or the scripts${legacy.length ? `: ${legacy.slice(0, 6).join("; ")}` : ""}`);
 
 // ---- the page as rendered, in English and in German ---------------------------------------------------
 const browser = await launchBrowser();
@@ -86,6 +100,7 @@ try {
     // item and every strategy's details open, so the words the agents wrote are on screen too.
     const L = lang === "en" ? "English" : "German";
     const stepProblems = [];
+    const exhibitStep = [];
     let views = 0;
     for (const scenario of ["s1", "s2", "s3"]) {
       for (let step = 0; step <= 5; step++) {
@@ -96,10 +111,12 @@ try {
         const body = shown.replace(/<dialog\b[\s\S]*?<\/dialog>/g, "").replace(/<script[\s\S]*?<\/script>/g, "");
         for (const x of writingProblems(body)) stepProblems.push(`${scenario} step ${step}: ${x}`);
         for (const x of recordIdProblems(body, [...IDS])) stepProblems.push(`${scenario} step ${step}: ${x}`);
+        for (const [name, f] of Object.entries(STEP_CHECKS)) for (const x of f(body)) exhibitStep.push(`${scenario} step ${step} ${name}: ${x}`);
         views += 1;
       }
     }
     check(views === 18 && !stepProblems.length, `rendered in ${L}: all ${views} steps of the three scenarios keep the writing rules and show names, not record ids${stepProblems.length ? `: ${stepProblems.slice(0, 8).join("; ")}` : ""}`);
+    check(views === 18 && !exhibitStep.length, `rendered in ${L}: all ${views} steps pass Vici's exhibit, count, panel, framework, auto-advance, provisional and short-form checks${exhibitStep.length ? `: ${exhibitStep.slice(0, 8).join("; ")}` : ""}`);
     // The talk track's figures (data-fig) are the tiles' figures for Arvento Drives: before the decision
     // at Start, after the agents' recorded choice in the Summary.
     const figs = async (step) => {
@@ -123,7 +140,7 @@ try {
     await p.waitForSelector('html[data-boot="ready"]', { timeout: 20000 });
     await p.waitForTimeout(400);
     const view = await p.content();
-    check(/data-mode="live"[\s\S]{0,600}class="vc-tag vc-tag--feature ai-notice"[\s\S]{0,300}(You are interacting with an AI system|Sie interagieren mit einem KI-System)/.test(view), `rendered in ${L}: the AI notice stands in a lilac tag beside the live mode`);
+    check(/data-mode="live"[\s\S]{0,600}class="vc-tag vc-tag--feature ai-notice"[\s\S]{0,300}(You are interacting with an AI system|Sie interagieren mit einem KI-System)/.test(view), `rendered in ${L}: the AI notice stands in Vici's AI tag (vc-tag--feature) beside the live mode`);
     // The page in one language shows one guide: the other is out of its way (lang.js takes its
     // data-vc-guide-auto and its button), so Vici's guide check sees a one-language page.
     const other = lang === "en" ? "de" : "en";
@@ -152,6 +169,12 @@ try {
   await server.close();
   await browser.close();
 }
+
+// Vici's check-page.mjs on the page as served: every rule a script can decide.
+let pageOut = "";
+let pageCode = 0;
+try { pageOut = execFileSync(process.execPath, [path.join(dir, "integrations", "claude", "skills", "vici", "scripts", "check-page.mjs"), path.join(APP_ROOT, "index.html"), "--storage-allow", "js/lang.js"], { cwd: APP_ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); } catch (e) { pageCode = e.status || 1; pageOut = `${e.stdout || ""}${e.stderr || ""}`; }
+check(pageCode === 0 && /PAGE OK/.test(pageOut), `Vici's check-page.mjs passes index.html${pageCode === 0 ? "" : `: ${pageOut.split("\n").filter((l) => l.trim()).slice(-6).join(" | ")}`}`);
 
 // ---- the dictionaries and the documents ----------------------------------------------------------------
 for (const [lang, D] of [["en", EN], ["de", DE]]) {

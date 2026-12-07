@@ -1,6 +1,6 @@
 # SWOT Challenger: the five-minute demo
 
-Version 1.0.0. The English script first, then the same in German.
+Version 2.0.0. The English script first, then the same in German.
 
 ## English
 
@@ -13,7 +13,7 @@ Version 1.0.0. The English script first, then the same in German.
 | At stake a year | The expected cost of the issues the challenge priced, if nothing changes | €4.9m on 5 of 6 issues, then €3.3m, with an upside of €700k a year |
 | Items challenged | How many items of the SWOT the challenge questions | 6 of 14, then 2 of 6 addressed now |
 | Response to the market | The EFE score of Fred R. David's external factor evaluation; 2.50 is average | 1.60, then 2.55 |
-| Session cost | What a live run of this company costs | < €0.01, estimated, simulated run (the guide adds €0.08 on Thorough) |
+| Session cost | What a live run of this company costs | < €0.01, a live run's estimate; this replay costs €0 (the guide adds €0.08 on Thorough) |
 
 ### Before the call
 
@@ -24,17 +24,17 @@ Version 1.0.0. The English script first, then the same in German.
 
 ### The five minutes
 
-The guide's last chapter, *Show it in five minutes*, with Arvento Drives. Play walks the run and stops wherever you act, at **Your turn**. Space pauses; → or a clicker moves on, ← goes back.
+The guide's last chapter, *Show it in five minutes*, with Arvento Drives. Nothing moves on by itself: each step waits for you, and the action in **Your turn** opens the next one. → or a clicker moves on too, ← goes back. Each step names its figure in the claim at the top.
 
 1. **Point at the key figures.** (1 min)
    "Before anything runs, the case is on the table: €4.9m on 5 of 6 issues at stake a year."
 2. **Press Start the agents.** (1 min)
-   "The team wrote this SWOT. Lilac marks what the AI added."
-3. **Press Challenge this SWOT.** (1 min)
-   "Red marks 6 of 14 items, and a threat nobody listed joins the SWOT."
-4. **Keep the two strategies ticked and press Adopt these strategies.** (1 min)
+   "The team wrote this SWOT. Blue marks what the AI added."
+3. **Press Challenge this SWOT, then Next: what it costs.** (1 min)
+   "Red marks 6 of 14 items, and a threat nobody listed joins the SWOT. The Analyst prices each issue."
+4. **Press Next: the strategies, keep the two strategies ticked and press Adopt these strategies.** (1 min)
    "The response to the market rises from 1.60 to 2.55, past the average, and €3.3m a year is left at stake."
-5. **Read the summary, then press Download the report.** (1 min)
+5. **Press Next: the summary, read it, then press Download the report.** (1 min)
    "The AI wrote the words; every figure in them comes from the code. The report takes it all with you, with the footer on every page."
 
 ### Questions you will get
@@ -52,8 +52,8 @@ The guide's last chapter, *Show it in five minutes*, with Arvento Drives. Play w
 ### If something goes wrong
 
 - **The page stays on its loading screen.** It was opened from a file; use the published address or serve the folder over http.
-- **A live run stops early.** The right-hand column says why and what to do next; Play a simulation goes on with the demo.
-- **The page moved on while you talked.** Press ← to go back; Space pauses.
+- **A live run stops early.** The right-hand exhibit says why and what to do next; Back to a simulation goes on with the demo.
+- **You pressed once too often.** Press ← to go back; the step and its figures come back as they were.
 - **The PDF has no page numbers.** Firefox and Safari leave them out; save the PDF from Chrome or Edge.
 
 ## Deutsch
@@ -67,7 +67,7 @@ The guide's last chapter, *Show it in five minutes*, with Arvento Drives. Play w
 | Jährlich auf dem Spiel | Die erwarteten Kosten der bezifferten Probleme, wenn nichts geschieht | 4,9 Mio. € bei 5 von 6 Problemen, dann 3,3 Mio. €, mit einer Chance von 700 Tsd. € jährlich |
 | Beanstandete Punkte | Wie viele Punkte der SWOT die Prüfung infrage stellt | 6 von 14, dann 2 von 6 bearbeitet |
 | Antwort auf den Markt | Der EFE-Wert der externen Faktorbewertung nach Fred R. David; 2,50 ist der Durchschnitt | 1,60, dann 2,55 |
-| Sitzungskosten | Was ein Live-Lauf dieses Unternehmens kostet | < 0,01 €, geschätzt, simulierter Lauf (der Leitfaden nennt 0,08 € für Gründlich) |
+| Sitzungskosten | Was ein Live-Lauf dieses Unternehmens kostet | < 0,01 €, für einen Live-Lauf geschätzt; diese Wiedergabe kostet 0 € (der Leitfaden nennt 0,08 € für Gründlich) |
 
 ### Vor dem Termin
 
@@ -78,17 +78,17 @@ The guide's last chapter, *Show it in five minutes*, with Arvento Drives. Play w
 
 ### Die fünf Minuten
 
-Das letzte Kapitel von „So funktioniert's“, *In fünf Minuten vorführen*, mit Arvento Drives. Abspielen führt durch den Lauf und hält, wo Sie handeln, bei **Sie sind am Zug**. Die Leertaste hält an; → oder ein Presenter geht weiter, ← zurück.
+Das letzte Kapitel von „So funktioniert's“, *In fünf Minuten vorführen*, mit Arvento Drives. Nichts läuft von selbst weiter: Jeder Schritt wartet auf Sie, und die Aktion unter **Sie sind am Zug** öffnet den nächsten. → oder ein Presenter geht ebenfalls weiter, ← zurück. Jeder Schritt nennt seine Zahl in der Aussage oben.
 
 1. **Auf die Kennzahlen zeigen.** (1 min)
    „Bevor etwas läuft, liegt der Fall auf dem Tisch: jährlich 4,9 Mio. € bei 5 von 6 Problemen auf dem Spiel.“
 2. **Agenten starten drücken.** (1 min)
-   „Diese SWOT hat das Team geschrieben. Lila zeigt, was die KI ergänzt hat.“
-3. **Diese SWOT prüfen drücken.** (1 min)
-   „Rot markiert 6 von 14 Punkten, und ein Risiko, das niemand genannt hatte, kommt hinzu.“
-4. **Die zwei angehakten Strategien lassen und Diese Strategien übernehmen drücken.** (1 min)
+   „Diese SWOT hat das Team geschrieben. Blau zeigt, was die KI ergänzt hat.“
+3. **Diese SWOT prüfen drücken, dann Weiter: was es kostet.** (1 min)
+   „Rot markiert 6 von 14 Punkten, und ein Risiko, das niemand genannt hatte, kommt hinzu. Der Analyst beziffert jedes Problem.“
+4. **Weiter: die Strategien drücken, die zwei angehakten Strategien lassen und Diese Strategien übernehmen drücken.** (1 min)
    „Die Antwort auf den Markt steigt von 1,60 auf 2,55, über den Durchschnitt, und jährlich bleiben 3,3 Mio. € auf dem Spiel.“
-5. **Die Zusammenfassung lesen, dann Bericht herunterladen drücken.** (1 min)
+5. **Weiter: die Zusammenfassung drücken, sie lesen, dann Bericht herunterladen drücken.** (1 min)
    „Die Worte schreibt die KI; jede Zahl darin kommt aus dem Code. Der Bericht nimmt alles mit, mit der Fußzeile auf jeder Seite.“
 
 ### Fragen, die kommen
@@ -106,6 +106,6 @@ Das letzte Kapitel von „So funktioniert's“, *In fünf Minuten vorführen*, m
 ### Wenn etwas schiefgeht
 
 - **Die Seite bleibt beim Laden stehen.** Sie wurde als Datei geöffnet; die veröffentlichte Adresse nutzen oder den Ordner über http ausliefern.
-- **Ein Live-Lauf hält früh an.** Die rechte Spalte sagt, warum und was als Nächstes zu tun ist; Eine Simulation abspielen führt die Vorführung fort.
-- **Die Seite ist weitergelaufen, während Sie sprachen.** ← geht zurück; die Leertaste hält an.
+- **Ein Live-Lauf hält früh an.** Die rechte Abbildung sagt, warum und was als Nächstes zu tun ist; Zurück zu einer Simulation führt die Vorführung fort.
+- **Einmal zu oft gedrückt.** ← geht zurück; der Schritt und seine Zahlen kommen wieder, wie sie waren.
 - **Das PDF hat keine Seitenzahlen.** Firefox und Safari lassen sie weg; das PDF aus Chrome oder Edge speichern.

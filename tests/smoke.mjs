@@ -32,7 +32,12 @@ async function open(context, query = "") {
 }
 /** The text of every element that names a key, against the dictionary of `lang`. */
 async function untranslated(page, dict) {
-  const pairs = await page.$$eval("[data-i18n]", (els) => els.map((el) => [el.dataset.i18n, el.textContent]));
+  // The words as written: the long forms js/glossary.js adds after a short form are left out.
+  const pairs = await page.$$eval("[data-i18n]", (els) => els.map((el) => {
+    const copy = el.cloneNode(true);
+    for (const g of copy.querySelectorAll(".glossary-long")) g.remove();
+    return [el.dataset.i18n, copy.textContent];
+  }));
   return pairs.filter(([k, text]) => dict[k] !== text).map(([k, text]) => `${k}: "${text.slice(0, 40)}"`);
 }
 const guideOpen = (page) => page.evaluate(() => [...document.querySelectorAll("dialog.vc-guide")].filter((d) => d.open).map((d) => d.id));

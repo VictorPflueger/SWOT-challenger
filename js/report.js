@@ -84,7 +84,7 @@ export function reportNodes(ctx) {
     [tr("rp.meta.lang"), tr(`rp.lang.${lang}`)]
   ].filter(Boolean);
   const cover = h("section", { class: "vc-report__page vc-report__cover report-page--cover", "aria-labelledby": `${id}-title` },
-    h("p", { class: "vc-report__brand" }, h("span", { class: "vc-cell vc-cell--sm vc-cell--lilac", "aria-hidden": "true" }, scaleIcon()), APP.name),
+    h("p", { class: "vc-report__brand" }, scaleIcon(), APP.name),
     h("div", { class: "vc-report__heading" },
       H(0, { class: "vc-report__title", id: `${id}-title` }, tr("rp.title", { company: run.company.name })),
       h("p", { class: "vc-report__subtitle" }, headline),

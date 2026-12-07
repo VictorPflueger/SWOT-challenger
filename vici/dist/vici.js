@@ -2,10 +2,10 @@
  * Vici — small behaviours for the Vici design system.
  * No dependencies. Load with <script src="dist/vici.js" defer></script>.
  * Everything works without it except: theme toggle, tabs, toasts, dialog triggers,
- * the mobile header menu (without it the links stay visible), the How it works guide, menu positioning (menus
- * open centred), slider fill, carousel dots, table sorting, copy buttons and printing a report alone with its
- * footer (Vici.report). Tooltips work without it too; with it they move to the top layer, so no container can
- * clip them.
+ * the mobile header menu (without it the links stay visible), the How it works guide (with scripting off its
+ * chapters stand in the page instead), menu positioning (menus open centred), slider fill, carousel dots, table
+ * sorting, copy buttons, setting a key figure (Vici.figure) and printing a report alone with its footer
+ * (Vici.report). Tooltips work without it too; with it they move to the top layer, so no container can clip them.
  */
 (function () {
   'use strict';
@@ -353,8 +353,6 @@
     var left = Math.min(Math.max(8, center - w / 2), window.innerWidth - w - 8);
     tip.style.left = left + 'px';
     tip.style.top = top + 'px';
-    tip.style.setProperty('--_arrow-x', (center - left) + 'px');
-    tip.toggleAttribute('data-below', below);
   }
   function initTooltips(scope) {
     if (!popoverSupport) return;
@@ -365,16 +363,20 @@
       tip.setAttribute('popover', 'manual');
       var hideTimer = 0;
       var showTimer = 0;
-      function show() {
+      // The pointer waits a moment, so passing over a row of buttons doesn't flash their labels; the
+      // keyboard shows the label at once.
+      function open() {
+        if (anchor.hasAttribute('data-dismissed') || !anchor.isConnected || tip.matches(':popover-open')) return;
+        tip.showPopover();
+        placeTooltip(tip, anchor);
+        openTips.push([tip, anchor]);
+      }
+      function show(delay) {
         window.clearTimeout(hideTimer);
         if (anchor.hasAttribute('data-dismissed') || tip.matches(':popover-open')) return;
         window.clearTimeout(showTimer);
-        showTimer = window.setTimeout(function () {
-          if (anchor.hasAttribute('data-dismissed') || !anchor.isConnected) return;
-          tip.showPopover();
-          placeTooltip(tip, anchor);
-          openTips.push([tip, anchor]);
-        }, 100);
+        if (delay) showTimer = window.setTimeout(open, delay);
+        else open();
       }
       function hide(delay) {
         window.clearTimeout(showTimer);
@@ -385,9 +387,9 @@
         }, delay);
       }
       tip.__vcHide = function () { hide(0); };
-      anchor.addEventListener('mouseenter', show);
+      anchor.addEventListener('mouseenter', function () { show(100); });
       anchor.addEventListener('mouseleave', function () { if (!anchor.contains(document.activeElement)) hide(150); });
-      anchor.addEventListener('focusin', show);
+      anchor.addEventListener('focusin', function () { show(0); });
       anchor.addEventListener('focusout', function (e) { if (!anchor.contains(e.relatedTarget) && !anchor.matches(':hover')) hide(0); });
       // Using the control answers the tooltip: it closes until the pointer or focus leaves. A tap
       // on a phone never shows it, and a menu that the button opens isn't covered by it.
@@ -404,8 +406,8 @@
   window.addEventListener('scroll', placeOpenTips, true);
 
   /* ------------------------------------------------------- scroll regions */
-  // Tables, charts and code that scroll must be reachable by keyboard (WCAG 2.1.1): while a
-  // wrapper actually overflows it becomes focusable. When it has a caption or chart title it is
+  // Tables, charts, code, a screen's exhibits and the band's steps that scroll must be reachable by keyboard (WCAG 2.1.1):
+  // while a wrapper actually overflows it becomes focusable. When it has a caption or chart title it is
   // also a named region (names are kept unique); otherwise it stays an unnamed, focusable box.
   var regionNames = {};
   function regionLabel(el) {
@@ -421,7 +423,8 @@
     if (scrolls && !el.hasAttribute('tabindex')) {
       el.setAttribute('tabindex', '0');
       el.__vcRegion = true;
-      if (el.tagName !== 'PRE' && !el.hasAttribute('role') && !el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) {
+      // A screen's body holds every exhibit, so the first caption inside it would misname it: it is only made focusable.
+      if (el.tagName !== 'PRE' && !el.classList.contains('vc-screen__body') && !el.hasAttribute('role') && !el.hasAttribute('aria-label') && !el.hasAttribute('aria-labelledby')) {
         if (el.__vcLabel === undefined) el.__vcLabel = regionLabel(el);
         if (el.__vcLabel) {
           el.setAttribute('role', 'region');
@@ -436,13 +439,47 @@
     }
   }
   var regionObserver = typeof ResizeObserver === 'function'
-    ? new ResizeObserver(function (entries) { entries.forEach(function (en) { syncScrollRegion(en.target); }); })
+    ? new ResizeObserver(function (entries) {
+      entries.forEach(function (en) {
+        syncScrollRegion(en.target);
+        if (en.target.__vcSteps) revealStep(en.target);
+      });
+    })
     : null;
+
+  // The run's steps on the band scroll sideways where they don't fit (a phone). The step on show is
+  // kept in view: at start-up, once the fonts are in, when the band changes size and when the run
+  // moves on to another step.
+  var BAND_STEPS = '.vc-band .vc-stepper, .vc-header .vc-stepper';
+  function revealStep(list) {
+    var step = list.querySelector('[aria-current="step"], .vc-step--current');
+    if (!step || list.scrollWidth <= list.clientWidth + 1) return;
+    var box = list.getBoundingClientRect();
+    var at = step.getBoundingClientRect();
+    if (at.left >= box.left - 1 && at.right <= box.right + 1) return;
+    list.scrollLeft += at.left + at.width / 2 - (box.left + box.width / 2);
+  }
+  var stepObserver = typeof MutationObserver === 'function'
+    ? new MutationObserver(function (records) {
+      records.forEach(function (rec) {
+        var list = rec.target.closest && rec.target.closest('.vc-stepper');
+        if (list && list.__vcSteps) revealStep(list);
+      });
+    })
+    : null;
+  function initBandSteps(list) {
+    list.__vcSteps = true;
+    revealStep(list);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { revealStep(list); });
+    if (stepObserver) stepObserver.observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'class'] });
+  }
+
   function initScrollRegions(scope) {
-    $all('.vc-table-wrap, .vc-chart__plot, pre', scope).forEach(function (el) {
+    $all('.vc-table-wrap, .vc-chart__plot, pre, .vc-screen__body, ' + BAND_STEPS, scope).forEach(function (el) {
       if (el.__vcScroll) return;
       el.__vcScroll = true;
       syncScrollRegion(el);
+      if (el.matches(BAND_STEPS)) initBandSteps(el);
       if (regionObserver) regionObserver.observe(el);
     });
   }
@@ -459,10 +496,12 @@
       var dots = [];
       if (dotsWrap) {
         dotsWrap.innerHTML = '';
+        // Each dot's name, in the page's language: data-vc-carousel-dot="Folie {n} von {total}" on the carousel.
+        var dotName = car.getAttribute('data-vc-carousel-dot') || 'Show slide {n} of {total}';
         slides.forEach(function (slide, i) {
           var b = document.createElement('button');
           b.type = 'button';
-          b.setAttribute('aria-label', 'Show slide ' + (i + 1) + ' of ' + slides.length);
+          b.setAttribute('aria-label', dotName.replace('{n}', String(i + 1)).replace('{total}', String(slides.length)));
           b.addEventListener('click', function () { go(i); });
           dotsWrap.appendChild(b);
           dots.push(b);
@@ -605,7 +644,9 @@
   }
   /**
    * Vici.copy(text, button?) copies text and resolves to true or false. A given button gets
-   * data-vc-copied for two seconds and fires a `vc:copy` event ({ text, ok }) when done.
+   * data-vc-copied for 1.6 seconds and fires a `vc:copy` event ({ text, ok }) when done. A button with
+   * a name says how it went meanwhile, in the page's language from data-vc-copy-done and
+   * data-vc-copy-failed ("Copied" and "Copy failed" without them).
    */
   function copyText(text, button) {
     var value = text == null ? '' : String(text);
@@ -613,7 +654,7 @@
       if (button) {
         var original = button.getAttribute('data-vc-label') || button.getAttribute('aria-label') || '';
         button.setAttribute('data-vc-copied', ok ? 'true' : 'false');
-        if (original) button.setAttribute('aria-label', ok ? 'Copied' : 'Copy failed');
+        if (original) button.setAttribute('aria-label', ok ? (button.getAttribute('data-vc-copy-done') || 'Copied') : (button.getAttribute('data-vc-copy-failed') || 'Copy failed'));
         window.setTimeout(function () {
           button.removeAttribute('data-vc-copied');
           if (original) button.setAttribute('aria-label', original);
@@ -643,9 +684,15 @@
   function zoneOf(target) {
     return target instanceof Element ? target.closest('[data-vc-dropzone]') : null;
   }
-  function fileSize(bytes) {
-    if (bytes >= 1048576) return (Math.round(bytes / 104857.6) / 10) + ' MB';
-    return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+  // A file's size, its number written in the language of the zone or the page ("1,5 MB" in German).
+  function fileSize(bytes, zone) {
+    var host = zone.closest('[lang]');
+    var lang = (host && host.getAttribute('lang')) || undefined;
+    var number = function (n) {
+      try { return new Intl.NumberFormat(lang, { maximumFractionDigits: 1 }).format(n); } catch (e) { return String(n); }
+    };
+    if (bytes >= 1048576) return number(Math.round(bytes / 104857.6) / 10) + ' MB';
+    return number(Math.max(1, Math.round(bytes / 1024))) + ' KB';
   }
   function listFiles(zone, files) {
     var list = zone.querySelector('.vc-dropzone__files');
@@ -664,7 +711,7 @@
       name.textContent = file.name;
       var meta = document.createElement('span');
       meta.className = 'vc-dropzone__meta';
-      meta.textContent = fileSize(file.size);
+      meta.textContent = fileSize(file.size, zone);
       body.appendChild(name);
       body.appendChild(meta);
       var remove = document.createElement('button');
@@ -1107,7 +1154,8 @@
     var g = guideParts(dlg);
     if (!g) return;
     g.opener = opener || document.activeElement;
-    if (!dlg.open) dlg.showModal();
+    // A new opening starts without the value an earlier close left, so Escape reports "" in vc:guideclose.
+    if (!dlg.open) { dlg.returnValue = ''; dlg.showModal(); }
     showChapter(dlg, chapterIndex(g, chapter), false);
     if (g.next) g.next.focus();
   }
@@ -1205,8 +1253,9 @@
       return;
     }
 
+    // A chip or toggle button that is disabled, or aria-disabled, stays as it is, from the keyboard too.
     var pressable = t.closest('.vc-chip[aria-pressed], .vc-button--toggle[aria-pressed]');
-    if (pressable && !pressable.disabled) {
+    if (pressable && !pressable.disabled && pressable.getAttribute('aria-disabled') !== 'true') {
       pressable.setAttribute('aria-pressed', String(pressable.getAttribute('aria-pressed') !== 'true'));
     }
   });
@@ -1239,10 +1288,69 @@
   document.addEventListener('mouseout', clearDismissed);
   document.addEventListener('focusout', clearDismissed);
 
+  /* ---------------------------------------------------------- key figures */
+  // Vici.figure(el, text, options) sets a key figure and puts the highlighter on it, as a decision that moved
+  // it should: base.css draws the mark left to right for --vc-highlight-duration, and under reduced motion it
+  // is simply there. el is a key figure (.vc-stat or [data-vc-kpi]), its value, any other element, or an id.
+  // text replaces the figure's number and keeps the units beside it (.vc-stat__unit after the number,
+  // .vc-stat__unit--before in front of it) and the old value a page strikes through in front (s.vc-stat__was);
+  // leave it out to mark the figure as it stands. With { mark: false } the figure is set without a mark, and loses
+  // one it had. el may also be a mark of its own, such as the figure in a claim: it takes the new words and draws
+  // again, keeping its id, instead of taking a second mark inside it.
+  // The figure that changed carries data-vc-changed while it is marked. Returns the mark, or the text node.
+  function figure(el, text, options) {
+    var target = typeof el === 'string' ? document.getElementById(el) : el;
+    if (!target || !target.closest) return null;
+    var host = target.closest('.vc-stat, [data-vc-kpi]') || target;
+    var value = target.matches('.vc-stat, [data-vc-kpi]') ? (target.querySelector('.vc-stat__value') || target) : target;
+    var marked = !(options && options.mark === false);
+    // A new mark each time, so the stroke draws again; the attribute goes once it has drawn, so moving the
+    // figure later never replays it. Under reduced motion there is nothing to draw.
+    var draw = function (m) {
+      if (reducedMotion()) return m;
+      m.setAttribute('data-vc-draw', '');
+      m.addEventListener('animationend', function () { m.removeAttribute('data-vc-draw'); }, { once: true });
+      return m;
+    };
+    if (value.nodeName === 'MARK') {
+      var words = text !== undefined && text !== null ? String(text) : value.textContent;
+      var next = marked ? value.cloneNode(false) : document.createTextNode(words);
+      if (marked) { next.removeAttribute('data-vc-draw'); next.textContent = words; draw(next); }
+      value.parentNode.replaceChild(next, value);
+      if (host !== value) { if (marked) host.setAttribute('data-vc-changed', ''); else host.removeAttribute('data-vc-changed'); }
+      return next;
+    }
+    var unit = null;
+    var lead = null;
+    var was = null;
+    var number = '';
+    for (var n = value.firstChild; n; n = n.nextSibling) {
+      if (n.nodeType === 1 && n.classList.contains('vc-stat__unit--before')) lead = lead || n;
+      else if (n.nodeType === 1 && n.classList.contains('vc-stat__unit')) unit = unit || n;
+      else if (n.nodeType === 1 && n.classList.contains('vc-stat__was')) was = was || n;
+      else number += n.textContent;
+    }
+    if (text !== undefined && text !== null) number = String(text);
+    else number = number.trim();
+    Array.prototype.slice.call(value.childNodes).forEach(function (c) { if (c !== unit && c !== lead && c !== was) value.removeChild(c); });
+    var node;
+    if (marked) {
+      node = draw(document.createElement('mark'));
+      node.textContent = number;
+      host.setAttribute('data-vc-changed', '');
+    } else {
+      node = document.createTextNode(number);
+      host.removeAttribute('data-vc-changed');
+    }
+    value.insertBefore(node, lead ? lead.nextSibling : (unit || null));
+    return node;
+  }
+
   window.Vici = {
-    version: '1.0.0',
+    version: '2.0.0',
     init: init,
     toast: toast,
+    figure: figure,
     theme: { get: resolvedTheme, set: setTheme },
     copy: copyText,
     report: { prepare: prepareReport, print: printReport, html: reportHtml },

@@ -4,7 +4,9 @@
  * script leaves data-vc-guide-auto only on the guide in the page's language, so that is the one vici.js
  * opens by itself, and shows only that guide's header button. A plain script at the end of the body,
  * not deferred: it has to run after the guides are parsed and before vici.js. Taken from the Sovereignty
- * Assessment 2.0.0; only the storage key changed.
+ * Assessment 2.0.0; only the storage key changed. It is the one file of the page that uses web storage
+ * (Vici's storage rule, check-page.mjs --storage-allow js/lang.js): js/i18n/index.js keeps the choice
+ * through window.swotLang, which this script lends it.
  */
 (function () {
   "use strict";
@@ -16,6 +18,10 @@
   } catch (e) {
     /* no URLSearchParams or storage is blocked: English */
   }
+  window.swotLang = {
+    stored: function (key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } },
+    store: function (key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* blocked: this page only */ } }
+  };
   var root = document.documentElement;
   root.setAttribute("lang", lang === "de" ? "de" : "en-GB");
   root.setAttribute("data-lang", lang);

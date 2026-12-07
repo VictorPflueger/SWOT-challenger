@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: VictorPflueger/ViciDesign
-          ref: d04a318a534e891fe91a2773c0afa737500510a9
+          ref: bc5a0e6c168528a2f8efdf2c28bbffa9fde5f235
           path: ViciDesign
       # The Prototype Ideator at the commit whose reader the handoff file was built for: the handoff and
       # report suites read every file with its js/handoff.js.
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: VictorPflueger/ViciDesign
-          ref: d04a318a534e891fe91a2773c0afa737500510a9
+          ref: bc5a0e6c168528a2f8efdf2c28bbffa9fde5f235
           path: ViciDesign
       # The Prototype Ideator at the commit whose reader the handoff file was built for: the handoff and
       # report suites read every file with its js/handoff.js.
@@ -99,7 +99,7 @@ jobs:
       - run: npm install -g playwright@1.56.0 && npx playwright install --with-deps chromium
       - name: Browser suites
         working-directory: app
-        run: NODE_PATH="$(npm root -g)" node tests/run-all.mjs --require-vici --require-ideator vici smoke presenter layout access hexagon live report
+        run: NODE_PATH="$(npm root -g)" node tests/run-all.mjs --require-vici --require-ideator vici smoke presenter layout access corners live report
         env:
           SWOT_TEST_OUT: ${{ runner.temp }}/swot-challenger-tests
           IDEATOR_DIR: ${{ github.workspace }}/ideator

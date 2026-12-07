@@ -36,7 +36,7 @@ function append(el, children) {
 /** One of Vici's icons, hidden from screen readers: the words beside it carry the meaning. */
 export const icon = (name, extra = "") => h("span", { class: ["vc-icon", `vc-icon--${name}`, extra], "aria-hidden": "true" });
 
-/** Vici's small tag. tone: feature (lilac, the AI), danger (coral), success (sage), or none. */
+/** Vici's small tag. tone: feature (the AI), danger, success, or none. */
 export const tag = (text, tone = "", extra = "") => h("span", { class: ["vc-tag", "vc-tag--sm", tone ? `vc-tag--${tone}` : "", extra] }, text);
 
 /** Empties an element and fills it with new children. */

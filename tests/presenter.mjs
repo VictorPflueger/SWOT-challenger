@@ -1,10 +1,10 @@
 // The presenter in Chromium, with every request to another host blocked (AC-04 to AC-07, AC-17):
 //   PRESENTER  each scenario plays from Start to Summary in English and German, by its own actions, with
 //              the SIMULATION tape and the fictional-company label on every step; steps move by click,
-//              by key and by address (?scenario=s2&step=4); Play stays 7 to 14 seconds on a step, holds
-//              while a dialog is open and stops where the person acts (on a fake clock, so it runs in
-//              seconds); and a choice other than the recorded one gives tiles equal to the engine's
-//              figures for that choice;
+//              by key and by address (?scenario=s2&step=4); and a choice other than the recorded one
+//              gives tiles equal to the engine's figures for that choice;
+//   IDLE       nothing moves on by itself: every step, left alone for 30 seconds (on a fake clock, so it
+//              runs in seconds), is still that step, with no countdown, timer bar or Play;
 //   TILES      the key figures answer first: before a scenario plays, each tile shows that scenario's value
 //              and what it rests on; the decision strikes the old value through beside the new one, in
 //              both languages;
@@ -16,7 +16,7 @@
 //              the exchange rate with its date, and that a score is a structured judgement, in both
 //              languages.
 // Vici's checks come from a ViciDesign checkout (VICI_DIR, or ../ViciDesign); --require-vici fails
-// without one. Prints PRESENTER OK, TILES OK, GRID OK, METHOD OK and ALL PRESENTER CHECKS OK.
+// without one. Prints PRESENTER OK, IDLE OK, TILES OK, GRID OK, METHOD OK and ALL PRESENTER CHECKS OK.
 // Usage: node tests/presenter.mjs [--require-vici]
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -29,7 +29,7 @@ import EN from "../js/i18n/en.js";
 import DE from "../js/i18n/de.js";
 
 const DICT = { en: EN, de: DE };
-const sections = { PRESENTER: [], TILES: [], GRID: [], METHOD: [] };
+const sections = { PRESENTER: [], IDLE: [], TILES: [], GRID: [], METHOD: [] };
 const check = (section, ok, what) => sections[section].push([!!ok, what]);
 
 const dir = viciDir();
@@ -123,10 +123,9 @@ try {
     await page.keyboard.press("ArrowRight");
     const blocked = await state(page);
     const told = (await text(page, "#announce")).trim();
-    const nextDisabled = await page.$eval("#btn-next", (b) => b.disabled);
     const summaryDisabled = await page.$eval('#steps .vc-step__button[data-step="5"]', (b) => b.disabled);
     check("PRESENTER", clicked.step === 2 && right.step === 3 && up.step === 2, `a click on a step, the right arrow and PageUp move between steps (${clicked.step}, ${right.step}, ${up.step})`);
-    check("PRESENTER", blocked.step === 4 && nextDisabled && summaryDisabled, "Next, the arrow keys and the step bar cannot pass the open decision");
+    check("PRESENTER", blocked.step === 4 && summaryDisabled, "the arrow keys and the step bar cannot pass the open decision");
     check("PRESENTER", told === EN["p.decide.first"], `the right arrow at the open decision tells a screen reader to decide first ("${told}")`);
     const url = new URL(page.url());
     check("PRESENTER", url.searchParams.get("scenario") === "s2" && url.searchParams.get("step") === "4", `the address follows the presenter (${url.search})`);
@@ -136,43 +135,44 @@ try {
     await context.close();
   }
 
-  // Play on a fake clock: 7 to 14 seconds a step, holds under a dialog, stops where the person acts.
+  // Nothing moves on by itself (Vici 2.0, "No auto-advance"): each step of each scenario, opened and left
+  // alone for 30 seconds on a fake clock, is still that step, with no countdown, no Play and no timer
+  // bar; the step's action may draw the eye, never press itself. In German for one scenario too.
   {
     const { context, page } = await newPage({ clock: true });
-    await open(page, "lang=en&scenario=s2");
-    await page.click("#btn-play");
-    await page.clock.runFor(1000);
-    const started = await state(page);
-    await page.clock.runFor(30000);
-    const waited = await state(page);
-    check("PRESENTER", started.step === 1 && started.playing && waited.step === 1, `Play starts the agents on the first screen and stops at Complete, where the person acts (${started.step}, then ${waited.step} after 30 s)`);
-    await page.click("#btn-cta");
-    const dwell = async (from) => {
-      let ms = 0;
-      while (ms < 20000) {
-        await page.clock.runFor(250);
-        ms += 250;
-        if ((await state(page)).step !== from) return ms;
+    const moved = [];
+    let views = 0;
+    for (const [lang, ids] of [["en", ["s1", "s2", "s3"]], ["de", ["s2"]]]) {
+      for (const id of ids) {
+        for (let step = 0; step <= 5; step++) {
+          await open(page, `lang=${lang}&scenario=${id}&step=${step}`);
+          const before = await state(page);
+          const url = page.url();
+          await page.clock.runFor(30500);
+          const after = await state(page);
+          const shown = await page.evaluate(() => {
+            const main = document.getElementById("main").cloneNode(true);
+            for (const d of main.querySelectorAll("dialog")) d.remove();
+            return { words: main.textContent.replace(/\s+/g, " "), bars: document.querySelectorAll("progress:not([hidden]), .vc-progress:not([hidden]), [role='timer']").length, play: !!document.getElementById("btn-play") };
+          });
+          const countdown = /\b(?:next|weiter)\s+in\s+\d+\s?s\b|\bin\s+\d+\s?(?:s|sek(?:unden)?|seconds)\b/i.test(shown.words);
+          views += 1;
+          if (after.step !== before.step || page.url() !== url || countdown || shown.bars || shown.play) moved.push(`${lang} ${id} step ${step}: ${before.step} to ${after.step}${countdown ? ", a countdown" : ""}${shown.bars ? ", a timer bar" : ""}${shown.play ? ", a Play button" : ""}`);
+        }
       }
-      return ms;
-    };
-    const d2 = await dwell(2);
-    const d3 = await dwell(3);
-    const at4 = await state(page);
-    await page.clock.runFor(30000);
-    const still4 = await state(page);
-    check("PRESENTER", d2 >= 7000 && d2 <= 14250 && d3 >= 7000 && d3 <= 14250, `Play stays 7 to 14 seconds on a step (Challenge ${d2 / 1000} s, Assess ${d3 / 1000} s)`);
-    check("PRESENTER", at4.step === 4 && still4.step === 4 && still4.playing, "Play stops at the decision and waits there");
-    await page.click("#btn-cta");
-    await page.click(".method-open");
-    await page.clock.runFor(20000);
-    const covered = await state(page);
-    await page.keyboard.press("Escape");
-    const d4 = await dwell(4);
-    const ended = await state(page);
-    const replay = await page.$eval("#btn-play", (b) => b.dataset.state);
-    check("PRESENTER", covered.step === 4 && d4 >= 7000 && d4 <= 14250, `Play holds while the Method dialog is open, then reads the adopted step (${d4 / 1000} s)`);
-    check("PRESENTER", ended.step === 5 && !ended.playing && replay === "replay", "the Summary ends the story: Play stops and its button offers Replay");
+    }
+    // The control: a timer planted on a step, pressing its action after 10 seconds, is caught.
+    await open(page, "lang=en&scenario=s2&step=2");
+    const planted = await state(page);
+    await page.evaluate(() => setTimeout(() => document.getElementById("btn-cta").click(), 10000));
+    await page.clock.runFor(30500);
+    check("IDLE", (await state(page)).step !== planted.step, "control: a timer planted to press the step's action is caught by the same 30-second wait");
+    check("IDLE", views === 24 && !moved.length, `each of the ${views} steps, left alone for 30 seconds, stays where it is, with no countdown, timer bar or Play${moved.length ? `: ${moved.join("; ")}` : ""}`);
+    // Left alone, the step's action draws the eye after a few seconds and is still not pressed.
+    await open(page, "lang=en&scenario=s2&step=2");
+    await page.clock.runFor(30500);
+    const cue = await page.$eval("#btn-cta", (b) => b.classList.contains("vc-attention"));
+    check("IDLE", cue && (await state(page)).step === 2, "after 30 seconds alone the step's action carries Vici's attention cue, and the step has not moved");
     await context.close();
   }
 

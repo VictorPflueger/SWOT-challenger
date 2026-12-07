@@ -30,7 +30,7 @@ const SUITES = [
   { id: "presenter", what: "the presenter in Chromium: every scenario from Start to Summary in both languages, Play, the address, the tiles, the grid, the Method dialog", file: "tests/presenter.mjs", browser: true, vici: true },
   { id: "layout", what: "the layout at 1920 × 1080, 1440 × 900, 1366 × 768 and 1280 × 720, both themes and languages, every step and the live screens: nothing cut, nothing hidden, nothing scrolls sideways, targets at least 24 px and the primary actions at least 40 px", file: "tests/layout.mjs", browser: true },
   { id: "access", what: "the keyboard alone runs the simulation and a live run in both languages with a focus ring on every stop; reduced motion stills everything but Vici's spinner", file: "tests/access.mjs", browser: true },
-  { id: "hexagon", what: "nothing round: the app's files, and the rendered page in both themes", file: "tests/hexagon.mjs", browser: true },
+  { id: "corners", what: "square corners: the app's files through Vici's shape checks, and the rendered page in both themes", file: "tests/corners.mjs", browser: true, vici: true },
   { id: "live", what: "the live run against a scripted stand-in for the API: requests, repair, Abort, cap and meter, errors and retries, the dialog, research, the check, nothing kept, the screens nobody demos, Save run as simulation, a figure set aside", file: "tests/live.mjs", browser: true, vici: true },
   { id: "report", what: "the report and its downloads: the PDF's footer on every page, the HTML file that loads nothing, the file for the Prototype Ideator, the tiles' figures, the Summary step, a live run's report, the file names", file: "tests/report.mjs", browser: true, ideator: true }
 ];

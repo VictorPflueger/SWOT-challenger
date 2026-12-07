@@ -1,133 +1,101 @@
-/* SWOT Challenger: the page around Vici (vici/dist/vici.min.css, loaded first).
+/* SWOT Challenger: the page around Vici 2.0 (vici/dist/vici.min.css, loaded first).
  *
  * Vici sits in cascade layers, so these unlayered rules refine it without !important. They use Vici's
- * semantic tokens and type scale, which switch with the theme. What each colour means (PLAN.md, 5.3):
+ * roles and type scale, which switch with the theme, and keep its corners square. What each colour means:
  *   merlot (--vc-accent)    you: the active language, your turn, the one primary action
- *   lilac (--vc-feature-*)  the AI: what it wrote or estimated, the AI notice
- *   coral, sage             an item challenged, an item addressed (Vici's framework view)
- *   ink                     everything else, the four fields of the SWOT included
- * The header, the strip and the boot screen follow the Sovereignty Assessment 2.0.0 (PLAN.md, 2.2).
+ *   info (--vc-info-*)      the AI: what it wrote or estimated, with the sparkle, and the AI notice
+ *   danger, success         an item challenged, an item addressed (Vici's framework view)
+ *   ink and grey            everything else, the four fields of the SWOT included
+ * The screen is Vici's exhibit (vc-screen): the band, the claim with the key figures, two numbered
+ * exhibits, the decision bar and the byline in the foot.
  */
 
-:root { --hit: 44px; --fs-kpi: var(--vc-font-size-3xl); }
+:root { --hit: 44px; }
 
-/* Never below Vici's sizes (16 px at 1280 px wide), a little larger on a 1920 projector. */
-html { font-size: clamp(100%, 0.48vw + 50%, 112.5%); }
-::selection { background: var(--vc-accent-soft); color: var(--vc-on-accent-soft); }
+::selection { background: var(--vc-highlight); color: var(--vc-text); }
 :is(input, textarea) { caret-color: var(--vc-accent); }
 
-.app-shell {
-  height: 100vh;
-  height: 100dvh;
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr);
-  background: var(--vc-bg);
-}
 .app-shell * { scrollbar-width: thin; scrollbar-color: var(--vc-border) transparent; }
 .vc-skip-link { position: fixed; z-index: 4000; }
 
-/* ---------------------------------------------------------------- header and the strip under it */
+/* ---------------------------------------------------------------- the band */
 
-.app-header {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
-  align-items: center;
-  gap: 16px;
-  min-height: 84px;
-  padding: 8px 16px 8px 18px;
-  background: var(--vc-surface);
-  border-bottom: 1px solid var(--vc-border-subtle);
-}
-.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.brand-name { font-family: var(--vc-font-display); font-weight: var(--vc-weight-display); font-size: var(--vc-font-size-2xl); letter-spacing: var(--vc-tracking-heading); line-height: 1.05; white-space: nowrap; }
-.header-actions { display: flex; align-items: center; gap: 8px 10px; min-width: 0; }
-.header-actions .vc-button, .header-actions .vc-icon-button { --_h: 40px; white-space: nowrap; }
-.mode-tag.vc-tag { cursor: help; letter-spacing: 0.04em; }
-.lang-switch .vc-button { --_h: 40px; min-width: 2.75rem; justify-content: center; }
+.band .vc-header__inner { column-gap: var(--vc-space-3); padding-inline: var(--vc-space-4); }
+.band .vc-header__brand { white-space: nowrap; }
+.mode-tag.vc-tag { cursor: help; }
+.lang-switch .vc-button { min-width: 2.5rem; justify-content: center; }
 .lang-switch .vc-button[aria-pressed="true"] { background: var(--vc-accent); border-color: var(--vc-accent); color: var(--vc-on-accent); }
+/* The run's six steps: a click, the arrow keys or a clicker move between them; a step not reached yet is off. */
+.steps.vc-stepper { flex: 1 1 auto; min-width: 0; margin: 0; }
+.steps .vc-step { min-width: 0; }
+.steps .vc-step__button { min-height: 40px; }
+.steps .vc-step__button:disabled { cursor: default; opacity: 0.55; }
+.steps .vc-step__label { white-space: nowrap; }
+.steps .vc-step__hint { white-space: nowrap; }
+/* Where the person acts, the step's hint says so in merlot. */
+.steps .vc-step[data-turn="yours"] .vc-step__hint { font-weight: var(--vc-weight-semibold); }
 
-/* The figures take the rest of the header and shrink before anything else does: a long name wraps. */
-.kpis { display: flex; align-items: stretch; justify-content: flex-end; gap: 8px; min-width: 0; }
-/* A tile never gets narrower than its longest word (Sitzungskosten), so no word runs over its edge. */
-.kpi.vc-stat { flex: 0 1 auto; justify-content: flex-start; gap: 1px; min-width: min-content; max-width: 15rem; padding: 6px 14px 7px; transition: background-color 0.3s ease, border-color 0.3s ease; }
-/* At stake a year shows its old value beside the new one after the decision, on one line. */
-#kpi-stake.kpi.vc-stat { max-width: 18rem; }
-.kpi .vc-stat__label { line-height: 1.2; }
-.kpi-value.vc-stat__value { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 0.3em; font-size: var(--fs-kpi); line-height: 1.1; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* ---------------------------------------------------------------- the claim and the key figures */
+
+.claim { flex: 1 1 26rem; min-width: 0; }
+.story-title:focus { outline: none; }
+.story-title:focus-visible { outline: 2px solid var(--vc-focus); outline-offset: 4px; }
+.story-lead { margin: 0 0 var(--vc-space-3); max-width: 70ch; color: var(--vc-text-muted); text-wrap: pretty; }
+.story-lead:empty { display: none; }
+.claim-about { margin: var(--vc-space-1) 0 0; max-width: 70ch; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+/* A key figure never gets narrower than its longest word (Sitzungskosten), so no word runs over its edge. */
+.kpi.vc-stat { min-width: min-content; }
+.kpi-value.vc-stat__value { font-variant-numeric: tabular-nums; }
 /* Before a run the value only waits: quieter than a figure, so nobody reads it as one. */
 .kpi-value[data-state="waiting"] { color: var(--vc-text-subtle); }
-.kpi-reserve.vc-stat__unit { flex-basis: 100%; visibility: hidden; }
-.kpi-note.vc-stat__note { max-width: 13rem; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); line-height: 1.3; text-wrap: balance; font-variant-numeric: tabular-nums; }
-.kpi.vc-tooltip-anchor { cursor: help; }
+.kpi-reserve.vc-stat__unit { visibility: hidden; }
+.kpi-note.vc-stat__note { max-width: 14rem; text-wrap: balance; font-variant-numeric: tabular-nums; }
+.kpi .vc-stat__unit { white-space: nowrap; }
+.kpi-value .vc-stat__was { white-space: nowrap; }
 
-.intro { display: flex; align-items: center; justify-content: space-between; gap: 6px 24px; flex-wrap: wrap; padding: 4px 18px; background: var(--vc-surface); border-bottom: 1px solid var(--vc-border-subtle); }
-.intro-text { margin: 0; min-width: 0; flex: 1 1 30rem; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
-.intro .vc-byline { flex-wrap: nowrap; white-space: nowrap; }
-.intro .vc-byline__icon { min-width: var(--hit); min-height: 36px; }
+/* ---------------------------------------------------------------- the two exhibits */
 
-/* ---------------------------------------------------------------- the step bar */
+/* On a desk the two exhibits share the body's height and each scrolls inside itself, so the SWOT's four
+   fields and the decision bar stay in view together; narrower than 1000 px the screen flows as a page. */
+@media (min-width: 1000px) and (min-height: 600px) {
+  .workspace > .vc-screen__body { overflow: hidden; align-items: stretch; }
+  /* Your turn on one line where it fits: its title, then what to do. */
+  .story-bar .vc-turn__text { display: flex; flex: 1 1 0; flex-wrap: wrap; align-items: baseline; gap: 0 var(--vc-space-3); max-width: none; min-width: 0; }
+  .workspace .vc-exhibit { display: flex; flex-direction: column; min-height: 0; }
+  .story-scroll { overflow: auto; overscroll-behavior: contain; }
+}
 
-/* Play, Back, the six steps, Next and the company: Vici's "Presenting step by step". */
-.stepbar { display: flex; align-items: center; gap: 10px 12px; padding: 4px 18px; background: var(--vc-bg-subtle); border-bottom: 1px solid var(--vc-border-subtle); }
-.stepbar .vc-button { --_h: var(--hit); flex: none; }
-/* Play, Pause and Replay keep one width, so the steps beside them stay put. */
-.play.vc-button { min-width: 7.75rem; justify-content: center; }
-/* German's longest label, "Noch einmal", fits too, so the step bar does not move when Play turns to Replay. */
-html[lang="de"] .play.vc-button { min-width: 9.5rem; }
-.steps.vc-stepper { --_m: 1.75rem; flex: 1 1 auto; min-width: 0; margin: 0; }
-.steps .vc-step { min-width: 0; }
-.steps .vc-step__button { min-height: var(--hit); padding-block: 2px; gap: 2px; }
-.steps .vc-step__button:disabled { cursor: default; opacity: 0.5; }
-.steps .vc-step__label { display: grid; justify-items: center; font-weight: var(--vc-weight-semibold); white-space: nowrap; }
-.steps .vc-step__hint { font-weight: var(--vc-weight-medium); font-size: var(--vc-font-size-xs); color: var(--vc-text-muted); white-space: nowrap; }
-/* The hint keeps its line when empty, so the step bar keeps its height from step to step. */
-.steps .vc-step__hint { display: block; min-height: 1lh; line-height: 1.15; }
-/* Where the person acts, the step's marker turns merlot and its hint says so. */
-.steps .vc-step[data-turn="yours"] .vc-step__marker { color: var(--vc-on-accent); }
-.steps .vc-step[data-turn="yours"] .vc-step__marker::before { background: var(--vc-accent); clip-path: var(--vc-hex); }
-.steps .vc-step[data-turn="yours"] .vc-step__hint { color: var(--vc-accent-text); font-weight: var(--vc-weight-semibold); }
-.scenario-pick { display: flex; align-items: center; gap: 8px; flex: none; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-medium); }
-/* The picker's label says on every step that the company is fictional. */
-.scenario-pick__label { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
-.scenario-pick .vc-select { --_h: 40px; width: auto; min-width: 11rem; color: var(--vc-text); }
-.updates { font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); white-space: nowrap; }
-
-/* ---------------------------------------------------------------- the work area */
-
-.workspace { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 0; }
-/* At the decision the strategies take the whole width: the person decides there. */
-.workspace[data-wide="true"] { grid-template-columns: minmax(0, 1fr); }
+/* The SWOT on the left, the step's evidence on the right, 7 to 5; at the decision the strategies take the
+   whole width, as the person decides there. */
+.workspace { --vc-screen-split: minmax(0, 7fr) minmax(0, 5fr); }
 .workspace[data-wide="true"] .stage { display: none; }
-
-/* The SWOT grid on the left: internal above external, helpful on the left, harmful on the right. */
-.stage { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow: hidden; padding: 12px 18px 14px; background: var(--vc-bg-sunken); border-right: 1px solid var(--vc-border-subtle); }
-.stage:focus-visible { outline-offset: -4px; }
-.stage-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
-.stage-title { margin: 0; font-size: var(--vc-font-size-lg); text-wrap: balance; }
+.workspace[data-wide="true"] .story-lead { max-width: none; }
+.workspace[data-wide="true"] .vc-screen__body { grid-template-columns: minmax(0, 1fr); }
+.vc-exhibit > figcaption { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--vc-space-2); }
+.vc-exhibit > figcaption .vc-panel-label { margin: 0; }
+.stage-title, .story-caption { color: var(--vc-text-muted); }
+.stage { display: flex; flex-direction: column; gap: var(--vc-space-2); min-height: 0; min-width: 0; }
+.stage:focus-visible { outline: 2px solid var(--vc-focus); outline-offset: 2px; }
+.relation { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+.workspace:not([data-step="start"]) .relation { display: none; }
 .legend { min-width: 0; }
 .legend .vc-framework__legend { gap: 2px 16px; }
 .grid-host { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
 
 .swot.vc-framework {
   flex: 1 1 auto;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  grid-template-rows: auto auto minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
   grid-template-areas:
-    "helpful harmful"
-    "internal internal"
-    "strengths weaknesses"
-    "external external"
-    "opportunities threats";
+    ". helpful harmful"
+    "internal strengths weaknesses"
+    "external opportunities threats";
   gap: 6px 10px;
   min-height: 0;
 }
-.swot-axis { color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); letter-spacing: var(--vc-tracking-caps); text-transform: uppercase; }
+.swot-axis { color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
 .swot-axis--col { align-self: end; padding: 0 2px; }
-/* A row's label runs the full width above its two fields, so a long German name never breaks. */
-.swot-axis--row { display: flex; align-items: center; gap: 10px; }
-.swot-axis--row::after { content: ""; flex: 1 1 auto; border-top: 1px solid var(--vc-border); }
+.swot-axis--row { writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: center; }
 .swot-axis .axis-short { display: none; }
 .swot-axis[data-axis="helpful"] { grid-area: helpful; }
 .swot-axis[data-axis="harmful"] { grid-area: harmful; }
@@ -137,62 +105,47 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 .swot .vc-framework__area[data-quad="weaknesses"] { grid-area: weaknesses; }
 .swot .vc-framework__area[data-quad="opportunities"] { grid-area: opportunities; }
 .swot .vc-framework__area[data-quad="threats"] { grid-area: threats; }
-.swot .vc-framework__area { gap: 6px; overflow: auto; padding: 7px 14px 8px; }
+.swot .vc-framework__area { gap: 6px; overflow: auto; }
 /* The items never shrink under their text: a field that runs out of room scrolls instead. */
 .swot .vc-framework__items { flex: none; }
-.swot .vc-framework__title { font-size: var(--vc-font-size-md); }
-.swot .vc-framework__question { font-size: var(--vc-font-size-sm); }
 /* Once the items are in, the field's name says enough: its question steps aside for them. */
 .swot:not([data-step="0"]) .vc-framework__question { display: none; }
-.swot .vc-item { font-size: var(--vc-font-size-sm); }
-.swot .vc-item__state.vc-tag--sm { --_h: 1.35rem; font-size: var(--vc-font-size-xs); }
-.swot .vc-item__body { font-size: var(--vc-font-size-sm); }
-.ai-text { color: var(--vc-feature-text); }
+.ai-text { color: var(--vc-info-text); }
 /* The field's usual mistake closes the card at Start, whatever its height. */
-.quad-fault { margin: auto 0 0; padding-top: 8px; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.4; text-wrap: pretty; border-top: 1px dashed var(--vc-border-subtle); }
+.quad-fault { margin: auto 0 0; padding-top: 8px; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.4; text-wrap: pretty; border-top: 1px solid var(--vc-border-subtle); }
 /* A large screen shows each item whole, and so does a narrow window, where the page scrolls. A screen of up
    to 1600 px in width with more than 820 px of height, such as 1440 × 900, shows an item's first two lines,
-   and a shorter one, such as 1366 × 768 or 1280 × 720, its first line; each until it is opened (brief 6.1). */
-@media (min-height: 821px) and (min-width: 1601px), (max-width: 960px) {
+   and a shorter one, such as 1366 × 768 or 1280 × 720, its first line; each until it is opened. */
+@media (min-height: 821px) and (min-width: 1601px), (max-width: 999px) {
   .swot.vc-framework--compact .vc-item:not([open]) .vc-item__text { display: block; -webkit-line-clamp: unset; overflow: visible; }
-  /* Short lines read well a little tighter, and a field with six long items keeps room to spare. */
-  .swot .vc-item__text { line-height: 1.3; }
 }
-@media (min-height: 821px) and (min-width: 961px) and (max-width: 1600px) {
+@media (min-height: 821px) and (min-width: 1000px) and (max-width: 1600px) {
   .swot.vc-framework--compact .vc-item:not([open]) .vc-item__text { -webkit-line-clamp: 2; }
-  .swot .vc-item__text { line-height: 1.3; }
 }
 
-/* The step's story on the right, with the bar that holds its action at its foot. */
-.story { display: flex; flex-direction: column; min-height: 0; background: var(--vc-surface); }
-/* Positioned, so what Vici hides from sight but keeps for screen readers stays inside the panel and never
-   lengthens the page (review finding 15). */
-.story-scroll { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; gap: 10px; min-height: 0; overflow: auto; padding: 14px 22px 0; scroll-padding-bottom: calc(var(--bar-h, 0px) + 8px); }
-.story-title { margin: 0; font-size: var(--vc-font-size-xl); line-height: 1.2; text-wrap: balance; }
-.story-title:focus { outline: none; }
-.story-title:focus-visible { outline: 2px solid var(--vc-focus); outline-offset: 4px; border-radius: var(--vc-radius-sm); }
-.story-lead { margin: 0; max-width: 70ch; color: var(--vc-text-muted); text-wrap: pretty; }
-/* At the decision the panel has the whole width, and the lead takes it, so the options keep the height. */
-.workspace[data-wide="true"] .story-lead { max-width: none; }
-.story-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+/* The step's evidence: it scrolls inside its exhibit, and the decision bar stays under it. */
+.story { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+/* Positioned, so what Vici hides from sight but keeps for screen readers stays inside the panel. */
+.story-scroll { position: relative; flex: 1 1 auto; min-height: 0; }
+.story-body { display: flex; flex-direction: column; gap: var(--vc-space-4); min-width: 0; }
 .panel-h { margin: 0 0 6px; font-size: var(--vc-font-size-md); }
 
-/* What to do next, right under the story's last line; it stays in view however long the step grows. */
-.story-bar { position: sticky; bottom: 0; z-index: 2; margin-top: auto; padding: 10px 0 14px; background: var(--vc-surface); }
+/* ---------------------------------------------------------------- the decision bar */
+
+.story-bar.vc-turn { flex-wrap: wrap; }
 .story-bar:empty { display: none; }
-.cta { --_h: 50px; position: relative; overflow: hidden; flex: none; font-size: var(--vc-font-size-md); }
-/* A bar along the action's foot fills as Play reads the step. */
-.cta::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: currentColor; opacity: 0.55; transform: scaleX(var(--fill, 0)); transform-origin: left; pointer-events: none; }
-.foot { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px 16px; }
-.foot-note { margin: 0 auto 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); font-variant-numeric: tabular-nums; }
-.foot-note[data-tone="move"] { color: var(--vc-accent-text); font-weight: var(--vc-weight-semibold); }
-.foot-note:empty { display: none; }
-/* Where the person acts: Vici's merlot callout with its action. It stays pastel in both themes, so the
-   button inside keeps the light theme's merlot. */
-.turn.vc-callout { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 16px; padding: 10px 14px 10px 12px; }
-.turn .vc-callout__body > * + * { margin-top: 2px; }
-.turn .vc-callout__title { font-size: var(--vc-font-size-lg); line-height: 1.2; }
-.turn__text { font-size: var(--vc-font-size-sm); line-height: 1.4; text-wrap: pretty; }
+.turn-back.vc-button { flex: none; }
+.cta.vc-button { flex: none; }
+.turn__note { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+
+/* ---------------------------------------------------------------- the foot */
+
+.foot-bar { flex-wrap: wrap; gap: var(--vc-space-2) var(--vc-space-6); }
+.run-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--vc-space-2) var(--vc-space-3); margin-inline-start: auto; }
+.scenario-pick { display: flex; align-items: center; gap: 8px; flex: none; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+.scenario-pick__label { white-space: nowrap; }
+.scenario-pick .vc-select { width: auto; min-width: 11rem; color: var(--vc-text); }
+.updates { font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); white-space: nowrap; }
 
 /* ---- Start */
 .company { display: grid; gap: 8px; padding: 12px 14px; border: 1px solid var(--vc-border-subtle); border-radius: var(--vc-radius-md); background: var(--vc-bg-subtle); }
@@ -205,12 +158,12 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 .company__fiction { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 .agent-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 6px 18px; margin: 0; padding: 0; list-style: none; counter-reset: run; }
 .agent-steps li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); align-content: start; column-gap: 10px; counter-increment: run; }
-.agent-steps li::before { content: counter(run); grid-row: span 2; display: grid; place-items: center; width: 1.9rem; aspect-ratio: 1.1547; background: var(--vc-bg-subtle); color: var(--vc-text); clip-path: var(--vc-hex); font-weight: var(--vc-weight-semibold); font-size: var(--vc-font-size-sm); }
+.agent-steps li::before { content: counter(run); grid-row: span 2; display: grid; place-items: center; width: 1.9rem; aspect-ratio: 1; background: var(--vc-bg-subtle); color: var(--vc-text); font-weight: var(--vc-weight-semibold); font-size: var(--vc-font-size-sm); }
 .agent-steps__name { font-weight: var(--vc-weight-semibold); line-height: 1.3; }
 .agent-steps__line { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.4; }
 .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
 .mode { display: grid; align-content: start; gap: 2px; padding: 8px 12px; border: 1px solid var(--vc-border-subtle); border-radius: var(--vc-radius-md); }
-.mode[data-mode="live"] { border-color: var(--vc-feature-border); }
+.mode[data-mode="live"] { border-color: var(--vc-info-border); }
 .mode dt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-weight: var(--vc-weight-semibold); }
 .mode dd { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.4; }
 .ai-notice.vc-tag { gap: 6px; flex: none; font-weight: var(--vc-weight-medium, 500); }
@@ -221,30 +174,31 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 
 /* ---- Complete */
 .ai-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ai-item { display: grid; align-content: start; gap: 4px; padding: 10px 12px; border: 1px solid var(--vc-feature-border); border-radius: var(--vc-radius-md); background: var(--vc-feature-bg); }
+.ai-item { display: grid; align-content: start; gap: 4px; padding: 10px 12px; border: 1px solid var(--vc-info-border); border-radius: var(--vc-radius-md); background: var(--vc-info-bg); }
 .ai-item > p { margin: 0; }
 .ai-item__head { display: flex; align-items: center; gap: 8px; }
 .ai-item__quad { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-semibold); }
 .ai-item__text { font-weight: var(--vc-weight-semibold); }
-.ai-item__basis, .ai-item__conf { color: var(--vc-feature-text); font-size: var(--vc-font-size-sm); line-height: 1.4; }
+.ai-item__basis, .ai-item__conf { color: var(--vc-info-text); font-size: var(--vc-font-size-sm); line-height: 1.4; }
 .misfiled { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.misfiled__note { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--vc-feature-border); border-radius: var(--vc-radius-md); }
+.misfiled__note { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--vc-info-border); border-radius: var(--vc-radius-md); }
 .misfiled__note > p { margin: 0; }
 .misfiled__text { font-weight: var(--vc-weight-semibold); }
-.misfiled__to { color: var(--vc-feature-text); font-weight: var(--vc-weight-semibold); }
+.misfiled__to { color: var(--vc-info-text); font-weight: var(--vc-weight-semibold); }
 .misfiled__why { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 
 /* ---- Challenge and Assess: the issues */
 .challenge { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
-.issues { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.issues { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.issue__source { overflow-wrap: anywhere; }
 .issue { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--vc-border-subtle); border-inline-start: 3px solid var(--vc-danger-border); border-radius: var(--vc-radius-md); background: var(--vc-surface); }
-.issue.is-lit { border-color: var(--vc-accent); box-shadow: inset 0 0 0 1px var(--vc-accent); }
+.issue.is-lit { border-color: var(--vc-accent); outline: 2px solid var(--vc-accent); outline-offset: -2px; }
 .issue > p, .issue > ul { margin: 0; }
 .issue__head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .issue__facts { color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); }
 .issue__select { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: var(--hit); margin: 0; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
 .issue__select:focus-visible { outline: 2px solid var(--vc-focus); outline-offset: 2px; border-radius: var(--vc-radius-sm); }
-.issue__no { display: inline-grid; place-items: center; flex: none; width: 1.9rem; aspect-ratio: 1.1547; background: var(--vc-text); color: var(--vc-surface); clip-path: var(--vc-hex); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
+.issue__no { display: inline-grid; place-items: center; flex: none; width: 1.9rem; aspect-ratio: 1; background: var(--vc-text); color: var(--vc-surface); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
 .issue__select[aria-pressed="true"] .issue__no { background: var(--vc-accent); color: var(--vc-on-accent); }
 .issue__title { padding-top: 0.2em; font-weight: var(--vc-weight-semibold); line-height: 1.35; }
 .issue__desc { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.45; text-wrap: pretty; }
@@ -273,31 +227,31 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 .story .vc-table thead th, .method .vc-table thead th { white-space: normal; }
 .factor-table caption { text-align: start; font-weight: var(--vc-weight-semibold); }
 .factor-score { color: var(--vc-text-muted); font-weight: var(--vc-weight-medium); }
-.factor-quad { display: inline-grid; place-items: center; width: 1.35rem; margin-inline-end: 6px; aspect-ratio: 1.1547; background: var(--vc-bg-subtle); clip-path: var(--vc-hex); font-size: var(--vc-font-size-2xs); font-weight: var(--vc-weight-semibold); vertical-align: 0.05em; }
+.factor-quad { display: inline-grid; place-items: center; width: 1.35rem; margin-inline-end: 6px; aspect-ratio: 1; background: var(--vc-bg-subtle); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); vertical-align: 0.05em; }
 
 /* The IE matrix: internal strength across, response to the market up, nine cells in three zones. */
 .ie { display: grid; gap: 8px; margin: 0; max-width: 30rem; }
 .ie > figcaption > * { margin: 0; }
 .ie-plot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px; }
-.ie-axis { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); letter-spacing: var(--vc-tracking-caps); text-transform: uppercase; }
+.ie-axis { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
 .ie-axis--y { align-self: center; writing-mode: vertical-rl; transform: rotate(180deg); }
 .ie-axis--x { grid-column: 2; justify-self: center; }
 .ie-grid { display: grid; grid-template-columns: auto repeat(3, minmax(4.5rem, 1fr)); grid-template-rows: repeat(3, minmax(3.6rem, auto)) auto; gap: 3px; }
 .ie-tick { display: grid; place-content: center; justify-items: center; gap: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); line-height: 1.2; text-align: center; }
 .ie-tick--row { justify-items: end; padding-inline-end: 4px; text-align: end; }
-.ie-range { font-size: var(--vc-font-size-2xs); color: var(--vc-text-subtle); font-variant-numeric: tabular-nums; }
+.ie-range { font-size: var(--vc-font-size-xs); color: var(--vc-text-subtle); font-variant-numeric: tabular-nums; }
 .ie-cell { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; padding: 16px 4px 6px; border-radius: var(--vc-radius-sm); background: var(--vc-bg-subtle); }
 .ie-cell[data-zone="grow"] { background: color-mix(in oklab, var(--vc-text) 17%, var(--vc-surface)); }
 .ie-cell[data-zone="hold"] { background: color-mix(in oklab, var(--vc-text) 8%, var(--vc-surface)); }
 .ie-cell[data-zone="harvest"] { background: color-mix(in oklab, var(--vc-text) 2%, var(--vc-surface)); box-shadow: inset 0 0 0 1px var(--vc-border-subtle); }
-.ie-cell__name { position: absolute; inset-block-start: 3px; inset-inline-start: 6px; color: var(--vc-text-muted); font-size: var(--vc-font-size-2xs); font-weight: var(--vc-weight-semibold); }
-.ie-marker { position: relative; isolation: isolate; display: inline-grid; place-items: center; min-width: 3.2rem; padding: 0 0.6rem; height: 1.7rem; color: var(--vc-surface); font-size: var(--vc-font-size-2xs); font-weight: var(--vc-weight-semibold); text-transform: uppercase; letter-spacing: var(--vc-tracking-caps); }
-.ie-marker::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--vc-text); clip-path: polygon(0.5rem 0, calc(100% - 0.5rem) 0, 100% 50%, calc(100% - 0.5rem) 100%, 0.5rem 100%, 0 50%); }
+.ie-cell__name { position: absolute; inset-block-start: 3px; inset-inline-start: 6px; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
+.ie-marker { position: relative; isolation: isolate; display: inline-grid; place-items: center; min-width: 3.2rem; padding: 0 0.6rem; height: 1.7rem; color: var(--vc-surface); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
+.ie-marker::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--vc-text);  }
 .ie-marker--before { color: var(--vc-text); }
-.ie-marker--before::before { background: var(--vc-surface); box-shadow: none; clip-path: polygon(evenodd, 0.5rem 0, calc(100% - 0.5rem) 0, 100% 50%, calc(100% - 0.5rem) 100%, 0.5rem 100%, 0 50%, 0.5rem 0, calc(0.5rem + 1px) 2px, 2.2px 50%, calc(0.5rem + 1px) calc(100% - 2px), calc(100% - 0.5rem - 1px) calc(100% - 2px), calc(100% - 2.2px) 50%, calc(100% - 0.5rem - 1px) 2px, calc(0.5rem + 1px) 2px); background: var(--vc-text); }
+.ie-marker--before::before { background: var(--vc-surface); box-shadow: inset 0 0 0 2px var(--vc-text); }
 .ie-key { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0; padding: 0; list-style: none; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); }
 .ie-key > li { display: inline-flex; align-items: center; gap: 6px; }
-.ie-key > li::before { content: ""; width: 0.9rem; aspect-ratio: 1.1547; clip-path: var(--vc-hex); background: color-mix(in oklab, var(--vc-text) 17%, var(--vc-surface)); box-shadow: inset 0 0 0 1px var(--vc-border); }
+.ie-key > li::before { content: ""; width: 0.9rem; aspect-ratio: 1; background: color-mix(in oklab, var(--vc-text) 17%, var(--vc-surface)); box-shadow: inset 0 0 0 1px var(--vc-border); }
 .ie-key > [data-zone="hold"]::before { background: color-mix(in oklab, var(--vc-text) 8%, var(--vc-surface)); }
 .ie-key > [data-zone="harvest"]::before { background: color-mix(in oklab, var(--vc-text) 2%, var(--vc-surface)); }
 
@@ -313,7 +267,7 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 .tows-cell[data-type="WO"] { grid-area: WO; }
 .tows-cell[data-type="ST"] { grid-area: ST; }
 .tows-cell[data-type="WT"] { grid-area: WT; }
-.tows-head { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); letter-spacing: var(--vc-tracking-caps); text-transform: uppercase; }
+.tows-head { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); }
 .tows-head--col { align-self: end; }
 .tows-head--row { align-self: center; writing-mode: vertical-rl; transform: rotate(180deg); }
 .tows[data-empty-o="true"] .tows-head[data-head="o"], .tows[data-empty-t="true"] .tows-head[data-head="t"] { display: none; }
@@ -325,12 +279,12 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 }
 .tows-cell__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
 .tows-cell__title { margin: 0; font-size: var(--vc-font-size-sm); }
-.tows-cell__code { display: inline-grid; place-items: center; min-width: 2.2rem; padding: 0 0.45rem; height: 1.3rem; background: var(--vc-text); color: var(--vc-surface); clip-path: polygon(0.35rem 0, calc(100% - 0.35rem) 0, 100% 50%, calc(100% - 0.35rem) 100%, 0.35rem 100%, 0 50%); font-size: var(--vc-font-size-2xs); font-weight: var(--vc-weight-semibold); letter-spacing: 0.04em; vertical-align: 0.1em; }
+.tows-cell__code { display: inline-grid; place-items: center; min-width: 2.2rem; padding: 0 0.45rem; height: 1.3rem; background: var(--vc-text); color: var(--vc-surface);  font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); vertical-align: 0.1em; }
 .tows-kind.vc-tag { flex: none; }
 .tows-empty { margin: 0; color: var(--vc-text-subtle); font-size: var(--vc-font-size-sm); }
 .tows-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
 .tows-card { display: grid; align-content: start; gap: 2px; padding: 7px 9px 8px; border: 1px solid var(--vc-border-subtle); border-radius: var(--vc-radius-md); background: var(--vc-surface); }
-.tows-card[data-checked="true"] { border-color: var(--vc-accent); box-shadow: inset 0 0 0 1px var(--vc-accent); }
+.tows-card[data-checked="true"] { border-color: var(--vc-accent); outline: 2px solid var(--vc-accent); outline-offset: -2px; }
 .tows-card > p { margin: 0; }
 .tows-card__top { display: flex; align-items: flex-start; gap: 4px; }
 /* A title on one line still gives its box a target 24 px high (TECH_NOTES, 13). */
@@ -338,7 +292,7 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 .tows-card__info.vc-icon-button { --_h: 1.75rem; flex: none; margin: -2px -4px 0 0; }
 .tows-card__title { font-weight: var(--vc-weight-semibold); }
 .tows-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding-inline-start: calc(1.125rem + 0.65rem); color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); }
-/* A strategy's euro figure is the Strategist's estimate: lilac, with the AI mark (review finding 3). */
+/* A strategy's euro figure is the Strategist's estimate: the AI's colour, with the sparkle (review finding 3). */
 .tows-effect, .chosen__figure { display: inline-flex; align-items: center; gap: 4px; font-weight: var(--vc-weight-semibold); font-variant-numeric: tabular-nums; }
 /* The mark at the size of the words beside it, so a card keeps its height (six cards fit above the bar at 1280 × 720). */
 .tows-effect { --vc-icon-size: 0.875rem; }
@@ -360,7 +314,7 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 
 /* ---- Summary */
 .summary { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-.summary__text { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--vc-feature-border); border-radius: var(--vc-radius-md); }
+.summary__text { display: grid; gap: 8px; padding: 14px 16px; border: 1px solid var(--vc-info-border); border-radius: var(--vc-radius-md); }
 .summary__text > * { margin: 0; }
 .summary__headline { font-size: var(--vc-font-size-lg); text-wrap: balance; }
 .summary__text h3 { margin-top: 4px; font-size: var(--vc-font-size-md); }
@@ -398,10 +352,7 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 .method__source { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); overflow-wrap: anywhere; }
 .method__result { font-weight: var(--vc-weight-semibold); }
 
-/* A key figure that moves turns over once. */
-.kpi-value.flip { animation: kpi-flip 0.6s var(--vc-ease-enter); }
-@keyframes kpi-flip { from { transform: translateY(0.35em); opacity: 0.2; } to { transform: none; opacity: 1; } }
-.kpi .vc-stat__unit { flex-basis: 100%; margin: 0; white-space: nowrap; }
+.kpi .vc-stat__unit { margin-inline-start: 0.25em; white-space: nowrap; }
 .kpi-value .vc-stat__was { white-space: nowrap; }
 
 /* ---------------------------------------------------------------- boot screen */
@@ -417,13 +368,13 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 
 /* ---------------------------------------------------------------- the live run */
 
-/* LIVE wears lilac, the colour of everything the AI does; SIMULATION stays neutral. */
-.mode-tag[data-mode="live"].vc-tag { --_bg: var(--vc-feature-bg); --_fg: var(--vc-feature-text); --_bd: var(--vc-feature-border); background: var(--vc-feature-bg); color: var(--vc-feature-text); border-color: var(--vc-feature-border); }
+/* LIVE wears the AI's colour; SIMULATION stays neutral. */
+.mode-tag[data-mode="live"].vc-tag { --_bg: var(--vc-info-bg); --_fg: var(--vc-info-text); --_bd: var(--vc-info-border); background: var(--vc-info-bg); color: var(--vc-info-text); border-color: var(--vc-info-border); }
 .live-controls { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
 .live-controls[hidden] { display: none; }
 /* A live run of a fictional company says so in the step bar, as the scenario picker's label does. */
 .live-fiction { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); font-weight: var(--vc-weight-medium); }
-.play[hidden], .scenario-pick[hidden], .live-open[hidden] { display: none; }
+.scenario-pick[hidden], .live-open[hidden] { display: none; }
 .live-open.vc-button { flex: none; }
 
 /* "Run it live" with the AI notice beside it, on the simulation's Start and Summary. */
@@ -435,7 +386,7 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 
 /* The action of a live turn, with the notice under it. */
 .turn__act { display: grid; justify-items: end; gap: 4px; }
-.turn__act .ai-notice.vc-tag { --_h: 1.35rem; font-size: var(--vc-font-size-2xs); }
+.turn__act .ai-notice.vc-tag { --_h: 1.35rem; font-size: var(--vc-font-size-xs); }
 .foot .turn__act { margin-left: 8px; }
 
 /* Start: the notice, the company's fields, a fictional company to fill in. */
@@ -468,13 +419,13 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 .live-full { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); }
 
 /* The wait: who works, the seconds, the cost against the cap. */
-.wait { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 14px; padding: 12px 14px; border: 1px solid var(--vc-feature-border); border-radius: var(--vc-radius-md); background: var(--vc-feature-bg); }
+.wait { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 8px 14px; padding: 12px 14px; border: 1px solid var(--vc-info-border); border-radius: var(--vc-radius-md); background: var(--vc-info-bg); }
 .wait__spinner { grid-row: span 2; }
 .wait__facts { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; }
 .wait__facts > div { display: grid; gap: 0; }
 .wait__facts dt { color: var(--vc-text-muted); font-size: var(--vc-font-size-xs); }
 .wait__facts dd { margin: 0; font-size: var(--vc-font-size-lg); font-weight: var(--vc-weight-semibold); font-variant-numeric: tabular-nums; }
-.wait__note { grid-column: 2; margin: 0; color: var(--vc-feature-text); font-size: var(--vc-font-size-sm); }
+.wait__note { grid-column: 2; margin: 0; color: var(--vc-info-text); font-size: var(--vc-font-size-sm); }
 
 /* A stop: what happened, the next step, what is kept. */
 .stop.vc-alert { align-items: start; }
@@ -488,7 +439,7 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 /* The check at Complete: Edit and Remove, Undo once removed. */
 .check { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 2px 0 0; }
 .check--edit .vc-input { flex: 1 1 12rem; min-width: 0; }
-.check__edited { color: var(--vc-feature-text); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); margin-right: auto; }
+.check__edited { color: var(--vc-info-text); font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); margin-right: auto; }
 .check__removed.vc-tag { gap: 4px; }
 .check-count { margin: 0 0 6px; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 /* Where the person can type at the check, the public-information rule; under an edit that looks private, a warning. */
@@ -497,10 +448,10 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 .check-public .vc-icon, .check-warn .vc-icon { flex: none; align-self: center; }
 .ai-item.is-removed { background: var(--vc-surface); border-color: var(--vc-border-subtle); border-style: dashed; }
 .ai-item.is-removed .ai-item__text, .ai-item.is-removed .ai-item__basis, .ai-item.is-removed .ai-item__conf { color: var(--vc-text-muted); }
-.ai-item__edited { color: var(--vc-feature-text); font-size: var(--vc-font-size-xs); }
+.ai-item__edited { color: var(--vc-info-text); font-size: var(--vc-font-size-xs); }
 
 /* Research, the unchecked summary and "Save run as simulation". */
-.research-note { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; border-radius: var(--vc-radius-sm); background: var(--vc-feature-bg); color: var(--vc-feature-text); font-size: var(--vc-font-size-sm); }
+.research-note { display: flex; align-items: center; gap: 6px; margin: 0; padding: 6px 10px; border-radius: var(--vc-radius-sm); background: var(--vc-info-bg); color: var(--vc-info-text); font-size: var(--vc-font-size-sm); }
 .research-note--empty { background: var(--vc-bg-subtle); color: var(--vc-text-muted); }
 .cap-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin: 0; padding: 6px 10px; border: 1px solid var(--vc-warning-border); border-radius: var(--vc-radius-sm); background: var(--vc-warning-bg); color: var(--vc-warning-text); font-size: var(--vc-font-size-sm); }
 .unchecked.vc-alert p { margin: 0; }
@@ -527,139 +478,81 @@ html[lang="de"] .play.vc-button { min-width: 9.5rem; }
 
 /* ---------------------------------------------------------------- larger and smaller windows */
 
-/* Laptop screens, shared at 1280 × 720, 1366 × 768 or 1440 × 900: everything stays in view. Up to 1600 px
-   wide the laptop layout holds to 960 px of height, since the large one runs out of room at 1440 × 900. */
-@media (max-height: 820px) and (min-width: 961px), (max-height: 960px) and (min-width: 961px) and (max-width: 1600px) {
-  :root { --fs-kpi: var(--vc-font-size-xl); }
-  .kpi-value.vc-stat__value { font-size: calc(var(--vc-font-size-xl) * 1.1); }
-  .swot .vc-item { font-size: var(--vc-font-size-xs); }
+/* Laptop screens, shared at 1280 × 720, 1366 × 768 or 1440 × 900: everything stays in view. */
+@media (max-height: 820px) and (min-width: 1000px), (max-height: 960px) and (min-width: 1000px) and (max-width: 1600px) {
+  .workspace { --vc-claim-size: var(--vc-font-size-2xl); }
+  .workspace > .vc-screen__head { padding-block: var(--vc-space-3); row-gap: var(--vc-space-2); }
+  .workspace > .vc-screen__head .vc-claim { margin-bottom: var(--vc-space-1); }
+  .workspace > .vc-screen__body { padding-block: var(--vc-space-2); }
+  .story-lead { margin-bottom: var(--vc-space-2); font-size: var(--vc-font-size-sm); }
+  /* At the decision every option shows in full above the bar: the claim stands alone in the head. */
+  .workspace[data-wide="true"] .claim-about { display: none; }
+  .workspace .vc-exhibit > figcaption { margin-bottom: var(--vc-space-1); padding-bottom: 2px; }
+  .story-bar.vc-turn { padding-block: var(--vc-space-2); }
+  .story-bar .vc-turn__title { font-size: var(--vc-font-size-md); }
+  .swot .vc-framework__title { font-size: var(--vc-font-size-md); }
+  .swot .vc-framework__question { display: none; }
+  .swot .vc-item { font-size: var(--vc-font-size-sm); }
+  .swot.vc-framework { gap: 4px 8px; }
+  .swot .vc-framework__area { gap: 4px; }
+  .swot .vc-framework__items { gap: 3px; }
+  .swot-axis--col { display: none; }
+  .swot.vc-framework { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "internal strengths weaknesses" "external opportunities threats"; }
+  .swot-axis .axis-long { display: none; }
+  .swot-axis .axis-short { display: inline; }
   /* The chart stays small; its table of numbers takes the panel's width. */
   .challenge .vc-risk { max-width: none; }
   .challenge .vc-risk > figcaption, .challenge .vc-risk__plot, .challenge .vc-risk__key { max-width: 21rem; }
-  /* An item's first line gives way to its state words, so they stay beside it, not under it. */
-  .swot.vc-framework--compact .vc-item__text { flex-basis: 5rem; }
-  .challenge .vc-risk__grid { grid-template-columns: auto repeat(5, minmax(2.2rem, 1fr)); grid-template-rows: repeat(5, minmax(2.2rem, auto)) auto; }
-  .app-header { min-height: 62px; padding-block: 5px; gap: 12px; }
-  .kpi.vc-stat { padding: 3px 10px 4px; }
-  .kpi .vc-stat__label { font-size: var(--vc-font-size-xs); }
-  .kpi-note.vc-stat__note { font-size: var(--vc-font-size-2xs); }
-  .steps.vc-stepper { --_m: 1.45rem; }
-  .steps .vc-step { gap: 2px; }
-  .steps .vc-step__label { font-size: var(--vc-font-size-xs); }
-  .steps .vc-step__hint { font-size: var(--vc-font-size-2xs); }
-  .intro { padding-block: 2px; }
-  .brand-name { font-size: var(--vc-font-size-xl); }
-  .stepbar { padding-block: 3px; }
-  /* Run it live is a primary action, so the bar's buttons keep 40 px (TECH_NOTES, 13). */
-  .stepbar .vc-button, .scenario-pick .vc-select { --_h: 40px; }
-  .steps .vc-step__button { min-height: 38px; }
-  .stage { gap: 6px; padding: 8px 14px 10px; }
-  .stage-title { font-size: var(--vc-font-size-md); }
-  .swot.vc-framework { gap: 4px 8px; }
-  .swot .vc-framework__area { gap: 4px; padding: 7px 10px 8px; }
-  .swot .vc-framework__title { font-size: var(--vc-font-size-sm); }
-  .swot .vc-framework__letter { width: 1.75rem; }
-  .swot .vc-framework__question { font-size: var(--vc-font-size-xs); }
-  /* The fields' names say which help and which hurt, so that row of labels steps aside, and inside and
-     outside move to the grid's side in their short form. The grid's heading stays for screen readers. */
-  .swot.vc-framework { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "internal strengths weaknesses" "external opportunities threats"; }
-  .swot-axis--col { display: none; }
-  .swot-axis--row { writing-mode: vertical-rl; transform: rotate(180deg); justify-content: center; padding: 0; }
-  .swot-axis--row::after { display: none; }
-  .swot-axis .axis-long { display: none; }
-  .swot-axis .axis-short { display: inline; }
-  .stage-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .swot .vc-framework__items { gap: 3px; }
-  .legend .vc-framework__legend { font-size: var(--vc-font-size-2xs); }
-  .swot .vc-item__summary { min-height: 1.6rem; padding-block: 1px; }
-  .swot .vc-item__state.vc-tag--sm { --_h: 1.2rem; font-size: var(--vc-font-size-2xs); }
   .quad-fault { font-size: var(--vc-font-size-xs); padding-top: 4px; }
-  .story-scroll { gap: 6px; padding: 10px 18px 0; }
-  .story-title { font-size: var(--vc-font-size-lg); }
-  .story-lead { font-size: var(--vc-font-size-sm); }
-  .story-body { gap: 10px; }
-  .story-bar { padding: 6px 0 10px; }
-  .cta { --_h: 44px; }
-  .turn.vc-callout { padding: 7px 12px 7px 10px; }
-  .turn .vc-callout__title { font-size: var(--vc-font-size-md); }
   .company { padding: 8px 12px; gap: 6px; }
-  .agent-steps { gap: 4px 16px; }
-  .mode { padding: 6px 10px; }
   .tows-cell { padding: 5px 8px 7px; gap: 4px; }
   .tows-head--col { display: none; }
-  .tows { row-gap: 6px; }
-  .effect { padding: 5px 10px; }
-  .live-company__grid { gap: 6px 12px; }
-  .live-public.vc-alert { padding-block: 6px; }
-  .wait { padding: 8px 12px; }
-  .swot--form .vc-framework__area { overflow-y: auto; }
-  .live-item__input.vc-input, .live-add.vc-input { --_h: 1.9rem; font-size: var(--vc-font-size-xs); }
+  /* Every field shows all its items on a laptop: the head holds the claim and the figures alone, the
+     legend sits on the exhibit's caption line, and the rows are one line each until opened. */
+  .workspace .claim-about { display: none; }
+  .workspace .kpi .vc-stat__label { font-size: var(--vc-font-size-xs); }
+  .workspace .claim { min-width: 22rem; }
+  .workspace .kpi .vc-stat__value { font-size: var(--vc-font-size-2xl); }
+  .workspace .kpi .vc-stat__unit { font-size: var(--vc-font-size-sm); }
+  .stage { position: relative; gap: var(--vc-space-1); }
+  .stage > .legend { position: absolute; top: 0; right: 0; max-width: calc(100% - 11rem); }
+  .stage > figcaption .stage-title { display: none; }
+  .stage > .legend .vc-framework__legend { font-size: var(--vc-font-size-xs); justify-content: flex-end; }
+  .swot .vc-framework__area { padding-top: 4px; gap: 2px; }
+  .swot.vc-framework { row-gap: 2px; }
+  .workspace .kpi .vc-stat__note, .workspace .kpi .kpi-note { font-size: var(--vc-font-size-xs); }
+  .swot .vc-framework__letter { width: 1.375rem; height: 1.375rem; font-size: var(--vc-font-size-xs); }
+  .swot .vc-framework__title { font-size: var(--vc-font-size-sm); }
+  .swot .vc-framework__items { gap: 0; }
+  .swot .vc-item__summary { min-height: 24px; padding-block: 1px; }
+  .relation { font-size: var(--vc-font-size-xs); }
+  .workspace .vc-exhibit__source { font-size: var(--vc-font-size-xs); }
 }
 
-/* The Method button's name shows on wide screens; its tooltip only where the name is hidden. */
-@media (min-width: 1441px), (max-width: 960px) { .method-tip { display: none; } }
-
-/* Laptop widths: the header's controls close up, so the four figures keep their words on few lines. */
-@media (max-width: 1440px) and (min-width: 961px) {
-  .app-header { gap: 12px; padding-inline: 14px 12px; }
-  .brand { gap: 8px; }
-  .brand-name { font-size: var(--vc-font-size-lg); }
-  .header-actions { gap: 6px; }
-  .header-actions .vc-button, .header-actions .vc-icon-button { --_h: 36px; }
-  .mode-tag.vc-tag { --_h: 1.6rem; font-size: var(--vc-font-size-xs); }
-  .lang-switch .vc-button { min-width: 2.4rem; padding-inline: 0.6rem; }
-  .method-open .method-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .method-open.vc-button { padding-inline: 0.7rem; }
-  .scenario-pick .vc-select { min-width: 9.5rem; }
-  /* Play, Back and Next keep their icons and give their words to Run it live; screen readers still hear
-     them, and the icons show play, pause or replay as before. */
-  .stepbar .stepbar-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .stepbar-back.vc-button, .stepbar-next.vc-button, .stepbar .play.vc-button[data-state] { min-width: 0; padding-inline: 0.75rem; }
-  .kpis { gap: 6px; }
-  .kpi.vc-stat { flex: 1 1 0; max-width: 12.5rem; padding: 4px 10px 5px; }
-  #kpi-stake.kpi.vc-stat { flex-grow: 1.85; max-width: 15rem; }
-  .kpi-value .vc-stat__was { font-size: 0.45em; }
+/* Laptop widths: the band's controls close up, so the six steps keep their names. */
+@media (max-width: 1440px) and (min-width: 1000px) {
+  .band .vc-header__inner { column-gap: var(--vc-space-2); padding-inline: var(--vc-space-3); }
+  .steps .vc-step__hint { display: none; }
 }
 
-/* Between the laptop and the narrow window: the four figures take a row of their own under the name and
-   the buttons, rather than crowd them. */
-@media (max-width: 1180px) and (min-width: 961px) {
-  .app-header { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
-  .kpis { grid-column: 1 / -1; justify-content: stretch; }
-  .kpi.vc-stat { flex: 1 1 0; max-width: none; }
-  .kpi-note.vc-stat__note { max-width: none; }
-}
-
-/* A narrow window: the header wraps, the grid and the story stack and scroll together. */
-@media (max-width: 960px) {
-  .app-shell { height: auto; min-height: 100vh; overflow: visible; grid-template-rows: auto auto auto auto; }
-  .app-header { grid-template-columns: minmax(0, 1fr); }
-  .header-actions { flex-wrap: wrap; }
-  .kpis { flex-wrap: wrap; }
-  .kpi.vc-stat, #kpi-stake.kpi.vc-stat { flex: 1 1 calc(50% - 8px); max-width: none; }
-  .stepbar { flex-wrap: wrap; }
-  .steps.vc-stepper { order: 5; flex-basis: 100%; }
-  .workspace, .workspace[data-wide="true"] { grid-template-columns: minmax(0, 1fr); }
-  .stage, .story-scroll { overflow: visible; }
-  .stage { border-right: 0; border-bottom: 1px solid var(--vc-border-subtle); }
-  .swot.vc-framework { grid-template-rows: auto; grid-template-areas: "strengths weaknesses" "opportunities threats"; }
+/* A narrow window: the screen flows as a page (Vici), the steps take a row of their own. */
+@media (max-width: 999px) {
+  .swot.vc-framework { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "strengths weaknesses" "opportunities threats"; }
   .swot-axis { display: none; }
+  .workspace[data-wide="true"] .vc-screen__body { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 560px) {
   .swot.vc-framework { grid-template-columns: minmax(0, 1fr); grid-template-areas: "strengths" "weaknesses" "opportunities" "threats"; }
   .live-company__grid { grid-template-columns: minmax(0, 1fr); }
-  .kpi.vc-stat, #kpi-stake.kpi.vc-stat { flex-basis: 100%; }
   .modes { grid-template-columns: minmax(0, 1fr); }
   .tows { grid-template-columns: minmax(0, 1fr); grid-template-areas: "SO" "WO" "ST" "WT"; }
   .tows-head { display: none; }
-  /* On a phone the picker takes its own line, and the steps show their numbers; the current one its name. */
   .scenario-pick { flex: 1 1 100%; flex-wrap: wrap; }
   .scenario-pick .vc-select { flex: 1 1 10rem; min-width: 0; }
-  .steps .vc-step:not(.vc-step--current) .vc-step__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .run-controls { justify-content: flex-start; margin-inline-start: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .kpi.vc-stat, .boot { transition: none; }
-  .kpi-value.flip { animation: none; }
+  .boot { transition: none; }
 }

@@ -159,4 +159,9 @@ export async function wholeRun(page, opts = {}) {
 }
 
 /** An element's text, its white space folded; "" when it is not there. */
-export const text = (page, sel) => page.$eval(sel, (el) => el.textContent.replace(/\s+/g, " ").trim()).catch(() => "");
+// The words as the code wrote them: the long forms glossary.js adds after a short form are left out.
+export const text = (page, sel) => page.$eval(sel, (el) => {
+  const copy = el.cloneNode(true);
+  for (const g of copy.querySelectorAll(".glossary-long")) g.remove();
+  return copy.textContent.replace(/\s+/g, " ").trim();
+}).catch(() => "");

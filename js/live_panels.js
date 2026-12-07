@@ -16,7 +16,7 @@ import { STEP } from "./simulation.js";
 const LETTER = { strengths: "S", weaknesses: "W", opportunities: "O", threats: "T" };
 const AGENT_OF_STEP = { [STEP.complete]: "complete", [STEP.challenge]: "challenge", [STEP.assess]: "assess", [STEP.strategise]: "strategise", [STEP.summary]: "summary" };
 
-/** The lilac AI notice in Vici's fixed words. */
+/** The AI notice in Vici's fixed words. */
 export const aiNotice = () => h("span", { class: "vc-tag vc-tag--feature ai-notice" }, icon("sparkle"), h("span", {}, t("p.ai")));
 
 /** A step's one primary action. */
@@ -24,12 +24,10 @@ function cta(label, onClick, { attention = true, id = "btn-cta", disabled = fals
   return h("button", { type: "button", class: ["vc-button", "cta", attention ? "vc-attention" : ""], id, disabled, on: { click: onClick } }, h("span", {}, label), icon("chevron-right"));
 }
 
-/** Vici's merlot "Your turn" callout with the AI notice beside the action that sends a request. */
+/** Vici's decision bar with the AI notice beside the action that sends a request. */
 export function yourTurnLive(title, sentence, action) {
-  return h("div", { class: "vc-callout turn turn--live", role: "status" },
-    h("span", { class: "vc-callout__cell", "aria-hidden": "true" }, icon("hand")),
-    h("div", { class: "vc-callout__body" }, h("p", { class: "vc-callout__title" }, title), h("p", { class: "turn__text" }, sentence)),
-    h("div", { class: "turn__act" }, action, aiNotice()));
+  return [h("p", { class: "vc-turn__text" }, h("strong", { class: "vc-turn__title" }, title), h("span", { class: "turn__text" }, sentence)),
+    h("div", { class: "turn__act" }, action, aiNotice())];
 }
 
 /** "Run it live", with the AI notice, as the simulation's Start and Summary offer it. */
@@ -53,6 +51,7 @@ export function liveStartStory(ctx) {
   return {
     title: t("s.live.title"),
     lead: t("s.live.lead"),
+    caption: t("p.cap.live"),
     body: [
       h("div", { class: "vc-alert vc-alert--warning live-public", role: "note" }, icon("warning"),
         h("div", {}, h("p", { class: "live-public__rule" }, t("s.live.public")), h("p", { class: "live-public__sends" }, t("s.live.sends")))),
@@ -145,6 +144,7 @@ export function waitStory(ctx) {
   return {
     title: t("w.title", { agent: t(`w.agent.${agent}`) }),
     lead: t(`w.doing.${agent}`),
+    caption: t("p.cap.wait"),
     body: [
       h("div", { class: "wait", role: "status", "aria-live": "polite" },
         h("span", { class: "vc-spinner wait__spinner", "aria-hidden": "true" }),
@@ -153,9 +153,8 @@ export function waitStory(ctx) {
           h("div", {}, h("dt", {}, t("p.kpi.cost.label")), h("dd", { id: "wait-cost" }, t("w.cost", { spent: euros(s.spentEur, lang), cap: euros(s.capEur, lang, 2) })))),
         ...notes)
     ],
-    bar: h("div", { class: "foot" },
-      h("p", { class: "foot-note" }, t("w.abort.note")),
-      h("button", { type: "button", class: "vc-button vc-button--secondary", id: "btn-abort", on: { click: live.abort } }, icon("stop"), t("w.abort")))
+    bar: [h("p", { class: "vc-turn__text" }, h("strong", { class: "vc-turn__title" }, t("w.bar")), h("span", { class: "turn__text" }, t("w.abort.note"))),
+      h("button", { type: "button", class: "vc-button vc-button--secondary", id: "btn-abort", on: { click: live.abort } }, icon("stop"), t("w.abort"))]
   };
 }
 
@@ -214,6 +213,7 @@ export function stopStory(ctx) {
   return {
     title,
     lead: t("x.where", { agent: lowerFirst(agent, lang) }),
+    caption: t("p.cap.stop"),
     body: [
       h("div", { class: "vc-alert vc-alert--danger stop", role: "alert" }, icon("warning"),
         h("div", {}, h("p", { class: "stop__text" }, text), next ? h("p", { class: "stop__next" }, next) : null, h("p", { class: "stop__kept" }, t("x.done")))),
@@ -222,7 +222,7 @@ export function stopStory(ctx) {
       // What is done is in the downloads too (PLAN.md, 5.5): the report says on every page that the run stopped.
       ctx.report ? h("p", { class: "stop__report" }, h("button", { type: "button", class: "vc-button vc-button--secondary vc-button--sm", id: "btn-report-done", on: { click: ctx.handlers.openReport } }, icon("download"), t("rp.stopped.cta"))) : null
     ],
-    bar: h("div", { class: "foot foot--end" }, back, action ? h("div", { class: "turn__act" }, action, aiNotice()) : null)
+    bar: [h("p", { class: "vc-turn__text" }, h("strong", { class: "vc-turn__title" }, t("p.your.turn")), h("span", { class: "turn__text" }, next || title)), back, action ? h("div", { class: "turn__act" }, action, aiNotice()) : null]
   };
 }
 

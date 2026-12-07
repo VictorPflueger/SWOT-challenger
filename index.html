@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SWOT Challenger: strengths, weaknesses, opportunities and threats, put to the test</title>
+  <title>Strengths, weaknesses, opportunities and threats (SWOT), put to the test: SWOT Challenger</title>
   <!-- The page talks to no host but the Claude API (brief 5.1). js/config.js holds the same policy. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.anthropic.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -17,131 +17,99 @@
   <script src="vici/dist/vici.js" defer></script>
   <script type="module" src="js/main.js"></script>
 </head>
-<body class="app-shell">
+<body class="vc-screen app-shell">
   <!-- The texts below are the English defaults: an element that names its key in data-i18n (or
        data-i18n-attr for attributes) gets its words from js/i18n/, in English or German. -->
   <a class="vc-skip-link" href="#swot" data-i18n="p.skip">Skip to the SWOT</a>
 
-  <header class="app-header">
-    <div class="brand">
-      <span class="vc-cell vc-cell--lilac" aria-hidden="true"><span class="vc-icon vc-icon--scale"></span></span>
-      <span data-i18n="app.name" class="brand-name">SWOT Challenger</span>
-    </div>
-
-    <div class="header-actions">
+  <!-- The band (Vici 2.0's exhibit): the name with the card's icon, SIMULATION or LIVE, the run's six
+       steps and the page's controls. js/app.js fills the steps and keeps them in the page's language. -->
+  <header class="vc-header band">
+    <div class="vc-header__inner">
+      <span class="vc-header__brand"><span class="vc-icon vc-icon--scale" aria-hidden="true"></span><span data-i18n="app.name">SWOT Challenger</span></span>
       <span class="vc-tooltip-anchor">
         <span class="vc-tag vc-tag--lg mode-tag" id="mode-tag" data-mode="simulation" tabindex="0" aria-describedby="tip-mode"><span id="mode-text">SIMULATION</span></span>
         <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-mode">A recorded run of a fictional company plays here, with no key and nothing sent anywhere. Run it live puts the agents to work on your own company, with your own key.</span>
       </span>
-      <a class="updates" id="updates" href="https://github.com/VictorPflueger/SWOT-challenger/blob/main/DATA_SOURCES.md" target="_blank" rel="noopener" hidden><span data-i18n="p.updates">Check for updates</span></a>
-      <!-- One guide per language, each with its own button; js/lang.js shows the page's. -->
-      <button type="button" class="vc-button vc-button--secondary guide-open" data-vc-guide-open="guide-en" lang="en"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
-      <button type="button" class="vc-button vc-button--secondary guide-open" data-vc-guide-open="guide-de" lang="de" hidden><span class="vc-icon vc-icon--info" aria-hidden="true"></span>So funktioniert's</button>
-      <!-- On a laptop the Method button shows its icon only; its name stays for screen readers and shows on hover. -->
-      <span class="vc-tooltip-anchor method-anchor">
-        <button type="button" class="vc-button vc-button--ghost method-open" data-vc-open="method"><span class="vc-icon vc-icon--book" aria-hidden="true"></span><span class="method-label" data-i18n="p.method">Method</span></button>
-        <span class="vc-tooltip vc-tooltip--bottom method-tip" aria-hidden="true" data-i18n="p.method">Method</span>
-      </span>
-      <div class="vc-button-group lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:p.lang">
-        <button type="button" class="vc-button vc-button--secondary lang-option" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
-        <button type="button" class="vc-button vc-button--secondary lang-option" data-lang="de" lang="de" title="Deutsch" aria-pressed="false">DE</button>
-      </div>
-      <span class="vc-tooltip-anchor">
-        <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
-        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme" data-i18n="p.theme">Dark or light theme</span>
-      </span>
-    </div>
-
-    <!-- The four key figures. data-vc-kpi names each in English, data-vc-kpi-de in German; each guide
-         explains them in a row of its How it works chapter. They answer first: js/tiles.js shows the
-         scenario's figures before it plays. Until the page has started they say what they load. -->
-    <div class="kpis" role="group" aria-label="Key figures" data-i18n-attr="aria-label:p.kpis">
-      <div class="kpi vc-stat" id="kpi-stake" data-vc-kpi="At stake a year" data-vc-kpi-de="Jährlich auf dem Spiel">
-        <p class="vc-stat__label" data-i18n="p.kpi.stake.label">At stake a year</p>
-        <p class="vc-stat__value kpi-value" data-state="waiting"><span class="kpi-main" aria-hidden="true">…</span></p>
-        <p class="vc-stat__note kpi-note">loads the company</p>
-      </div>
-      <div class="kpi vc-stat" id="kpi-items" data-vc-kpi="Items challenged" data-vc-kpi-de="Beanstandete Punkte">
-        <p class="vc-stat__label" data-i18n="p.kpi.items.label">Items challenged</p>
-        <p class="vc-stat__value kpi-value" data-state="waiting"><span class="kpi-main" aria-hidden="true">…</span></p>
-        <p class="vc-stat__note kpi-note">loads the company</p>
-      </div>
-      <div class="kpi vc-stat vc-tooltip-anchor" id="kpi-efe" data-vc-kpi="Response to the market" data-vc-kpi-de="Antwort auf den Markt" tabindex="0" aria-describedby="tip-efe">
-        <p class="vc-stat__label" data-i18n="p.kpi.efe.label">Response to the market</p>
-        <p class="vc-stat__value kpi-value" data-state="waiting"><span class="kpi-main" aria-hidden="true">…</span></p>
-        <p class="vc-stat__note kpi-note">loads the company</p>
-        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-efe" data-i18n="p.kpi.efe.tip">The EFE score of Fred R. David's external factor evaluation</span>
-      </div>
-      <div class="kpi vc-stat" id="kpi-cost" data-vc-kpi="Session cost" data-vc-kpi-de="Sitzungskosten">
-        <p class="vc-stat__label" data-i18n="p.kpi.cost.label">Session cost</p>
-        <p class="vc-stat__value kpi-value" data-state="waiting"><span class="kpi-main" aria-hidden="true">…</span></p>
-        <p class="vc-stat__note kpi-note">loads the company</p>
+      <ol class="vc-stepper steps" id="steps" aria-label="Steps" data-i18n-attr="aria-label:p.steps"></ol>
+      <div class="vc-header__actions">
+        <!-- One guide per language, each with its own button; js/lang.js shows the page's. -->
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm guide-open" data-vc-guide-open="guide-en" lang="en"><span class="vc-icon vc-icon--info" aria-hidden="true"></span>How it works</button>
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm guide-open" data-vc-guide-open="guide-de" lang="de" hidden><span class="vc-icon vc-icon--info" aria-hidden="true"></span>So funktioniert's</button>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button method-open" data-vc-open="method" aria-labelledby="tip-method"><span class="vc-icon vc-icon--book" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-method" data-i18n="p.method">Method</span>
+        </span>
+        <div class="vc-button-group lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:p.lang">
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm lang-option" data-lang="en" lang="en" aria-pressed="true"><span aria-hidden="true" data-vc-verbatim>EN</span><span class="vc-visually-hidden">English</span></button>
+          <button type="button" class="vc-button vc-button--secondary vc-button--sm lang-option" data-lang="de" lang="de" aria-pressed="false"><span aria-hidden="true" data-vc-verbatim>DE</span><span class="vc-visually-hidden">Deutsch</span></button>
+        </div>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" data-vc-theme-toggle aria-labelledby="tip-theme"><span class="vc-icon vc-icon--moon vc-when-light" aria-hidden="true"></span><span class="vc-icon vc-icon--sun vc-when-dark" aria-hidden="true"></span></button>
+          <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-theme" data-i18n="p.theme">Dark or light theme</span>
+        </span>
       </div>
     </div>
   </header>
-
-  <!-- What the tool does and how real its data is, in one sentence, with the byline beside it. -->
-  <div class="intro">
-    <p class="intro-text" data-i18n="p.strip">AI agents complete a SWOT, challenge every item, price what it misses and propose strategies. Simulations use fictional companies.</p>
-    <p class="vc-byline">
-      <span class="vc-byline__label" data-i18n="p.byline.label">Built by</span>
-      <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author noopener" target="_blank">
-        <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
-        <span class="vc-byline__name">Victor Pflüger</span>
-        <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
-        <span class="vc-visually-hidden" data-i18n="p.byline.linkedin"> on LinkedIn (opens in a new tab)</span>
-      </a>
-      <span class="vc-tooltip-anchor">
-        <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author noopener" target="_blank" aria-label="Victor Pflüger's website (opens in a new tab)" data-i18n-attr="aria-label:p.byline.website"><span class="vc-icon vc-icon--globe-hex" aria-hidden="true"></span></a>
-        <span class="vc-tooltip vc-tooltip--bottom" aria-hidden="true" data-i18n="p.byline.tip">Website</span>
-      </span>
-    </p>
-  </div>
-
-  <!-- The steps of the run (Vici's "Presenting step by step"): Play, Back, six steps, Next and the
-       company. js/app.js fills the steps and keeps them in the page's language. -->
-  <nav class="stepbar" aria-label="Steps" data-i18n-attr="aria-label:p.steps">
-    <button type="button" class="vc-button vc-button--secondary play" id="btn-play" data-state="play"><span class="vc-icon vc-icon--play" aria-hidden="true"></span><span class="stepbar-word" id="play-text">Play</span></button>
-    <button type="button" class="vc-button vc-button--ghost stepbar-back" id="btn-back"><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span><span class="stepbar-word" data-i18n="p.back">Back</span></button>
-    <ol class="vc-stepper steps" id="steps"></ol>
-    <button type="button" class="vc-button vc-button--secondary stepbar-next" id="btn-next"><span class="stepbar-word" data-i18n="p.next">Next</span><span class="vc-icon vc-icon--chevron-right" aria-hidden="true"></span></button>
-    <label class="scenario-pick"><span class="scenario-pick__label"><span class="vc-icon vc-icon--info" aria-hidden="true"></span><span data-i18n="p.scenario">Fictional company</span></span><select class="vc-select vc-select--sm" id="scenario"></select></label>
-    <!-- Run it live opens the Start form; the run itself starts in the dialog, beside the AI notice. -->
-    <button type="button" class="vc-button vc-button--secondary live-open" id="btn-live-bar"><span class="vc-icon vc-icon--zap" aria-hidden="true"></span><span id="live-open-text">Run it live</span></button>
-    <!-- A live run: back to the simulation (the run stays in memory) and Clear everything (key, form, run). -->
-    <div class="live-controls" id="live-controls" hidden>
-      <span class="scenario-pick__label live-fiction" id="live-fiction" hidden><span class="vc-icon vc-icon--info" aria-hidden="true"></span><span data-i18n="p.scenario">Fictional company</span></span>
-      <button type="button" class="vc-button vc-button--secondary" id="btn-sim"><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span><span data-i18n="p.live.leave">Back to the simulation</span></button>
-      <span class="vc-tooltip-anchor">
-        <button type="button" class="vc-icon-button" id="btn-clear" aria-labelledby="tip-clear"><span class="vc-icon vc-icon--trash" aria-hidden="true"></span></button>
-        <span class="vc-tooltip vc-tooltip--bottom" role="tooltip" id="tip-clear"><span data-i18n="p.live.clear">Clear everything</span>: <span data-i18n="p.live.clear.tip">Forgets the key, the form and the run. The page stored nothing else.</span></span>
-      </span>
-    </div>
-  </nav>
   <p class="vc-visually-hidden" id="announce" aria-live="polite"></p>
 
-  <main class="workspace" id="main" data-step="start">
-    <!-- The SWOT grid: internal above external, helpful on the left, harmful on the right (brief 6.1),
-         with the company's items and their states (js/grid.js). -->
-    <section class="stage" id="swot" tabindex="-1" aria-labelledby="swot-title">
-      <div class="stage-head">
-        <h2 class="stage-title" id="swot-title">The SWOT</h2>
+  <main class="vc-screen__main workspace" id="main" data-step="start">
+    <!-- The claim: the step's one sentence with its figure under the highlighter, under it what the tool
+         does and how real its data is, and beside them the four key figures. -->
+    <div class="vc-screen__head">
+      <div class="claim">
+        <h1 class="vc-claim story-title" id="step-title" tabindex="-1">Loading the company…</h1>
+        <p class="claim-about" data-i18n="p.strip">AI agents complete a SWOT, challenge every item, price what it misses and propose strategies. Simulations use fictional companies.</p>
       </div>
-      <div class="grid-host" id="grid"></div>
-      <div class="legend" id="legend"></div>
-    </section>
+      <!-- The four key figures. data-vc-kpi names each in English, data-vc-kpi-de in German; each guide
+           explains them in a row of its How it works chapter. They answer first: js/tiles.js shows the
+           scenario's figures before it plays. Until the page has started they say what they load. -->
+      <div class="vc-figures kpis" role="group" aria-label="Key figures" data-i18n-attr="aria-label:p.kpis">
+        <div class="kpi vc-stat" id="kpi-stake" data-vc-kpi="At stake a year" data-vc-kpi-de="Jährlich auf dem Spiel">
+          <p class="vc-stat__label" data-i18n="p.kpi.stake.label">At stake a year</p>
+          <p class="vc-stat__value kpi-value" data-state="waiting"><span class="kpi-main" aria-hidden="true">…</span></p>
+          <p class="vc-stat__note kpi-note">loads the company</p>
+        </div>
+        <div class="kpi vc-stat" id="kpi-items" data-vc-kpi="Items challenged" data-vc-kpi-de="Beanstandete Punkte">
+          <p class="vc-stat__label" data-i18n="p.kpi.items.label">Items challenged</p>
+          <p class="vc-stat__value kpi-value" data-state="waiting"><span class="kpi-main" aria-hidden="true">…</span></p>
+          <p class="vc-stat__note kpi-note">loads the company</p>
+        </div>
+        <div class="kpi vc-stat" id="kpi-efe" data-vc-kpi="Response to the market" data-vc-kpi-de="Antwort auf den Markt">
+          <p class="vc-stat__label" data-i18n="p.kpi.efe.label">Response to the market</p>
+          <p class="vc-stat__value kpi-value" data-state="waiting"><span class="kpi-main" aria-hidden="true">…</span></p>
+          <p class="vc-stat__note kpi-note">loads the company</p>
+        </div>
+        <div class="kpi vc-stat" id="kpi-cost" data-vc-kpi="Session cost" data-vc-kpi-de="Sitzungskosten">
+          <p class="vc-stat__label" data-i18n="p.kpi.cost.label">Session cost</p>
+          <p class="vc-stat__value kpi-value" data-state="waiting"><span class="kpi-main" aria-hidden="true">…</span></p>
+          <p class="vc-stat__note kpi-note">loads the company</p>
+        </div>
+      </div>
+    </div>
 
-    <!-- The step's story (js/panels.js): its title with its figure, a lead, the evidence, and under it the
-         bar that holds the step's one primary action. -->
-    <section class="story" aria-labelledby="step-title">
-      <div class="story-scroll" id="story-scroll">
-        <h1 class="story-title" id="step-title" tabindex="-1">Loading the company…</h1>
-        <p class="story-lead" id="step-lead" data-read></p>
-        <div class="story-body" id="step-body"></div>
-        <div class="story-bar" id="step-bar"></div>
-      </div>
-    </section>
-  </main>
+    <!-- The two exhibits: the SWOT with its items' states (js/grid.js) and the step's evidence
+         (js/panels.js), each numbered by step, with its label and its source line. -->
+    <div class="vc-screen__body">
+      <figure class="vc-exhibit stage" id="swot" tabindex="-1" data-vc-panel aria-labelledby="swot-cap">
+        <figcaption id="swot-cap"><span class="vc-exhibit__no" id="swot-no">Exhibit 0.1</span><span class="vc-panel-label" data-i18n="p.panel.swot">The SWOT</span> <span class="stage-title" id="swot-title"></span></figcaption>
+        <p class="relation" data-vc-relation data-i18n="p.relation">Left, the SWOT and each item's state; right, the agents' work at this step and your next move.</p>
+        <div class="grid-host" id="grid"></div>
+        <div class="legend" id="legend"></div>
+        <p class="vc-exhibit__source" id="swot-source">Source: the SWOT of a fictional company and the agents' recorded run.</p>
+      </figure>
+      <figure class="vc-exhibit story" id="story" data-vc-panel aria-labelledby="story-cap">
+        <figcaption id="story-cap"><span class="vc-exhibit__no" id="story-no">Exhibit 0.2</span><span class="vc-panel-label" id="story-label" data-i18n="p.panel.story">What the agents do</span> <span class="story-caption" id="story-caption"></span></figcaption>
+        <div class="story-scroll" id="story-scroll">
+          <p class="story-lead" id="step-lead"></p>
+          <div class="story-body" id="step-body"></div>
+        </div>
+        <p class="vc-exhibit__source" id="story-source">Source: the agents' recorded run; dated facts in the sources list.</p>
+      </figure>
+    </div>
+
+    <!-- The decision bar: what the step waits for, in words, Back and the step's one primary action. -->
+    <div class="vc-turn story-bar" id="step-bar" role="region" aria-label="Your turn" data-i18n-attr="aria-label:p.your.turn"></div>
 
   <!-- Run it live: Vici's live-run dialog (components/overlays.html#live-run). The key goes into one
        variable of js/keystore.js and nowhere else; js/live.js runs the dialog. -->
@@ -153,12 +121,12 @@
     <div class="vc-dialog__body vc-live__body">
       <p class="vc-alert vc-alert--danger live-frame" id="live-frame" hidden data-i18n="d.frame">This page sits inside another site's frame. Open it on its own to run it live.</p>
       <section class="vc-live__part vc-live__key">
-        <label class="vc-label" for="live-key" data-i18n="d.key">Your API key</label>
+        <label class="vc-label" for="live-key" data-i18n="d.key">Your Claude key</label>
         <div class="vc-live__key-row">
           <input class="vc-input" id="live-key" type="password" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" placeholder="sk-ant-…" aria-describedby="live-key-note live-key-status" data-i18n-attr="placeholder:d.key.placeholder">
           <button type="button" class="vc-icon-button" id="live-key-show" aria-controls="live-key" aria-pressed="false" aria-label="Show key" data-i18n-attr="aria-label:d.key.show"><span class="vc-icon vc-icon--eye" aria-hidden="true"></span></button>
         </div>
-        <p class="vc-help" id="live-key-note"><span data-i18n="d.key.note">Needs a key from the Claude Console. It stays in this tab's memory and is gone when you close or reload it.</span> <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener"><span data-i18n="d.key.get">Get a key</span><span class="vc-visually-hidden" data-i18n="p.new.tab"> (opens in a new tab)</span></a></p>
+        <p class="vc-help" id="live-key-note"><span data-i18n="d.key.note">Needs a key for the Claude API (application programming interface) from the Claude Console. It stays in this tab's memory and is gone when you close or reload it.</span> <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener"><span data-i18n="d.key.get">Get a key</span><span class="vc-visually-hidden" data-i18n="p.new.tab"> (opens in a new tab)</span></a></p>
         <p class="vc-help live-key-advice" data-i18n="d.key.advice">Best in a workspace of its own with a monthly spend limit. API use is billed apart from a Claude.ai plan, though Max, Ultra and Team plans come with monthly API credits.</p>
         <p class="vc-live__current" id="live-key-current" hidden><span data-i18n="d.key.current">Key in memory:</span> <span class="vc-live__masked" id="live-key-masked"></span> <button type="button" class="vc-button vc-button--ghost vc-button--sm vc-live__forget" id="live-key-forget" data-i18n="d.key.forget">Forget key</button></p>
         <p class="live-key-status" id="live-key-status" role="status"></p>
@@ -274,7 +242,7 @@
         <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
           <caption>Where everything comes from</caption>
           <tbody>
-            <tr><th scope="row">Real</th><td>Fred R. David's factor tables and IE matrix, Heinz Weihrich's TOWS matrix, and every dated fact</td></tr>
+            <tr><th scope="row">Real</th><td>Fred R. David's factor tables and internal-external (IE) matrix, Heinz Weihrich's TOWS (threats, opportunities, weaknesses, strengths) matrix, and every dated fact</td></tr>
             <tr><th scope="row">Fictional</th><td>The three companies and their own figures</td></tr>
             <tr><th scope="row">Estimated</th><td>Every weight, rating and euro range the AI gives: a structured judgement, not a measurement</td></tr>
             <tr><th scope="row">Live</th><td>With your key, the agents work on your company. The page keeps nothing; you keep what you download</td></tr>
@@ -283,12 +251,12 @@
       </section>
       <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="How to present">
         <h3>Show it in five minutes</h3>
-        <p class="vc-guide__lead">Play walks the run by itself and stops wherever you act. Follow these five steps through Arvento Drives.</p>
+        <p class="vc-guide__lead">Five steps through Arvento Drives. The page moves only when you press, and each button names where it leads.</p>
         <ol class="vc-guide__path">
           <li><strong>Point at the key figures.</strong> <span class="vc-guide__say">“Before anything runs, the case is on the table: <span data-fig="stake">€4.9m on 5 of 6 issues</span> at stake a year.”</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Press Start the agents.</strong> <span class="vc-guide__say">“The team wrote this SWOT. Lilac marks what the AI added.”</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Press Start the agents.</strong> <span class="vc-guide__say">“The team wrote this SWOT. The sparkle marks what the AI added.”</span> <span class="vc-guide__time">1 min</span></li>
           <li><strong>Press Challenge this SWOT.</strong> <span class="vc-guide__say">“Red marks <span data-fig="challenged">6 of 14</span> items, and a threat nobody listed joins the SWOT.”</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Keep the two strategies ticked and press Adopt these strategies.</strong> <span class="vc-guide__say">“The response to the market rises from <span data-fig="efe.before">1.60</span> to <span data-fig="efe.after">2.55</span>, past the average, and <span data-fig="left">€3.3m</span> a year is left at stake.”</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Press Next twice, keep the two strategies ticked and press Adopt these strategies.</strong> <span class="vc-guide__say">“The response to the market rises from <span data-fig="efe.before">1.60</span> to <span data-fig="efe.after">2.55</span>, past the average, and <span data-fig="left">€3.3m</span> a year is left at stake.”</span> <span class="vc-guide__time">1 min</span></li>
           <li><strong>Read the summary, then press Download the report.</strong> <span class="vc-guide__say">“The AI wrote the words; every figure in them comes from the code. The report takes it all with you, with the footer on every page.”</span> <span class="vc-guide__time">1 min</span></li>
         </ol>
       </section>
@@ -307,8 +275,8 @@
     </header>
     <div class="vc-guide__chapters">
       <section class="vc-guide__chapter" data-vc-chapter="what" data-vc-nav="Was er tut">
-        <h3>Eine SWOT-Analyse auf dem Prüfstand</h3>
-        <p class="vc-guide__lead">Sie nennen ein Unternehmen und tragen ein, was Sie von seiner SWOT-Analyse wissen. Fünf KI-Agenten vervollständigen sie, stellen jeden Punkt infrage, beziffern, was falsch ist oder fehlt, und machen daraus Strategien.</p>
+        <h3>Stärken, Schwächen, Chancen und Risiken auf dem Prüfstand</h3>
+        <p class="vc-guide__lead">Sie nennen ein Unternehmen und tragen ein, was Sie von seinen Stärken, Schwächen, Chancen und Risiken wissen, seiner SWOT. Fünf Agenten vervollständigen sie, stellen jeden Punkt infrage, beziffern, was falsch ist oder fehlt, und machen daraus Strategien.</p>
         <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
           <caption>Was hineingeht und was herauskommt</caption>
           <tbody>
@@ -325,10 +293,10 @@
           <caption>Kennzahlen</caption>
           <thead><tr><th scope="col">Kennzahl</th><th scope="col">Was sie misst</th><th scope="col">Wert</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Jährlich auf dem Spiel</th><td>Was die gefundenen Probleme im Jahr kosten könnten: die Mitte jeder Euro-Spanne mal ihre Wahrscheinlichkeit</td><td><span data-fig="company">Arvento Drives</span>: <span data-fig="stake">4,9 Mio. € bei 5 von 6 Problemen</span></td></tr>
+            <tr><th scope="row">Jährlich auf dem Spiel</th><td>Was die gefundenen Probleme im Jahr kosten könnten: die Mitte jeder Spanne in Euro mal ihre Wahrscheinlichkeit</td><td><span data-fig="company">Arvento Drives</span>: <span data-fig="stake">4,9 Mio. € bei 5 von 6 Problemen</span></td></tr>
             <tr><th scope="row">Beanstandete Punkte</th><td>Wie viele Punkte der SWOT das Red Team beanstandet und wie viele fehlende es ergänzt</td><td><span data-fig="challenged">6 von 14</span>, <span data-fig="added">1</span> ergänzt</td></tr>
             <tr><th scope="row">Antwort auf den Markt</th><td>Wie gut das Unternehmen auf das antwortet, was außerhalb geschieht, von 1 bis 4, Durchschnitt 2,50</td><td><span data-fig="efe.before">1,60</span>, nach den Strategien <span data-fig="efe.after">2,55</span></td></tr>
-            <tr><th scope="row">Sitzungskosten</th><td>Was die Aufrufe des Modells kosten: geschätzt für einen simulierten Lauf, gemessen in einem Live-Lauf</td><td><span data-fig="cost">&lt; 0,01 €</span>, geschätzt für Ausgewogen; <span data-fig="cost.thorough">0,08 €</span> für Gründlich</td></tr>
+            <tr><th scope="row">Sitzungskosten</th><td>Was die Aufrufe des Modells kosten: geschätzt für einen simulierten Lauf, gemessen, wenn er live läuft</td><td><span data-fig="cost">&lt; 0,01 €</span>, geschätzt für Ausgewogen; <span data-fig="cost.thorough">0,08 €</span> für Gründlich</td></tr>
           </tbody>
         </table></div>
       </section>
@@ -338,21 +306,21 @@
         <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
           <caption>Woher alles kommt</caption>
           <tbody>
-            <tr><th scope="row">Echt</th><td>Fred R. Davids Faktortabellen und IE-Matrix, Heinz Weihrichs TOWS-Matrix und jeder datierte Fakt</td></tr>
+            <tr><th scope="row">Echt</th><td>Fred R. Davids Faktortabellen und Matrix für intern und extern (IE-Matrix), Heinz Weihrichs TOWS-Matrix (Risiken, Chancen, Schwächen, Stärken) und jeder datierte Fakt</td></tr>
             <tr><th scope="row">Erfunden</th><td>Die drei Unternehmen und ihre eigenen Zahlen</td></tr>
-            <tr><th scope="row">Geschätzt</th><td>Jedes Gewicht, jede Note und jede Euro-Spanne der KI: ein strukturiertes Urteil, keine Messung</td></tr>
+            <tr><th scope="row">Geschätzt</th><td>Jedes Gewicht, jede Note und jede Spanne in Euro der KI: ein strukturiertes Urteil, keine Messung</td></tr>
             <tr><th scope="row">Live</th><td>Mit Ihrem Schlüssel arbeiten die Agenten an Ihrem Unternehmen. Die Seite speichert nichts; Sie behalten, was Sie herunterladen</td></tr>
           </tbody>
         </table></div>
       </section>
       <section class="vc-guide__chapter" data-vc-chapter="present" data-vc-nav="So führen Sie vor">
         <h3>In fünf Minuten vorführen</h3>
-        <p class="vc-guide__lead">Abspielen führt von selbst durch den Lauf und hält, wo Sie handeln. Folgen Sie diesen fünf Schritten durch Arvento Drives.</p>
+        <p class="vc-guide__lead">Fünf Schritte durch Arvento Drives. Die Seite geht nur weiter, wenn Sie drücken, und jede Schaltfläche nennt ihr Ziel.</p>
         <ol class="vc-guide__path">
           <li><strong>Auf die Kennzahlen zeigen.</strong> <span class="vc-guide__say">„Bevor etwas läuft, liegt der Fall auf dem Tisch: jährlich <span data-fig="stake">4,9 Mio. € bei 5 von 6 Problemen</span> auf dem Spiel.“</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Agenten starten drücken.</strong> <span class="vc-guide__say">„Diese SWOT hat das Team geschrieben. Lila zeigt, was die KI ergänzt hat.“</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Agenten starten drücken.</strong> <span class="vc-guide__say">„Diese SWOT hat das Team geschrieben. Das Funkeln zeigt, was die KI ergänzt hat.“</span> <span class="vc-guide__time">1 min</span></li>
           <li><strong>Diese SWOT prüfen drücken.</strong> <span class="vc-guide__say">„Rot markiert <span data-fig="challenged">6 von 14</span> Punkten, und ein Risiko, das niemand genannt hatte, kommt hinzu.“</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Die zwei angehakten Strategien lassen und Diese Strategien übernehmen drücken.</strong> <span class="vc-guide__say">„Die Antwort auf den Markt steigt von <span data-fig="efe.before">1,60</span> auf <span data-fig="efe.after">2,55</span>, über den Durchschnitt, und jährlich bleiben <span data-fig="left">3,3 Mio. €</span> auf dem Spiel.“</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Zweimal Weiter drücken, die zwei angehakten Strategien lassen und Diese Strategien übernehmen drücken.</strong> <span class="vc-guide__say">„Die Antwort auf den Markt steigt von <span data-fig="efe.before">1,60</span> auf <span data-fig="efe.after">2,55</span>, über den Durchschnitt, und jährlich bleiben <span data-fig="left">3,3 Mio. €</span> auf dem Spiel.“</span> <span class="vc-guide__time">1 min</span></li>
           <li><strong>Die Zusammenfassung lesen, dann Bericht herunterladen drücken.</strong> <span class="vc-guide__say">„Die Worte schreibt die KI; jede Zahl darin kommt aus dem Code. Der Bericht nimmt alles mit, mit der Fußzeile auf jeder Seite.“</span> <span class="vc-guide__time">1 min</span></li>
         </ol>
       </section>
@@ -364,16 +332,50 @@
     </footer>
   </dialog>
 
+  </main>
+
+  <!-- The foot: the byline, then the fictional company and Run it live, after the steps. -->
+  <footer class="vc-screen__foot foot-bar">
+    <p class="vc-byline">
+      <span class="vc-byline__label" data-i18n="p.byline.label">Built by</span>
+      <a class="vc-byline__person" href="https://www.linkedin.com/in/victorpflueger" rel="author noopener" target="_blank">
+        <span class="vc-avatar vc-avatar--xs"><img src="vici/assets/brand/portrait-96.jpg" alt="" width="96" height="96"></span>
+        <span class="vc-byline__name">Victor Pflüger</span>
+        <img class="vc-platform-mark" src="vici/assets/marks/linkedin.png" alt="" width="840" height="779">
+        <span class="vc-visually-hidden" data-i18n="p.byline.linkedin"> on LinkedIn (opens in a new tab)</span>
+      </a>
+      <span class="vc-tooltip-anchor">
+        <a class="vc-byline__icon" href="https://victorpflueger.github.io/VIP/index.html" rel="author noopener" target="_blank" aria-label="Victor Pflüger's website (opens in a new tab)" data-i18n-attr="aria-label:p.byline.website"><span class="vc-icon vc-icon--globe" aria-hidden="true"></span></a>
+        <span class="vc-tooltip" aria-hidden="true" data-i18n="p.byline.tip">Website</span>
+      </span>
+    </p>
+    <div class="run-controls">
+      <a class="updates" id="updates" href="DATA_SOURCES.md" hidden><span data-i18n="p.updates">Check for updates</span></a>
+      <label class="scenario-pick"><span class="scenario-pick__label"><span data-i18n="p.scenario">Fictional company</span></span><select class="vc-select vc-select--sm" id="scenario"></select></label>
+      <!-- Run it live opens the Start form; the run itself starts in the dialog, beside the AI notice. -->
+      <button type="button" class="vc-button vc-button--secondary live-open" id="btn-live-bar"><span class="vc-icon vc-icon--zap" aria-hidden="true"></span><span id="live-open-text">Run it live</span></button>
+      <!-- A live run: back to the simulation (the run stays in memory) and Clear everything (key, form, run). -->
+      <div class="live-controls" id="live-controls" hidden>
+        <span class="scenario-pick__label live-fiction" id="live-fiction" hidden><span data-i18n="p.scenario">Fictional company</span></span>
+        <button type="button" class="vc-button vc-button--secondary vc-button--sm" id="btn-sim"><span class="vc-icon vc-icon--chevron-left" aria-hidden="true"></span><span data-i18n="p.live.leave">Back to the simulation</span></button>
+        <span class="vc-tooltip-anchor">
+          <button type="button" class="vc-icon-button" id="btn-clear" aria-labelledby="tip-clear"><span class="vc-icon vc-icon--trash" aria-hidden="true"></span></button>
+          <span class="vc-tooltip" role="tooltip" id="tip-clear"><span data-i18n="p.live.clear">Clear everything</span>: <span data-i18n="p.live.clear.tip">Forgets the key, the form and the run. The page stored nothing else.</span></span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
   <!-- Boot screen: removed by js/main.js once the page has started. Opened from disk (file://), where
        browsers block program modules, it stays and says what to do. -->
   <div id="boot" class="boot" data-state="loading">
     <div class="boot-card">
-      <p class="boot-brand"><span class="vc-cell vc-cell--lilac vc-cell--xl" aria-hidden="true"><span class="vc-icon vc-icon--scale"></span></span>SWOT Challenger</p>
+      <p class="boot-brand"><span class="vc-icon vc-icon--scale vc-icon--xl" aria-hidden="true"></span>SWOT Challenger</p>
       <p class="boot-status" role="status"><span class="vc-spinner" aria-hidden="true"></span><span id="boot-status"><span data-boot-lang="en">Starting the SWOT Challenger…</span><span data-boot-lang="de" lang="de" hidden>Der SWOT Challenger startet…</span></span></p>
       <p id="boot-detail" class="vc-alert vc-alert--danger boot-detail" hidden></p>
       <p class="boot-help" data-boot-lang="en">Still on this screen? Serve the folder over http, for example with <code>python -m http.server 8000</code>, and open <code>http://localhost:8000</code>. Browsers don't run its modules from a file.</p>
       <p class="boot-help" data-boot-lang="de" lang="de" hidden>Hängt es hier? Liefern Sie den Ordner über http aus, etwa mit <code>python -m http.server 8000</code>, und öffnen Sie <code>http://localhost:8000</code>. Aus einer Datei führen Browser die Module nicht aus.</p>
-      <noscript><p class="boot-detail">The SWOT Challenger needs JavaScript. Allow it for this site and reload the page.</p><p class="boot-detail" lang="de">Der SWOT Challenger braucht JavaScript. Erlauben Sie es für diese Seite und laden Sie sie neu.</p></noscript>
+      <noscript><p class="boot-detail">The SWOT Challenger needs scripts to run. Allow them for this site and reload the page.</p><p class="boot-detail" lang="de">Der SWOT Challenger braucht Skripte. Erlauben Sie sie für diese Seite und laden Sie sie neu.</p></noscript>
     </div>
   </div>
 
