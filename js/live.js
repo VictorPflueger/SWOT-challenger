@@ -65,7 +65,7 @@ export function createLive(presenter) {
     // Back in the simulation, the run goes on in memory and the page stays where the person is.
     if (!L.active) return;
     if (e.type === "step") {
-      presenter.go(STEP_OF[e.step], { keep: true, focus: true });
+      presenter.go(STEP_OF[e.step], { keep: true, focus: false });
       return;
     }
     if (e.type === "stopped") { presenter.go(STEP_OF[e.stop.step], { keep: true, focus: true }); return; }

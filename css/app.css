@@ -69,11 +69,12 @@
    whole width, as the person decides there. */
 .workspace { --vc-screen-split: minmax(0, 7fr) minmax(0, 5fr); }
 .workspace[data-wide="true"] .stage { display: none; }
-.workspace[data-wide="true"] .story-lead { max-width: none; }
+.workspace[data-wide="true"] .story-lead { max-width: 75ch; }
 .workspace[data-wide="true"] .vc-screen__body { grid-template-columns: minmax(0, 1fr); }
 .vc-exhibit > figcaption { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--vc-space-2); }
 .vc-exhibit > figcaption .vc-panel-label { margin: 0; }
 .stage-title, .story-caption { color: var(--vc-text-muted); }
+.story > figcaption .story-caption { flex-basis: 100%; }
 .stage { display: flex; flex-direction: column; gap: var(--vc-space-2); min-height: 0; min-width: 0; }
 .stage:focus-visible { outline: 2px solid var(--vc-focus); outline-offset: 2px; }
 .relation { margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
@@ -156,7 +157,7 @@
 .company__facts dt::after { content: ":"; }
 .company__facts dd { margin: 0; font-weight: var(--vc-weight-semibold); }
 .company__fiction { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
-.agent-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 6px 18px; margin: 0; padding: 0; list-style: none; counter-reset: run; }
+.agent-steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 6px 18px; margin: 0; padding: 0; list-style: none; counter-reset: run 1; }
 .agent-steps li { display: grid; grid-template-columns: 1.9rem minmax(0, 1fr); align-content: start; column-gap: 10px; counter-increment: run; }
 .agent-steps li::before { content: counter(run); grid-row: span 2; display: grid; place-items: center; width: 1.9rem; aspect-ratio: 1; background: var(--vc-bg-subtle); color: var(--vc-text); font-weight: var(--vc-weight-semibold); font-size: var(--vc-font-size-sm); }
 .agent-steps__name { font-weight: var(--vc-weight-semibold); line-height: 1.3; }
@@ -206,7 +207,7 @@
 .issue__source { display: flex; align-items: center; gap: 6px; font-size: var(--vc-font-size-sm); }
 .issue__source .vc-icon { flex: none; color: var(--vc-text-muted); }
 /* The source's link stands alone on its line, so it is a target of its own: 24 px high (TECH_NOTES, 13). */
-.issue__source a { display: inline-flex; align-items: center; min-height: 24px; }
+.issue__source a { display: inline; padding-block: 3px; }
 .issue__money { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
 .issue__expected { font-family: var(--vc-font-display); font-size: var(--vc-font-size-lg); font-variant-numeric: tabular-nums; }
 .issue__range, .issue__basis { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
@@ -222,7 +223,7 @@
 .score-chip__label { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 .score-chip strong { font-family: var(--vc-font-display); font-size: var(--vc-font-size-xl); font-variant-numeric: tabular-nums; }
 .assess__judgement { margin: 8px 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
-.factor-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(27rem, 1fr)); gap: 12px; }
+.factor-tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(27rem, 100%), 1fr)); gap: 12px; }
 /* The story's tables wrap their headers rather than scroll: German headers run long. */
 .story .vc-table thead th, .method .vc-table thead th { white-space: normal; }
 .factor-table caption { text-align: start; font-weight: var(--vc-weight-semibold); }
@@ -272,14 +273,10 @@
 .tows-head--row { align-self: center; writing-mode: vertical-rl; transform: rotate(180deg); }
 .tows[data-empty-o="true"] .tows-head[data-head="o"], .tows[data-empty-t="true"] .tows-head[data-head="t"] { display: none; }
 .tows-cell { container: cell / inline-size; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 8px 10px 10px; border: 1px solid var(--vc-border-subtle); border-radius: var(--vc-radius-md); background: var(--vc-bg-sunken); }
-/* A narrow cell keeps its code and kind on one line; the row and column labels name its two sides, and
-   the full name stays for screen readers. */
-@container cell (max-width: 26rem) {
-  .tows-cell__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-}
+/* A cell's name stands in full with its code in brackets, and its kind beside it. */
 .tows-cell__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; }
 .tows-cell__title { margin: 0; font-size: var(--vc-font-size-sm); }
-.tows-cell__code { display: inline-grid; place-items: center; min-width: 2.2rem; padding: 0 0.45rem; height: 1.3rem; background: var(--vc-text); color: var(--vc-surface);  font-size: var(--vc-font-size-xs); font-weight: var(--vc-weight-semibold); vertical-align: 0.1em; }
+.chosen__cell { color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
 .tows-kind.vc-tag { flex: none; }
 .tows-empty { margin: 0; color: var(--vc-text-subtle); font-size: var(--vc-font-size-sm); }
 .tows-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -341,6 +338,11 @@
   .summary { grid-template-columns: minmax(0, 3fr) minmax(16rem, 2fr); }
 }
 .story { container: story / inline-size; }
+.story-scroll:focus-visible { outline: var(--vc-stroke-focus) solid var(--vc-focus); outline-offset: -2px; }
+.story-scroll[data-more="true"] { mask-image: linear-gradient(to bottom, #000 calc(100% - 1rem), transparent); }
+.risk-index { display: none; }
+.costs-jump { display: none; margin: 0 0 var(--vc-space-2); font-size: var(--vc-font-size-sm); }
+.sum-more { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-2); }
 
 /* ---- the Method dialog */
 .method.vc-dialog { --vc-dialog-width: 56rem; }
@@ -502,10 +504,30 @@
   .swot-axis .axis-short { display: inline; }
   /* The chart stays small; its table of numbers takes the panel's width. */
   .challenge .vc-risk { max-width: none; }
-  .challenge .vc-risk > figcaption, .challenge .vc-risk__plot, .challenge .vc-risk__key { max-width: 21rem; }
+  /* The charts keep their axes on a laptop: the risk matrix a little narrower, the IE matrix's rows lower. */
+  .challenge .vc-risk__plot { max-width: 16rem; }
+  .challenge .vc-risk__cell { padding: 1rem 2px 2px; gap: 2px; }
+  .challenge .vc-risk__marker { --_size: 1.5rem; }
+  .challenge .vc-risk__grid { grid-template-columns: auto repeat(5, minmax(2.5rem, 1fr)); grid-template-rows: repeat(5, minmax(1.5rem, auto)) auto; }
+  .ie-grid { grid-template-rows: repeat(3, minmax(2.1rem, auto)) auto; }
+  .ie { gap: 4px; }
+  .ai-item { padding: 6px 10px; gap: 2px; }
+  .strategise { gap: 4px; }
+  /* At the decision the lead keeps one short line: the strategies need the height. */
+  .workspace[data-wide="true"] .story-lead { max-width: none; margin-bottom: 2px; font-size: var(--vc-font-size-xs); line-height: 1.35; }
+  .effect { padding: 2px 10px; row-gap: 0; }
+  .effect__title { font-size: var(--vc-font-size-sm); }
+  .effect__list { column-gap: 14px; }
+  .effect__now { font-size: var(--vc-font-size-sm); }
+  /* The exhibit's own caption names the chart, and its axes say what they measure. */
+  .challenge .vc-risk > figcaption, .ie > figcaption { display: none; }
+  .ie-cell { padding: 13px 4px 3px; }
   .quad-fault { font-size: var(--vc-font-size-xs); padding-top: 4px; }
   .company { padding: 8px 12px; gap: 6px; }
-  .tows-cell { padding: 5px 8px 7px; gap: 4px; }
+  .tows-cell { padding: 4px 8px 6px; gap: 3px; }
+  .tows-card { padding: 5px 8px 6px; }
+  .tows-card__title { line-height: 1.25; }
+  .tows { row-gap: 4px; }
   .tows-head--col { display: none; }
   /* Every field shows all its items on a laptop: the head holds the claim and the figures alone, the
      legend sits on the exhibit's caption line, and the rows are one line each until opened. */
@@ -527,6 +549,38 @@
   .swot .vc-item__summary { min-height: 24px; padding-block: 1px; }
   .relation { font-size: var(--vc-font-size-xs); }
   .workspace .vc-exhibit__source { font-size: var(--vc-font-size-xs); }
+  /* The opening names all five agents in two columns. */
+  .agent-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 14px; }
+  .agent-steps li { grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: 8px; }
+  .agent-steps li::before { width: 1.5rem; font-size: var(--vc-font-size-xs); }
+  .agent-steps__line { font-size: var(--vc-font-size-xs); line-height: 1.3; }
+  .agents .panel-h { margin-bottom: 2px; }
+  /* The company first, in few lines; the lead already says it is fictional with real facts around it. */
+  .company__fiction { display: none; }
+  /* The risk matrix keeps its full key and names its numbered issues beside the chart. */
+  .challenge .vc-risk { grid-template-columns: 16rem minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--vc-space-3); align-items: start; }
+  .challenge .vc-risk__plot { grid-column: 1; grid-row: 1; }
+  .challenge .vc-risk__key { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; max-width: none; align-self: start; }
+  .challenge .risk-index { grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: var(--vc-font-size-xs); line-height: 1.3; align-self: start; }
+  .challenge .risk-index li { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); column-gap: 6px; }
+  .challenge .risk-index__no { font-weight: var(--vc-weight-semibold); }
+  .challenge .risk-index li[data-lit="true"] { background: var(--vc-highlight); }
+  .challenge .vc-risk__numbers { grid-column: 1 / -1; }
+  /* What each issue costs comes first: it carries the claim. */
+  .assess__costs { order: -1; }
+  .costs-jump { display: block; }
+}
+
+/* Wide windows: the company in a few lines, so the room goes to the agents and the two ways to run. */
+@media (min-width: 1000px) {
+  .company__desc, .company__facts { font-size: var(--vc-font-size-sm); }
+  .company__facts { column-gap: 16px; }
+  .company__fiction { font-size: var(--vc-font-size-xs); }
+}
+@media (min-width: 1601px) {
+  .agent-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .story-body { gap: var(--vc-space-3); }
+  .story-lead { font-size: var(--vc-font-size-sm); }
 }
 
 /* Laptop widths: the band's controls close up, so the six steps keep their names. */
@@ -540,9 +594,18 @@
   .swot.vc-framework { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "strengths weaknesses" "opportunities threats"; }
   .swot-axis { display: none; }
   .workspace[data-wide="true"] .vc-screen__body { grid-template-columns: minmax(0, 1fr); }
+  /* The page scrolls on a phone: the step's action stays in reach at the foot of the screen. */
+  .story-bar.vc-turn { position: sticky; bottom: 0; z-index: var(--vc-z-sticky); background: var(--vc-bg-subtle); }
+}
+/* On a phone the bar is one row, Back and the action, so it covers little of the page it stays over. */
+@media (max-width: 560px) {
+  .story-bar.vc-turn { display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between; gap: var(--vc-space-2); padding-block: var(--vc-space-2); }
+  .story-bar .vc-turn__text { display: none; }
 }
 
 @media (max-width: 560px) {
+  .kpi.vc-stat { min-width: 0; }
+  .kpi .vc-stat__unit, .kpi-value .vc-stat__was { white-space: normal; }
   .swot.vc-framework { grid-template-columns: minmax(0, 1fr); grid-template-areas: "strengths" "weaknesses" "opportunities" "threats"; }
   .live-company__grid { grid-template-columns: minmax(0, 1fr); }
   .modes { grid-template-columns: minmax(0, 1fr); }

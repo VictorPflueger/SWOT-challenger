@@ -222,7 +222,7 @@ The file for the Prototype Ideator is `strategy-challenge/1` (brief 4.3), checke
 
 - The Vici pattern came first, as planned, but from the PESTEL Challenger: its pull request went up as this milestone began, so this tool uses it unchanged rather than adding a second one. This tool's own draft stayed unpublished, and M4 needed no change in Vici.
 - PLAN.md's file tree has a module of its own for the print view and the HTML file. Vici's `report.print()` and `report.html()` do both, so `js/report.js` builds the report and `js/report_view.js` offers it.
-- The Summary panel shows a card with the report's first two pages, the three downloads and the link to the Prototype Ideator; "Download the report" in the bar, the bar's one primary action, opens the whole report in a dialog, with Save as PDF as the primary action there.
+- The Summary panel shows a card with the report's first two pages, the three downloads and the link to the Prototype Ideator; "Open the report" in the bar, the bar's one primary action, opens the whole report in a dialog, with Save as PDF as the primary action there.
 - The issues open with the risk matrix and a list of the issues with their band and expected euros, before the blocks the brief lists.
 - The TOWS matrix shows every strategy in its cell in one line, the chosen ones marked, and the chosen ones in full below it.
 - Where the company stands opens its page with the IE matrix; the factor tables follow, with the ratings and weighted scores after the chosen strategies beside the old ones.

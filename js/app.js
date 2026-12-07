@@ -87,7 +87,12 @@ export async function start() {
   // ---- the scenario picker ----------------------------------------------------------------------------
   fill(els.picker, SCENARIOS.map((s) => h("option", { value: s.id }, s.name)));
   els.picker.value = state.id;
-  els.picker.addEventListener("change", () => openScenario(els.picker.value, 0));
+  // A choice made with the arrow keys opens on Enter or on leaving the list, not at each key (WCAG 3.2.2).
+  let pickedByKey = false, pending = false;
+  const openPicked = () => { if (pending) { pending = false; openScenario(els.picker.value, 0); } };
+  els.picker.addEventListener("keydown", (e) => { if (/^(Arrow|Page|Home|End)/.test(e.key)) pickedByKey = true; else if (e.key === "Enter") openPicked(); });
+  els.picker.addEventListener("change", () => { pending = true; if (!pickedByKey) openPicked(); pickedByKey = false; });
+  els.picker.addEventListener("blur", openPicked);
 
   // ---- the steps in the band -------------------------------------------------------------------------
   const stepButtons = STEP_KEYS.map((key, n) => {
@@ -170,7 +175,7 @@ export async function start() {
       if (isLive()) { live.adopt(state.adopted); return; }
       render();
       announce(els.title.textContent);
-      els.title.focus({ preventScroll: true });
+      focusTitle();
     },
     enterLive: () => enterLive(),
     leaveLive: () => leaveLive(),
@@ -267,6 +272,16 @@ export async function start() {
     for (const old of els.workspace.querySelectorAll(".glossary-long")) old.remove();
     els.workspace.normalize();
     expandShortForms(els.workspace, lang);
+    requestAnimationFrame(markMore);
+  }
+
+  // The claim takes the focus; where the whole page scrolls (a phone, a zoomed window) it scrolls into view.
+  function focusTitle() { els.title.focus({ preventScroll: matchMedia("(min-width: 1000px) and (min-height: 600px)").matches }); }
+
+  // A panel with more below its edge fades out at the bottom, so nobody takes its last visible line for the end.
+  function markMore() {
+    const s = els.scroll;
+    s.dataset.more = String(s.scrollTop + s.clientHeight < s.scrollHeight - 4);
   }
 
   // Where only the way on is left, the step's action draws the eye (Vici's vc-attention) after a few quiet
@@ -289,9 +304,21 @@ export async function start() {
     }, QUIET_MS);
   }
   for (const type of ["pointerdown", "keydown", "wheel"]) document.addEventListener(type, () => armAttention(), { capture: true, passive: true });
-  // A guide that opened by itself has no button to give the focus back to: the claim takes it, so the
-  // next Tab goes on through the step, not past its end.
-  for (const g of document.querySelectorAll("dialog.vc-guide")) g.addEventListener("close", () => { if (document.activeElement === document.body) els.title.focus({ preventScroll: true }); });
+  els.scroll.addEventListener("scroll", markMore, { passive: true });
+  // Late fonts, an opened table or a new window size change the panel's height without a scroll.
+  new ResizeObserver(() => markMore()).observe(els.body);
+  els.scroll.addEventListener("toggle", () => requestAnimationFrame(markMore), true);
+  addEventListener("resize", markMore);
+  // A guide that opened by itself has no button to give the focus back to (Vici returns it to whatever
+  // held it at load): the claim takes it, so the next Tab goes on through the step, not past its end.
+  let guideByButton = false;
+  for (const b of document.querySelectorAll("[data-vc-guide-open]")) b.addEventListener("click", () => { guideByButton = true; });
+  for (const g of document.querySelectorAll("dialog.vc-guide")) g.addEventListener("close", () => {
+    const byButton = guideByButton;
+    guideByButton = false;
+    // After Vici's own close handler, whichever was added first.
+    setTimeout(() => { if (!byButton || document.activeElement === document.body) focusTitle(); }, 0);
+  });
 
   // ---- navigation -------------------------------------------------------------------------------------
   /** Shows step n, chosen by a click, a key or the step's own action. */
@@ -309,7 +336,7 @@ export async function start() {
     els.scroll.scrollTop = 0;
     announce(t("p.step.announce", { n: state.step + 1, title: els.title.textContent }));
     armAttention();
-    if (focus) els.title.focus({ preventScroll: true });
+    if (focus) focusTitle();
   }
   /**
    * One step on, by the right arrow key, PageDown or a clicker. Where Next is off, nothing moves, and at
@@ -375,7 +402,7 @@ export async function start() {
     render();
     els.scroll.scrollTop = 0;
     announce(t("p.step.announce", { n: state.step + 1, title: els.title.textContent }));
-    els.title.focus({ preventScroll: true });
+    focusTitle();
   }
 
   /** Back to the simulation: the live run stays in memory until Clear everything or the tab closes. */
@@ -383,7 +410,7 @@ export async function start() {
     if (!isLive()) { render(); return; }
     live.active = false;
     openScenario(state.id, simStep);
-    els.title.focus({ preventScroll: true });
+    focusTitle();
   }
   $("btn-sim").addEventListener("click", leaveLive);
   els.liveOpen.addEventListener("click", enterLive);
@@ -433,7 +460,7 @@ export async function start() {
     render();
     els.scroll.scrollTop = 0;
     announce(t("p.step.announce", { n: 1, title: els.title.textContent }));
-    els.title.focus({ preventScroll: true });
+    focusTitle();
   }
 
   function renderMethodNow() {
@@ -501,8 +528,6 @@ function showLanguage(lang) {
   }
 }
 
-
-/** A claim's words without the brackets that mark its figure. */
 
 /** A claim as nodes: the part in […] under Vici's highlighter, the rest as text. */
 export function claimNodes(claim) {

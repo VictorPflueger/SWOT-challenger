@@ -16,7 +16,7 @@ The key figures: at stake a year, items challenged, response to the market and t
 
 ## The report
 
-Code assembles it from the run: eight sections on A4. Download the report offers Save as PDF (every page carries the footer with the page number, which Firefox and Safari leave out), an HTML file that loads nothing, and the file for the Prototype Ideator (JSON). Files are named `swot-challenger-<company>-<YYYY-MM-DD>-<lang>`.
+Code assembles it from the run: eight sections on A4. Open the report offers Save as PDF (every page carries the footer with the page number, which Firefox and Safari leave out), an HTML file that loads nothing, and the file for the Prototype Ideator (JSON). Files are named `swot-challenger-<company>-<YYYY-MM-DD>-<lang>`.
 
 ## A live run
 

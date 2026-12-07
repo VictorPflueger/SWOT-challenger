@@ -148,7 +148,7 @@ export function waitStory(ctx) {
     body: [
       h("div", { class: "wait", role: "status", "aria-live": "polite" },
         h("span", { class: "vc-spinner wait__spinner", "aria-hidden": "true" }),
-        h("dl", { class: "wait__facts" },
+        h("dl", { class: "wait__facts", "aria-live": "off" },
           h("div", {}, h("dt", {}, t("w.waiting")), h("dd", { id: "wait-seconds" }, t("w.time", { s: seconds }))),
           h("div", {}, h("dt", {}, t("p.kpi.cost.label")), h("dd", { id: "wait-cost" }, t("w.cost", { spent: euros(s.spentEur, lang), cap: euros(s.capEur, lang, 2) })))),
         ...notes)

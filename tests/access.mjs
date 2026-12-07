@@ -196,7 +196,7 @@ async function simulationByKeyboard(lang) {
   let printed = 0;
   if (await tabTo(page, "#btn-cta", stops)) {
     await page.keyboard.press("Enter");
-    await page.waitForSelector("#report-dialog[open]", { timeout: 10000 }).catch(() => problems.push("Enter on Download the report opened no report"));
+    await page.waitForSelector("#report-dialog[open]", { timeout: 10000 }).catch(() => problems.push("Enter on Open the report opened no report"));
     if (await tabTo(page, "#rp-pdf-dialog", stops, 60)) {
       await page.keyboard.press("Enter");
       await page.waitForFunction(() => window.__printed > 0, null, { timeout: 5000 }).catch(() => {});
@@ -204,7 +204,7 @@ async function simulationByKeyboard(lang) {
       await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
     } else problems.push("Tab never reached Save as PDF in the report");
     await page.keyboard.press("Escape");
-  } else problems.push("Tab never reached Download the report");
+  } else problems.push("Tab never reached Open the report");
   const reportClosed = await page.waitForFunction(() => !document.getElementById("report-dialog").open, null, { timeout: 5000 }).then(() => true, () => false);
   const all = [...problems, ...faults(stops), ...errors];
   check("keyboard", closed && presses >= 2 && steps.join(" ") === "0 1 2 3 4 5" && adopted?.length > 0 && printed === 1 && reportClosed && !all.length,

@@ -46,5 +46,3 @@ export function fill(el, ...children) {
   return el;
 }
 
-/** The number of words a person reads in a text, for Play's reading time. */
-export const wordCount = (text) => String(text || "").split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;

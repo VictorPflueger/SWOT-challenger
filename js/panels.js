@@ -37,7 +37,7 @@ function yourTurn(title, sentence, action) {
 
 /** The bar of a step where only the way on is left: the next step opens when the person presses it. */
 function playsOn(label, onClick, ctx, text = "p.move.text") {
-  return yourTurn(t("p.your.move"), t(text), cta(label, onClick, ctx.attention));
+  return yourTurn(t("p.your.turn"), t(text), cta(label, onClick, ctx.attention));
 }
 
 // ---- steps ------------------------------------------------------------------------------------------
@@ -48,7 +48,7 @@ function start(ctx) {
   const agents = ["complete", "challenge", "assess", "strategise", "summary"];
   if (ctx.live) return liveStarted(ctx, entered);
   return {
-    title: t("s.start.title", { company: run.company.name, n: entered }),
+    title: tn("s.start.title", entered, { company: run.company.name }),
     caption: t("p.cap.start"),
     lead: t("s.start.lead", { n: entered }),
     body: [
@@ -119,7 +119,7 @@ function issueCard(issue, ctx, { priced }) {
   const { lang } = ctx;
   const text = new Map(ctx.run.items.map((it) => [it.id, it.text]));
   const lit = ctx.litIssue === issue.id;
-  const select = h("button", { type: "button", class: "issue__select", "aria-pressed": String(lit), on: { click: () => ctx.handlers.lightIssue(issue.id) } },
+  const select = h("button", { type: "button", id: `issue-sel-${issue.id}`, class: "issue__select", "aria-pressed": String(lit), on: { click: () => ctx.handlers.lightIssue(issue.id) } },
     h("span", { class: "issue__no", "aria-hidden": "true" }, issueNo(issue)),
     h("span", { class: "issue__title" }, h("span", { class: "vc-visually-hidden" }, `${t("p.th.issue")} ${issueNo(issue)}: `), issue.title));
   const parts = [
@@ -184,7 +184,7 @@ function assess(ctx) {
     lead: t("s.assess.lead"),
     body: [
       h("div", { class: "assess" },
-        h("section", { class: "assess__ie", "aria-labelledby": "ie-title" },
+        h("section", { class: "assess__ie", id: "ie-section", "aria-labelledby": "ie-title" },
           h("p", { class: "scores" },
             h("span", { class: "score-chip" }, h("span", { class: "score-chip__label" }, t("s.assess.ife")), " ", h("strong", {}, score(f.ife.before.value, lang))),
             h("span", { class: "score-chip vc-tooltip-anchor" }, h("span", { class: "score-chip__label" }, t("s.assess.efe")), " ", h("strong", {}, score(f.efe.before.value, lang)))),
@@ -192,6 +192,8 @@ function assess(ctx) {
           h("p", { class: "assess__judgement" }, ai(t("p.estimate")), " ", t("s.assess.judgement"))),
         h("section", { class: "assess__costs", "aria-labelledby": "costs-title" },
           h("h2", { class: "panel-h", id: "costs-title" }, t("s.assess.costs")),
+          // On a laptop the costs come first; the scores and the IE matrix follow them, a click away.
+          h("p", { class: "costs-jump" }, h("button", { type: "button", class: "vc-button vc-button--ghost vc-button--sm", on: { click: () => document.getElementById("ie-section")?.scrollIntoView({ block: "start" }) } }, t("s.assess.ie.jump"), icon("chevron-down"))),
           h("ol", { class: "issues issues--priced" }, run.issues.map((i) => issueCard(i, ctx, { priced: true })))),
         h("section", { class: "assess__factors", "aria-labelledby": "factors-title" },
           h("h2", { class: "panel-h", id: "factors-title" }, t("s.assess.factors")),
@@ -239,8 +241,9 @@ function strategise(ctx) {
     wide: true,
     body: [
       h("div", { class: "strategise" },
-        towsMatrix({ run, lang, selection: state.selection, onToggle: ctx.handlers.toggle, open: ctx.open }),
-        effectStrip(ctx))
+        // What the ticked strategies change stands first, so it shows on every screen.
+        effectStrip(ctx),
+        towsMatrix({ run, lang, selection: state.selection, onToggle: ctx.handlers.toggle, open: ctx.open }))
     ],
     bar: decided
       ? playsOn(t("s.strat.cta.next"), ctx.handlers.next, ctx, "p.move.summary")
@@ -279,7 +282,7 @@ function summary(ctx) {
           h("h2", { class: "panel-h", id: "chosen-title" }, t("s.sum.chosen")),
           picked.length
             ? h("ol", { class: "chosen" }, picked.map((x) => h("li", { class: "chosen__item" },
-              h("p", { class: "chosen__title" }, h("span", { class: "tows-cell__code" }, x.type), " ", x.title),
+              h("p", { class: "chosen__title" }, h("span", { class: "chosen__cell" }, `${t(`s.strat.${x.type}`)} (${x.type}):`), " ", x.title),
               h("p", { class: "chosen__effect" }, effectMark(x, lang, "chosen__figure")),
               h("dl", { class: "chosen__facts" },
                 h("div", {}, h("dt", {}, t("s.strat.first.label")), h("dd", {}, x.first_step)),
@@ -303,7 +306,7 @@ function summary(ctx) {
 function liveStarted(ctx, entered) {
   const { run, lang } = ctx;
   return {
-    title: t("s.live.started.title", { company: run.company.name, n: entered }),
+    title: tn("s.live.started.title", entered, { company: run.company.name }),
     caption: t("p.cap.live"),
     lead: t("s.live.started.lead", { n: entered }),
     body: [

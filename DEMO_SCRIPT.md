@@ -19,7 +19,7 @@ Version 2.0.0. The English script first, then the same in German.
 
 1. Chrome or Edge, full screen (F11), zoom at 100 %; other tabs closed, notifications off.
 2. Walk the five steps once. The simulation needs no key.
-3. Let the guide open, or start at `?guide=0` if you explain it yourself. `?scenario=s2&step=4` opens a step; `?lang=de` opens in German, and EN | DE switches without losing the step.
+3. Let the guide open, or start at `?guide=0` if you explain it yourself. `?scenario=s2&step=4` opens a step (the address counts from 0, so 4 is Strategise); `?lang=de` opens in German, and EN | DE switches without losing the step.
 4. For a live run, bring your own Claude API key from a workspace with a spend limit. Balanced costs less than a cent.
 
 ### The five minutes
@@ -34,7 +34,7 @@ The guide's last chapter, *Show it in five minutes*, with Arvento Drives. Nothin
    "Red marks 6 of 14 items, and a threat nobody listed joins the SWOT. The Analyst prices each issue."
 4. **Press Next: the strategies, keep the two strategies ticked and press Adopt these strategies.** (1 min)
    "The response to the market rises from 1.60 to 2.55, past the average, and €3.3m a year is left at stake."
-5. **Press Next: the summary, read it, then press Download the report.** (1 min)
+5. **Press Next: the summary, read it, then press Open the report.** (1 min)
    "The AI wrote the words; every figure in them comes from the code. The report takes it all with you, with the footer on every page."
 
 ### Questions you will get
@@ -73,7 +73,7 @@ The guide's last chapter, *Show it in five minutes*, with Arvento Drives. Nothin
 
 1. Chrome oder Edge, Vollbild (F11), Zoom 100 %; andere Tabs zu, Benachrichtigungen aus.
 2. Die fünf Schritte einmal durchgehen. Die Simulation braucht keinen Schlüssel.
-3. „So funktioniert's“ öffnen lassen oder mit `?guide=0` starten, wenn Sie selbst erklären. `?scenario=s2&step=4` öffnet einen Schritt, `?lang=de` startet auf Deutsch, und EN | DE wechselt, ohne den Schritt zu verlieren.
+3. „So funktioniert's“ öffnen lassen oder mit `?guide=0` starten, wenn Sie selbst erklären. `?scenario=s2&step=4` öffnet einen Schritt (die Adresse zählt ab 0, 4 ist also Strategien), `?lang=de` startet auf Deutsch, und EN | DE wechselt, ohne den Schritt zu verlieren.
 4. Für einen Live-Lauf den eigenen Claude-API-Schlüssel aus einem Workspace mit Ausgabenlimit mitbringen. Ausgewogen kostet weniger als einen Cent.
 
 ### Die fünf Minuten
@@ -88,7 +88,7 @@ Das letzte Kapitel von „So funktioniert's“, *In fünf Minuten vorführen*, m
    „Rot markiert 6 von 14 Punkten, und ein Risiko, das niemand genannt hatte, kommt hinzu. Der Analyst beziffert jedes Problem.“
 4. **Weiter: die Strategien drücken, die zwei angehakten Strategien lassen und Diese Strategien übernehmen drücken.** (1 min)
    „Die Antwort auf den Markt steigt von 1,60 auf 2,55, über den Durchschnitt, und jährlich bleiben 3,3 Mio. € auf dem Spiel.“
-5. **Weiter: die Zusammenfassung drücken, sie lesen, dann Bericht herunterladen drücken.** (1 min)
+5. **Weiter: die Zusammenfassung drücken, sie lesen, dann Bericht öffnen drücken.** (1 min)
    „Die Worte schreibt die KI; jede Zahl darin kommt aus dem Code. Der Bericht nimmt alles mit, mit der Fußzeile auf jeder Seite.“
 
 ### Fragen, die kommen
