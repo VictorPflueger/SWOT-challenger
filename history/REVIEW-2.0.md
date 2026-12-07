@@ -34,6 +34,10 @@ After the review skills' fixes (below), two fixes, both on a phone: the action b
 
 Four fixes, all made: on Assess at 1280 × 720 a line under the costs takes the viewer to both scores and the IE matrix; on Start the company comes first again, in fewer lines (the lead already says it is fictional with real facts around it); on a phone the key figures stand two to a row as Vici sets them, without a stagger; Start again and the next company sit in one row with a gap. Minor, not done: a headline on Assess that says more than the figure beside it, the TOWS column labels at 1280 × 720, the empty band under the TOWS matrix at 1920 × 1080, the subtitle under every claim (Vici's rule), the attention ring only on a waiting action (Vici's cue).
 
+## Partner review, round 5: ready
+
+Verdict "ready", fix list empty, on the screenshots in `history/shots/` after round 4's fixes. The reviewer was told to leave out the open question below. Minor, not done: a stronger cue to the IE matrix on Assess at 1280 × 720, hyphenated item names in the 375 px factor tables, the dark IE zones' contrast, the SO lane at 1920 × 1080, one sentence from the presenter on "upside" and "left".
+
 ## Code review (code-review skill, medium)
 
 No bug in the core flow. Fixed: the panel fade now also follows late fonts (a ResizeObserver), the risk key lights the chosen issue's row, the German lead names no device, dead code from Play removed, the address's counting from 0 is written in DEMO_SCRIPT.md, and the claims about entered items have a singular form. Declined: making the address count from 1 (links shared since 1.x would open the wrong step); hiding only the chart titles on a laptop (the key now carries the scale).
@@ -64,4 +68,4 @@ genjutsu:design-audit: not installed in this project's sessions (genjutsu offers
 
 ## Open question
 
-The key figures from the first step (raised by both partner rounds, the heuristics, impeccable, unslop and the cold look) change what the prototype shows, so they are Victor's call.
+The key figures from the first step (raised by the partner reviews, the heuristics, impeccable, unslop and the cold look) change what the prototype shows, so they are Victor's call. 2.0.0 keeps 1.x's "answer first"; if Victor chooses to reveal them step by step, that follows as its own change.
