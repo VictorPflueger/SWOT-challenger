@@ -69,3 +69,11 @@ Its static script and checklist found nothing material: no layout animation, no 
 ## Open question
 
 The key figures from the first step (raised by the partner reviews, the heuristics, impeccable, unslop and the cold look) change what the prototype shows, so they are Victor's call. 2.0.0 keeps 1.x's "answer first"; if Victor chooses to reveal them step by step, that follows as its own change.
+
+Resolved 8 December 2026: Victor chose "Reveal each at its step". Version 2.0.1 does that (TECH_NOTES.md, section 16).
+
+## 2.0.1: key figures by step
+
+Partner review, round 1: not ready, four fixes, all made. After Adopt, a changed choice kept the adopted figures while the panel went back to undecided; the tiles now use the panel's `sameChoice` test. Going back from the Summary showed the decision on Assess and Challenge; the decided figures now show only from Strategise on. The German guide said "bepreist" where the script says "beziffert"; both say "beziffert". On a phone the hidden figure under "…" pushed the stake's note a line lower; phones drop it. `tests/presenter.mjs` checks the first two in all three scenarios and both languages.
+
+Partner review, round 2: ready, empty fix list. It checked all four fixes in the browser at 1280 and 375 px.

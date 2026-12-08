@@ -1,6 +1,6 @@
 # Technical notes
 
-Version 2.0.0 (the Vici 2.0 rebuild), 7 December 2026. These notes record what was checked at source, with the date, and the decisions the code rests on. PLAN.md is the plan Victor approved on 23 November 2026, with the eleven cuts of its design review. Where the code says "brief 6.4", it means section 6.4 of Victor's build brief, which is not part of this repository.
+Version 2.0.1 (the Vici 2.0 rebuild, then key figures by step), 8 December 2026. These notes record what was checked at source, with the date, and the decisions the code rests on. PLAN.md is the plan Victor approved on 23 November 2026, with the eleven cuts of its design review. Where the code says "brief 6.4", it means section 6.4 of Victor's build brief, which is not part of this repository.
 
 ## 1. Models and prices
 
@@ -97,7 +97,7 @@ Version 0.2.0 plays three recorded runs. `data/scenarios/s1.js` to `data/scenari
 - An item counts as addressed when a chosen strategy raises its rating. The grid shows this from Summary on, once the choice is adopted. The note under Items challenged counts only the challenged items a choice addresses, as the handoff's `pressure` does, so it stays a part of the tile's figure: S2's recorded choice raises four items, two of them challenged, and the note says "2 of 6 addressed now" (until 1.0.0 it said "4 addressed now"; review finding 6). Naming the 6 ties the note to the tile's figure, since the grid marks all four items Addressed.
 - A strategy's kind follows its TOWS type: SO and WO turn an issue into an advantage, ST and WT mitigate it. The TOWS matrix names the kind once per cell, not on every card.
 - The Writer writes one summary that holds for any choice. It cites what the choice changes through `{{fact:key}}` placeholders, which code fills in for the strategies the person adopted, and the fact audit refuses every other figure (`tests/audit.mjs`).
-- The key figures follow the adopted choice: the tiles strike the old value through beside the new one. Changing the choice after Adopt asks for Adopt again before Summary opens.
+- The key figures follow the adopted choice (since 2.0.1 also, as a preview, the ticked one on Strategise): the tiles strike the old value through beside the new one. Changing the choice after Adopt asks for Adopt again before Summary opens.
 - Until 2.0.0, Play stayed on a step for 7 to 14 seconds and stopped where the person acts. Vici 2.0 bans any walk that moves on by itself, so 2.0.0 took Play out: every step waits for a click, a key or a clicker (section 15).
 - A scenario older than 90 days shows "Check for updates" on the SIMULATION tape.
 
@@ -339,4 +339,8 @@ Vici 2.0 checks that a short form is written out where a step first shows it. Th
 - Language storage moved into `js/lang.js`, the one file that touches `localStorage` (Vici's storage rule, run with `--storage-allow js/lang.js`).
 - The simulation's Session cost says it is a live run's estimate and that the replay costs €0, as Vici's key-figure rule asks.
 - A guide that opened by itself gives the focus to the claim when it closes, so the next Tab goes through the step.
+
+## 16. Key figures by step (2.0.1)
+
+Five reviewers of 2.0.0 found that the key figures gave the run's result away on Start: a recorded scenario showed At stake a year and Response to the market before any agent had worked. Victor chose on 8 December 2026 to reveal each at its step. `js/tiles.js` now shows, as a live run does, "…" and the agent it waits for: Items challenged until Challenge (Red team), At stake a year and Response to the market until Assess (Analyst). Session cost shows throughout, since it is the estimate of the run, not its result. On Strategise, before Adopt, the ticked strategies move three tiles as a preview ("if you adopt these"); with none ticked they show the Assess values. The report has no step and shows every figure. `tests/presenter.mjs` checks each tile on Start, Challenge, Assess and Strategise in all three scenarios and both languages; the talk track points at the stake on Assess.
 

@@ -118,7 +118,7 @@ try {
     check(views === 18 && !stepProblems.length, `rendered in ${L}: all ${views} steps of the three scenarios keep the writing rules and show names, not record ids${stepProblems.length ? `: ${stepProblems.slice(0, 8).join("; ")}` : ""}`);
     check(views === 18 && !exhibitStep.length, `rendered in ${L}: all ${views} steps pass Vici's exhibit, count, panel, framework, auto-advance, provisional and short-form checks${exhibitStep.length ? `: ${exhibitStep.slice(0, 8).join("; ")}` : ""}`);
     // The talk track's figures (data-fig) are the tiles' figures for Arvento Drives: before the decision
-    // at Start, after the agents' recorded choice in the Summary.
+    // at Assess, where they first show, after the agents' recorded choice in the Summary.
     const figs = async (step) => {
       await p.goto(`${server.base}?guide=0&lang=${lang}&scenario=s2&step=${step}`);
       await p.waitForSelector('html[data-boot="ready"]', { timeout: 20000 });
@@ -131,7 +131,7 @@ try {
         return { fig, stake: tile("stake"), items: tile("items"), efe: tile("efe"), cost: tile("cost") };
       }, lang);
     };
-    const before = await figs(0);
+    const before = await figs(3);
     const after = await figs(5);
     const f = before.fig;
     const figOk = f.stake === `${before.stake.main} ${before.stake.unit}`.trim() && f.challenged === before.items.main && f["efe.before"] === before.efe.main && f.cost === before.cost.main && f["efe.after"] === after.efe.main && f.left === after.stake.main;

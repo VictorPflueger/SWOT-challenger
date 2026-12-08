@@ -56,7 +56,7 @@ Every check runs from the repository root with ViciDesign at the pinned commit i
   EXPECT: GATE case OK
   EVIDENCE: pending
 
-- [ ] G11: README, DESIGN.md and DEMO_SCRIPT.md describe version 2.0.0 and the exhibit, with no Play, autoplay or countdown left in them
+- [ ] G11: README, DESIGN.md and DEMO_SCRIPT.md describe the version js/config.js names (2.0.0, then 2.0.1) and the exhibit, with no Play, autoplay or countdown left in them
   CHECK: node history/gates.mjs docs
   EXPECT: GATE docs OK
   EVIDENCE: pending
@@ -76,4 +76,19 @@ Every check runs from the repository root with ViciDesign at the pinned commit i
   EVIDENCE: pending
 
 - [ ] G16: merged, and the live address serves version 2.0.0 with the live-site workflow passing
+  EVIDENCE: pending
+
+## 2.0.1: key figures by step (Victor's choice, 8 December 2026)
+
+- [ ] G17: on Start, Challenge, Assess and Strategise each tile shows its figure only from the step whose agent produces it, Strategise previews the ticked strategies, in all three scenarios and both languages
+  CHECK: node tests/presenter.mjs
+  EXPECT: TILES OK
+  EVIDENCE: pending
+
+- [ ] G18: the header keeps its height from Start to Summary at every size, theme and language with the waiting tiles
+  CHECK: node tests/layout.mjs
+  EXPECT: LAYOUT OK
+  EVIDENCE: pending
+
+- [ ] G19: merged, CI green, and the live-site workflow passes on the merge commit with version 2.0.1
   EVIDENCE: pending

@@ -62,8 +62,8 @@
         <p class="claim-about" data-i18n="p.strip">AI agents complete a SWOT, challenge every item, price what it misses and propose strategies. Simulations use fictional companies.</p>
       </div>
       <!-- The four key figures. data-vc-kpi names each in English, data-vc-kpi-de in German; each guide
-           explains them in a row of its How it works chapter. They answer first: js/tiles.js shows the
-           scenario's figures before it plays. Until the page has started they say what they load. -->
+           explains them in a row of its How it works chapter. Each appears at the step that produces it
+           (js/tiles.js); until then it shows "…" and the agent it waits for. -->
       <div class="vc-figures kpis" role="group" aria-label="Key figures" data-i18n-attr="aria-label:p.kpis">
         <div class="kpi vc-stat" id="kpi-stake" data-vc-kpi="At stake a year" data-vc-kpi-de="Jährlich auf dem Spiel">
           <p class="vc-stat__label" data-i18n="p.kpi.stake.label">At stake a year</p>
@@ -224,7 +224,7 @@
       </section>
       <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="How it works">
         <h3>The AI estimates, code does the sums</h3>
-        <p class="vc-guide__lead">The agents put their estimates into structured fields. Code checks every answer and computes every score and amount; the four figures at the top sum up the case.</p>
+        <p class="vc-guide__lead">The agents put their estimates into structured fields. Code checks every answer and computes every score and amount; the four figures at the top sum up the case, each from the step whose agent produces it.</p>
         <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
           <caption>Key figures</caption>
           <thead><tr><th scope="col">Figure</th><th scope="col">What it measures</th><th scope="col">Value</th></tr></thead>
@@ -253,10 +253,10 @@
         <h3>Show it in five minutes</h3>
         <p class="vc-guide__lead">Five steps through Arvento Drives. The page moves only when you press, and each button names where it leads.</p>
         <ol class="vc-guide__path">
-          <li><strong>Point at the key figures.</strong> <span class="vc-guide__say">“Before anything runs, the case is on the table: <span data-fig="stake">€4.9m on 5 of 6 issues</span> at stake a year.”</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Press Start the agents.</strong> <span class="vc-guide__say">“The team wrote this SWOT. The sparkle marks what the AI added.”</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Press Start the agents.</strong> <span class="vc-guide__say">“The team wrote this SWOT. The sparkle marks what the AI added. The key figures wait for the agents that produce them.”</span> <span class="vc-guide__time">1 min</span></li>
           <li><strong>Press Challenge this SWOT.</strong> <span class="vc-guide__say">“Red marks <span data-fig="challenged">6 of 14</span> items, and a threat nobody listed joins the SWOT.”</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Press Next twice, keep the two strategies ticked and press Adopt these strategies.</strong> <span class="vc-guide__say">“The response to the market rises from <span data-fig="efe.before">1.60</span> to <span data-fig="efe.after">2.55</span>, past the average, and <span data-fig="left">€3.3m</span> a year is left at stake.”</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Press Next.</strong> <span class="vc-guide__say">“The Analyst prices the issues: <span data-fig="stake">€4.9m on 5 of 6 issues</span> at stake a year.”</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Press Next, keep the two strategies ticked and press Adopt these strategies.</strong> <span class="vc-guide__say">“The figures preview the ticked strategies. The response to the market rises from <span data-fig="efe.before">1.60</span> to <span data-fig="efe.after">2.55</span>, past the average, and <span data-fig="left">€3.3m</span> a year is left at stake.”</span> <span class="vc-guide__time">1 min</span></li>
           <li><strong>Read the summary, then press Open the report.</strong> <span class="vc-guide__say">“The AI wrote the words; every figure in them comes from the code. The report takes it all with you, with the footer on every page.”</span> <span class="vc-guide__time">1 min</span></li>
         </ol>
       </section>
@@ -288,7 +288,7 @@
       </section>
       <section class="vc-guide__chapter" data-vc-chapter="how" data-vc-nav="So funktioniert's">
         <h3>Die KI schätzt, der Code rechnet</h3>
-        <p class="vc-guide__lead">Die Agenten tragen ihre Schätzungen in feste Felder ein. Code prüft jede Antwort und rechnet jeden Wert und jeden Betrag; die vier Kennzahlen oben fassen den Fall zusammen.</p>
+        <p class="vc-guide__lead">Die Agenten tragen ihre Schätzungen in feste Felder ein. Code prüft jede Antwort und rechnet jeden Wert und jeden Betrag; die vier Kennzahlen oben fassen den Fall zusammen, jede ab dem Schritt, dessen Agent sie liefert.</p>
         <div class="vc-table-wrap"><table class="vc-table vc-table--compact">
           <caption>Kennzahlen</caption>
           <thead><tr><th scope="col">Kennzahl</th><th scope="col">Was sie misst</th><th scope="col">Wert</th></tr></thead>
@@ -317,10 +317,10 @@
         <h3>In fünf Minuten vorführen</h3>
         <p class="vc-guide__lead">Fünf Schritte durch Arvento Drives. Die Seite geht nur weiter, wenn Sie drücken, und jede Schaltfläche nennt ihr Ziel.</p>
         <ol class="vc-guide__path">
-          <li><strong>Auf die Kennzahlen zeigen.</strong> <span class="vc-guide__say">„Bevor etwas läuft, liegt der Fall auf dem Tisch: jährlich <span data-fig="stake">4,9 Mio. € bei 5 von 6 Problemen</span> auf dem Spiel.“</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Agenten starten drücken.</strong> <span class="vc-guide__say">„Diese SWOT hat das Team geschrieben. Das Funkeln zeigt, was die KI ergänzt hat.“</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Agenten starten drücken.</strong> <span class="vc-guide__say">„Diese SWOT hat das Team geschrieben. Das Funkeln zeigt, was die KI ergänzt hat. Die Kennzahlen warten auf die Agenten, die sie liefern.“</span> <span class="vc-guide__time">1 min</span></li>
           <li><strong>Diese SWOT prüfen drücken.</strong> <span class="vc-guide__say">„Rot markiert <span data-fig="challenged">6 von 14</span> Punkten, und ein Risiko, das niemand genannt hatte, kommt hinzu.“</span> <span class="vc-guide__time">1 min</span></li>
-          <li><strong>Zweimal Weiter drücken, die zwei angehakten Strategien lassen und Diese Strategien übernehmen drücken.</strong> <span class="vc-guide__say">„Die Antwort auf den Markt steigt von <span data-fig="efe.before">1,60</span> auf <span data-fig="efe.after">2,55</span>, über den Durchschnitt, und jährlich bleiben <span data-fig="left">3,3 Mio. €</span> auf dem Spiel.“</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Weiter drücken.</strong> <span class="vc-guide__say">„Der Analyst beziffert die Probleme: jährlich <span data-fig="stake">4,9 Mio. € bei 5 von 6 Problemen</span> auf dem Spiel.“</span> <span class="vc-guide__time">1 min</span></li>
+          <li><strong>Weiter drücken, die zwei angehakten Strategien lassen und Diese Strategien übernehmen drücken.</strong> <span class="vc-guide__say">„Die Kennzahlen zeigen die angehakten Strategien vorab. Die Antwort auf den Markt steigt von <span data-fig="efe.before">1,60</span> auf <span data-fig="efe.after">2,55</span>, über den Durchschnitt, und jährlich bleiben <span data-fig="left">3,3 Mio. €</span> auf dem Spiel.“</span> <span class="vc-guide__time">1 min</span></li>
           <li><strong>Die Zusammenfassung lesen, dann Bericht öffnen drücken.</strong> <span class="vc-guide__say">„Die Worte schreibt die KI; jede Zahl darin kommt aus dem Code. Der Bericht nimmt alles mit, mit der Fußzeile auf jeder Seite.“</span> <span class="vc-guide__time">1 min</span></li>
         </ol>
       </section>

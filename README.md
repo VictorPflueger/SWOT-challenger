@@ -6,11 +6,11 @@ A browser tool for SWOT analyses. A person names a company and enters what they 
 
 It is published at https://victorpflueger.github.io/SWOT-challenger/, as one of four tools made as a set: the Business Model Canvas, SWOT and PESTEL challengers and the Prototype Ideator, which turns their reports into prototype ideas.
 
-## What version 2.0.0 holds
+## What version 2.0.1 holds
 
 Three fictional companies show a recorded run with no key or cost, and Run it live puts the same agents to work on your own company with your Claude API key. Both run six steps in English and German: Start, Complete, Challenge, Assess (factor tables and IE matrix after Fred R. David), Strategise (the TOWS matrix after Heinz Weihrich, where you choose) and Summary, which ends in the report.
 
-Version 2.0.0 rebuilds the page on Vici 2.0 as an exhibit: a claim with each step's figure, the key figures, numbered exhibits with their sources and one action. Nothing moves on by itself. The case, its figures, the live run and the report are those of 1.0.1.
+Version 2.0.0 rebuilds the page on Vici 2.0 as an exhibit: a claim with each step's figure, the key figures, numbered exhibits with their sources and one action. Nothing moves on by itself. The case, its figures, the live run and the report are those of 1.0.1. Since 2.0.1 each key figure appears at its step.
 
 The key figures: at stake a year, items challenged, response to the market and the run's cost; How it works explains each. Underneath: the engine and 115 sector KPIs in both languages.
 
