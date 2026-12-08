@@ -226,14 +226,15 @@ export async function start() {
     const snap = liveNow?.snap;
     const tileModel = liveNow
       ? { lang, live: { figures, issues: run.issues.length > 0 || (snap && ["assess", "strategise", "summary"].includes(snap.step)), items: itemsOf(run), spentEur: snap?.spentEur ?? 0, capEur: snap?.capEur ?? null, model: snap?.settings.model ?? null, decided: !!state.adopted && scored, addressedCount: challengedAddressed(run, fixed), done: snap?.status === "done" } }
-      : { lang, loading: false, figures: { before: figures.before, after: figures.after }, decided: !!state.adopted, addressedCount: challengedAddressed(run, fixed), estimate: estimate() };
+      : { lang, loading: false, step: state.step, figures, decided: !!state.adopted, addressedCount: challengedAddressed(run, fixed), estimate: estimate(),
+        preview: state.selection.size ? { count: state.selection.size, after: figuresFor(run, [...state.selection]), addressedCount: challengedAddressed(run, addressed(run, [...state.selection])) } : null };
     // The report exists from the Summary step on, and for a live run that stopped: what is done.
     const reportLang = liveNow ? (liveNow.run?.rec.language || lang) : lang;
     const report = state.step === STEP.summary || (liveNow && snap?.stop)
       ? reportView.build({
         run: reportLang === lang ? run : runIn(reportLang), lang: reportLang, mode: liveNow ? "live" : "simulation",
         scenario: liveNow ? null : state.run.scenario, chosen: state.adopted || [],
-        tiles: tileTexts({ ...tileModel, lang: reportLang }), created: new Date(),
+        tiles: tileTexts({ ...tileModel, step: undefined, lang: reportLang }), created: new Date(),
         live: liveNow ? snap : null, estimateModel: liveNow ? null : estimate().model, printable: true
       })
       : null;

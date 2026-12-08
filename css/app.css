@@ -48,7 +48,9 @@
 .kpi-value.vc-stat__value { font-variant-numeric: tabular-nums; }
 /* Before a run the value only waits: quieter than a figure, so nobody reads it as one. */
 .kpi-value[data-state="waiting"] { color: var(--vc-text-subtle); }
-.kpi-reserve.vc-stat__unit { visibility: hidden; }
+.kpi-reserve.vc-stat__unit, .kpi-ghost { visibility: hidden; }
+.kpi-value.vc-stat__value:has(> .kpi-ghost) { position: relative; }
+.kpi-ghost + .kpi-main { position: absolute; inset: 0 auto auto 0; }
 .kpi-note.vc-stat__note { max-width: 14rem; text-wrap: balance; font-variant-numeric: tabular-nums; }
 .kpi .vc-stat__unit { white-space: nowrap; }
 .kpi-value .vc-stat__was { white-space: nowrap; }

@@ -194,24 +194,54 @@ try {
     await context.close();
   }
 
-  // ---- TILES: the scenario's figures before it plays, the old value struck through after the decision --
+  // ---- TILES: each figure at the step that produces it, a preview on Strategise, the old value struck
+  // through after the decision (Victor, 2026-12-08: reveal each at its step) ----------------------------
   for (const id of ["s1", "s2", "s3"]) {
     for (const lang of ["en", "de"]) {
       const { context, page } = await newPage();
+      const L = lang === "en" ? "English" : "German";
       await open(page, `lang=${lang}&scenario=${id}`);
       const run = runs[id].byLang[lang];
       const f = figuresFor(run, []);
-      const stake = await tile(page, "stake");
-      const items = await tile(page, "items");
-      const efe = await tile(page, "efe");
+      const waiting = (x, key) => x.main === "…" && x.note === t(lang, key) && !x.was;
+      let stake = await tile(page, "stake");
+      let items = await tile(page, "items");
+      let efe = await tile(page, "efe");
       const cost = await tile(page, "cost");
+      const start = waiting(stake, "p.kpi.wait.analyst") && waiting(items, "p.kpi.wait.red") && waiting(efe, "p.kpi.wait.analyst")
+        && /€/.test(cost.main) && cost.note === t(lang, "p.kpi.cost.note.sim");
+      check("TILES", start, `${id} in ${L}: on Start the tiles wait (${stake.note}, ${items.note}, ${efe.note}) and only the cost shows, ${cost.main}`);
+      await open(page, `lang=${lang}&scenario=${id}&step=2`);
+      stake = await tile(page, "stake");
+      items = await tile(page, "items");
+      efe = await tile(page, "efe");
+      const challenge = items.main === t(lang, "p.kpi.items.value", { n: f.items.challenged, total: f.items.total }) && items.note === tn(lang, "p.kpi.items.added", f.items.added)
+        && waiting(stake, "p.kpi.wait.analyst") && waiting(efe, "p.kpi.wait.analyst");
+      check("TILES", challenge, `${id} in ${L}: on Challenge the Red team's count shows, ${items.main}, and the Analyst's figures still wait`);
+      await open(page, `lang=${lang}&scenario=${id}&step=3`);
+      stake = await tile(page, "stake");
+      efe = await tile(page, "efe");
       const partial = f.stake.priced < f.stake.of;
-      const before = stake.main === money(f.stake.value, lang) && stake.unit === (partial ? t(lang, "p.kpi.stake.on", { priced: f.stake.priced, of: f.stake.of }) : "") && stake.note === t(lang, "p.kpi.stake.note")
-        && items.main === t(lang, "p.kpi.items.value", { n: f.items.challenged, total: f.items.total }) && items.note === tn(lang, "p.kpi.items.added", f.items.added)
-        && efe.main === score(f.efe.before.value, lang) && efe.note === t(lang, "p.kpi.efe.note")
-        && /€/.test(cost.main) && cost.note === t(lang, "p.kpi.cost.note.sim")
-        && !stake.was && !efe.was;
-      check("TILES", before, `${id} in ${lang === "en" ? "English" : "German"}: before it plays, the tiles show ${stake.main} ${stake.unit}, ${items.main}, ${efe.main} and ${cost.main}, each with what it rests on`);
+      const assess = stake.main === money(f.stake.value, lang) && stake.unit === (partial ? t(lang, "p.kpi.stake.on", { priced: f.stake.priced, of: f.stake.of }) : "") && stake.note === t(lang, "p.kpi.stake.note")
+        && efe.main === score(f.efe.before.value, lang) && efe.note === t(lang, "p.kpi.efe.note") && !stake.was && !efe.was;
+      check("TILES", assess, `${id} in ${L}: on Assess the Analyst's figures show, ${stake.main} ${stake.unit} and ${efe.main}, nothing struck through`);
+      await open(page, `lang=${lang}&scenario=${id}&step=4`);
+      const p = figuresFor(run, runs[id].recommended);
+      const fixedP = new Set(addressed(run, runs[id].recommended).keys());
+      const namedP = new Set(run.issues.flatMap((i) => i.items || []));
+      const countP = run.items.filter((i) => !i.added && namedP.has(i.id) && fixedP.has(i.id)).length;
+      stake = await tile(page, "stake");
+      items = await tile(page, "items");
+      efe = await tile(page, "efe");
+      const preview = stake.was === money(f.stake.value, lang) && stake.main === money(p.left, lang) && stake.note === t(lang, "p.kpi.stake.preview")
+        && efe.was === score(f.efe.before.value, lang) && efe.main === score(p.efe.after.value, lang)
+        && items.note === tn(lang, "p.kpi.items.preview", countP, { of: f.items.challenged });
+      // Untick every strategy: the preview goes and the figures are those of Assess again.
+      for (const sid of runs[id].recommended) await page.click(`#pick-${sid}`);
+      const s0 = await tile(page, "stake");
+      const e0 = await tile(page, "efe");
+      const cleared = s0.main === money(f.stake.value, lang) && !s0.was && e0.main === score(f.efe.before.value, lang) && !e0.was;
+      check("TILES", preview && cleared, `${id} in ${L}: on Strategise the ticked strategies preview ${stake.was} to ${stake.main}, ${efe.was} to ${efe.main} (${stake.note}; ${items.note}), and with none ticked the tiles go back`);
       await open(page, `lang=${lang}&scenario=${id}&step=5`);
       const g = figuresFor(run, runs[id].recorded);
       const s2 = await tile(page, "stake");

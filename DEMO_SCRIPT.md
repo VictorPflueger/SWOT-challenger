@@ -1,6 +1,6 @@
 # SWOT Challenger: the five-minute demo
 
-Version 2.0.0. The English script first, then the same in German.
+Version 2.0.1. The English script first, then the same in German.
 
 ## English
 
@@ -26,14 +26,14 @@ Version 2.0.0. The English script first, then the same in German.
 
 The guide's last chapter, *Show it in five minutes*, with Arvento Drives. Nothing moves on by itself: each step waits for you, and the action in **Your turn** opens the next one. → or a clicker moves on too, ← goes back. Each step names its figure in the claim at the top.
 
-1. **Point at the key figures.** (1 min)
-   "Before anything runs, the case is on the table: €4.9m on 5 of 6 issues at stake a year."
-2. **Press Start the agents.** (1 min)
-   "The team wrote this SWOT. Blue marks what the AI added."
-3. **Press Challenge this SWOT, then Next: what it costs.** (1 min)
-   "Red marks 6 of 14 items, and a threat nobody listed joins the SWOT. The Analyst prices each issue."
+1. **Press Start the agents.** (1 min)
+   "The team wrote this SWOT. Blue marks what the AI added. The key figures wait for the agents that produce them."
+2. **Press Challenge this SWOT.** (1 min)
+   "Red marks 6 of 14 items, and a threat nobody listed joins the SWOT."
+3. **Press Next: what it costs.** (1 min)
+   "The Analyst prices the issues: €4.9m on 5 of 6 issues at stake a year."
 4. **Press Next: the strategies, keep the two strategies ticked and press Adopt these strategies.** (1 min)
-   "The response to the market rises from 1.60 to 2.55, past the average, and €3.3m a year is left at stake."
+   "The figures preview the ticked strategies. The response to the market rises from 1.60 to 2.55, past the average, and €3.3m a year is left at stake."
 5. **Press Next: the summary, read it, then press Open the report.** (1 min)
    "The AI wrote the words; every figure in them comes from the code. The report takes it all with you, with the footer on every page."
 
@@ -80,14 +80,14 @@ The guide's last chapter, *Show it in five minutes*, with Arvento Drives. Nothin
 
 Das letzte Kapitel von „So funktioniert's“, *In fünf Minuten vorführen*, mit Arvento Drives. Nichts läuft von selbst weiter: Jeder Schritt wartet auf Sie, und die Aktion unter **Sie sind am Zug** öffnet den nächsten. → oder ein Presenter geht ebenfalls weiter, ← zurück. Jeder Schritt nennt seine Zahl in der Aussage oben.
 
-1. **Auf die Kennzahlen zeigen.** (1 min)
-   „Bevor etwas läuft, liegt der Fall auf dem Tisch: jährlich 4,9 Mio. € bei 5 von 6 Problemen auf dem Spiel.“
-2. **Agenten starten drücken.** (1 min)
-   „Diese SWOT hat das Team geschrieben. Blau zeigt, was die KI ergänzt hat.“
-3. **Diese SWOT prüfen drücken, dann Weiter: was es kostet.** (1 min)
-   „Rot markiert 6 von 14 Punkten, und ein Risiko, das niemand genannt hatte, kommt hinzu. Der Analyst beziffert jedes Problem.“
+1. **Agenten starten drücken.** (1 min)
+   „Diese SWOT hat das Team geschrieben. Blau zeigt, was die KI ergänzt hat. Die Kennzahlen warten auf die Agenten, die sie liefern.“
+2. **Diese SWOT prüfen drücken.** (1 min)
+   „Rot markiert 6 von 14 Punkten, und ein Risiko, das niemand genannt hatte, kommt hinzu.“
+3. **Weiter: was es kostet drücken.** (1 min)
+   „Der Analyst beziffert die Probleme: jährlich 4,9 Mio. € bei 5 von 6 Problemen auf dem Spiel.“
 4. **Weiter: die Strategien drücken, die zwei angehakten Strategien lassen und Diese Strategien übernehmen drücken.** (1 min)
-   „Die Antwort auf den Markt steigt von 1,60 auf 2,55, über den Durchschnitt, und jährlich bleiben 3,3 Mio. € auf dem Spiel.“
+   „Die Kennzahlen zeigen die angehakten Strategien vorab. Die Antwort auf den Markt steigt von 1,60 auf 2,55, über den Durchschnitt, und jährlich bleiben 3,3 Mio. € auf dem Spiel.“
 5. **Weiter: die Zusammenfassung drücken, sie lesen, dann Bericht öffnen drücken.** (1 min)
    „Die Worte schreibt die KI; jede Zahl darin kommt aus dem Code. Der Bericht nimmt alles mit, mit der Fußzeile auf jeder Seite.“
 

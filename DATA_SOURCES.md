@@ -1,6 +1,6 @@
 # Data sources
 
-Version 2.0.0; the sources are those of 1.0.0, read on 24 November 2026. What the three scenarios say about the world is real, checked at source and listed here with the date it was read. The companies are fictional and their own figures illustrative: every screen says "Fictional company", and the Start step says that its figures are made up. The scenario checker (`tools/check-scenarios.mjs`) fails when a scenario cites a source this file does not list with its date.
+Version 2.0.1; the sources are those of 1.0.0, read on 24 November 2026. What the three scenarios say about the world is real, checked at source and listed here with the date it was read. The companies are fictional and their own figures illustrative: every screen says "Fictional company", and the Start step says that its figures are made up. The scenario checker (`tools/check-scenarios.mjs`) fails when a scenario cites a source this file does not list with its date.
 
 ## 1. Real and fictional
 

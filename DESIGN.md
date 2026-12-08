@@ -1,6 +1,6 @@
 # Design
 
-Version 2.0.0. Built on Vici 2.0, Victor's design system, copied unchanged into `vici/` at the commit [vici/README.md](vici/README.md) names. Vici's rules win unless this file says otherwise and why.
+Version 2.0.1. Built on Vici 2.0, Victor's design system, copied unchanged into `vici/` at the commit [vici/README.md](vici/README.md) names. Vici's rules win unless this file says otherwise and why.
 
 ## Who it is for
 
@@ -31,7 +31,7 @@ British English and German with the formal Sie, plain words, short sentences; `t
 
 ## The figures
 
-Four key figures, each explained in How it works: At stake a year, Items challenged, Response to the market and Session cost. They answer first: a scenario's figures stand before anything runs. A sum over part of the issues says so ("on 5 of 6 issues"), and the simulation's cost says it is a live run's estimate and that this replay costs €0. The decision moves three of them, the old value struck through beside the new one. Code computes every figure; an AI estimate says so and what it rests on.
+Four key figures, each explained in How it works: At stake a year, Items challenged, Response to the market and Session cost. Each appears at the step that produces it, as in a live run; until then "…" and the agent it waits for (Victor, 8 December 2026). Strategise previews the ticked strategies. A sum over part of the issues says so ("on 5 of 6 issues"), and the simulation's cost says it is a live run's estimate and that this replay costs €0. The decision moves three of them, the old value struck through beside the new one. Code computes every figure; an AI estimate says so and what it rests on.
 
 ## The report
 

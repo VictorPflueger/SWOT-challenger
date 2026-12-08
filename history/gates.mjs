@@ -192,16 +192,17 @@ const GATES = {
   },
   // G10: the case is unchanged.
   async case() { suites(["engine", "scenarios", "audit", "handoff", "parity", "kpis"]); },
-  // G11: the documents describe 2.0.0 and the exhibit, with nothing that moves on by itself.
+  // G11: the documents describe the version js/config.js names (2.0.x) and the exhibit, with nothing that moves on by itself.
   async docs() {
+    const version = (read("js/config.js").match(/version: "(2\.0\.\d+)"/) || [])[1];
+    if (!version) fail("js/config.js is not a 2.0 version");
     const docs = { "README.md": read("README.md"), "DESIGN.md": read("DESIGN.md"), "DEMO_SCRIPT.md": read("DEMO_SCRIPT.md") };
     for (const [f, text] of Object.entries(docs)) {
-      if (!/\b2\.0\.0\b/.test(text)) fail(`${f} does not name version 2.0.0`);
+      if (version && !text.includes(`Version ${version}`) && !text.includes(`version ${version}`)) fail(`${f} does not name version ${version}`);
       const walk = text.split("\n").filter((l) => /\bPlay\b|\bautoplay\b|\bauto-play\b|\bcountdown\b|\bAbspielen\b|Leertaste|Space pauses|plays on|stays 7 to 14/i.test(l));
       if (walk.length) fail(`${f} still describes a walk that moves on by itself: ${walk[0].slice(0, 90)}`);
     }
     if (!/exhibit/i.test(docs["README.md"]) || !/exhibit/i.test(docs["DESIGN.md"])) fail("README.md and DESIGN.md do not describe the exhibit");
-    if (!/version: "2\.0\.0"/.test(read("js/config.js"))) fail("js/config.js is not version 2.0.0");
     const r = run(["tests/docs.mjs"]);
     if (r.code !== 0) fail(`tests/docs.mjs: ${tail(r.out)}`);
   },
