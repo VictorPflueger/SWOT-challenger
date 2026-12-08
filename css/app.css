@@ -611,6 +611,8 @@
 @media (max-width: 560px) {
   .kpi.vc-stat { min-width: 0; }
   .kpi .vc-stat__unit, .kpi-value .vc-stat__was { white-space: normal; }
+  .kpi-ghost { display: none; }
+  .kpi-ghost + .kpi-main { position: static; }
   .swot.vc-framework { grid-template-columns: minmax(0, 1fr); grid-template-areas: "strengths" "weaknesses" "opportunities" "threats"; }
   .live-company__grid { grid-template-columns: minmax(0, 1fr); }
   .modes { grid-template-columns: minmax(0, 1fr); }

@@ -67,7 +67,7 @@ export function tileTexts(model) {
   if (model.loading || !model.figures) return Object.fromEntries(TILES.map((id) => [id, waitFor("p.kpi.loading", lang)]));
   const { before } = model.figures;
   const step = model.step ?? STEP.summary;
-  const decided = !!model.decided;
+  const decided = !!model.decided && step >= STEP.strategise;
   // On Strategise, before the choice is adopted, the strategies ticked so far move the tiles as a preview.
   const preview = !decided && step === STEP.strategise && model.preview?.count > 0 ? model.preview : null;
   const moved = decided ? { after: model.figures.after, addressedCount: model.addressedCount } : preview;

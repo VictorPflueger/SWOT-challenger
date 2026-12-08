@@ -242,6 +242,20 @@ try {
       const e0 = await tile(page, "efe");
       const cleared = s0.main === money(f.stake.value, lang) && !s0.was && e0.main === score(f.efe.before.value, lang) && !e0.was;
       check("TILES", preview && cleared, `${id} in ${L}: on Strategise the ticked strategies preview ${stake.was} to ${stake.main}, ${efe.was} to ${efe.main} (${stake.note}; ${items.note}), and with none ticked the tiles go back`);
+      // Adopt, then change the ticks: the tiles preview again, as the panel does (partner review, 2.0.1).
+      for (const sid of runs[id].recommended) await page.click(`#pick-${sid}`);
+      await page.click("#btn-cta");
+      await page.click(`#pick-${runs[id].recommended[0]}`);
+      const changed = (await tile(page, "stake")).note === t(lang, "p.kpi.stake.preview");
+      // From the Summary back to Assess: the figures are Assess's again, nothing struck through.
+      await open(page, `lang=${lang}&scenario=${id}&step=5`);
+      await page.keyboard.press("ArrowLeft");
+      await page.keyboard.press("ArrowLeft");
+      const back = await state(page);
+      const s3 = await tile(page, "stake");
+      const i3 = await tile(page, "items");
+      const backOk = back.step === 3 && s3.main === money(f.stake.value, lang) && !s3.was && i3.note === tn(lang, "p.kpi.items.added", f.items.added);
+      check("TILES", changed && backOk, `${id} in ${L}: after Adopt a changed choice previews again, and back from the Summary Assess shows ${s3.main} with nothing struck through`);
       await open(page, `lang=${lang}&scenario=${id}&step=5`);
       const g = figuresFor(run, runs[id].recorded);
       const s2 = await tile(page, "stake");
